@@ -1,0 +1,62 @@
+{
+  "task": "05",
+  "mode": "physical_contact_probe",
+  "samples": 135,
+  "reference_time_scale": 3,
+  "max_joint_tracking_error": 0.2986855057004708,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 1285369,
+    "max_depth_mm": 2.584420144557953e-05,
+    "worst_pair": [
+      "/World/Objects/bottle/Floor",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "at/stopper/tray/center": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "separation/stopper/bottle": {
+      "value": 0.13494603008657188,
+      "range": [
+        0.14,
+        0.6
+      ],
+      "passed": false
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 135,
+      "expected": 135
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

@@ -1,0 +1,276 @@
+{
+  "task": "19",
+  "title": "Held-out target-mass weighing",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png",
+  "layout_reference": {
+    "poster": "task-19.png",
+    "poster_sha256": "d731f7ccde0ad62bcd18ad05b482f916d879bec94606f012099203ebc195b3a8",
+    "measurement_image": "task-19.png",
+    "objects": {
+      "balance": [
+        198,
+        122,
+        "pan"
+      ],
+      "powder": [
+        260,
+        144
+      ],
+      "spoon_holder": [
+        303,
+        137
+      ]
+    },
+    "backdrop": {
+      "cylinder": [
+        75,
+        53
+      ],
+      "sample_cup": [
+        235,
+        65
+      ],
+      "tip_box": [
+        387,
+        59
+      ],
+      "amber_bottle": [
+        23,
+        61
+      ],
+      "clear_bottle": [
+        271,
+        55
+      ],
+      "wash_bottle": [
+        331,
+        57
+      ],
+      "pipette_carousel": [
+        1,
+        140
+      ],
+      "acrylic_rack": [
+        155,
+        60
+      ]
+    },
+    "inferred": {
+      "boat": "Reset beside the balance as in Task14. The public still shows the boat on the pan.",
+      "spoon": "Seated inside the spoon holder."
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png"
+  },
+  "layout_landmarks": {
+    "objects/balance": {
+      "target_px": [
+        198,
+        122
+      ],
+      "projected_px": [
+        198.0,
+        122.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/powder": {
+      "target_px": [
+        260,
+        144
+      ],
+      "projected_px": [
+        260.0,
+        144.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/spoon_holder": {
+      "target_px": [
+        303,
+        137
+      ],
+      "projected_px": [
+        303.0,
+        137.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/cylinder": {
+      "target_px": [
+        75,
+        53
+      ],
+      "projected_px": [
+        75.0,
+        53.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/sample_cup": {
+      "target_px": [
+        235,
+        65
+      ],
+      "projected_px": [
+        235.0,
+        65.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        387,
+        59
+      ],
+      "projected_px": [
+        387.0,
+        59.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        23,
+        61
+      ],
+      "projected_px": [
+        23.0,
+        61.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        271,
+        55
+      ],
+      "projected_px": [
+        271.0,
+        55.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        331,
+        57
+      ],
+      "projected_px": [
+        331.0,
+        57.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        1,
+        140
+      ],
+      "projected_px": [
+        1.0,
+        140.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        155,
+        60
+      ],
+      "projected_px": [
+        155.0,
+        60.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "zero-shot",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 468,
+  "assets": {
+    "balance": "balance",
+    "boat": "boat",
+    "powder": "bottle",
+    "spoon_holder": "beaker",
+    "spoon": "spoon"
+  },
+  "events": [
+    {
+      "phase": "move/boat",
+      "first_frame": 1,
+      "last_frame": 93
+    },
+    {
+      "phase": "tare/balance",
+      "first_frame": 94,
+      "last_frame": 144
+    },
+    {
+      "phase": "dose/spoon",
+      "first_frame": 145,
+      "last_frame": 402
+    },
+    {
+      "phase": "move/spoon",
+      "first_frame": 403,
+      "last_frame": 457
+    }
+  ],
+  "checks": [
+    {
+      "metric": "grams/balance",
+      "value": 0.11999999999999922,
+      "range": [
+        0.09999999999999999,
+        0.13999999999999999
+      ],
+      "passed": true
+    },
+    {
+      "metric": "tare/balance",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/spoon/spoon_holder/spoon_rest",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "p95_tcp_error_m": 0.0,
+      "max_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.2053
+    },
+    "right": {
+      "p95_tcp_error_m": 0.0,
+      "max_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.2864
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

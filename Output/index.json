@@ -1,0 +1,4835 @@
+[
+  {
+    "task": "01",
+    "title": "Controlled flask-to-cylinder transfer",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-01-poster.jpg",
+    "layout_reference": {
+      "poster": "task-01-poster.jpg",
+      "poster_sha256": "6b7dfffa4e82816eb772a7ba251f6caa2fe8d699df8e9532dab7cb5eb3efdcce",
+      "measurement_image": "task-01.mp4#t=0",
+      "objects": {
+        "flask": [
+          152,
+          131
+        ],
+        "cylinder": [
+          213,
+          117
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          50,
+          62
+        ],
+        "acrylic_rack": [
+          251,
+          56
+        ],
+        "clear_bottle": [
+          337,
+          53
+        ],
+        "wash_bottle": [
+          373,
+          55
+        ],
+        "amber_bottle": [
+          9,
+          68
+        ],
+        "pipette_carousel": [
+          413,
+          110
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-01-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-01.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/flask": {
+        "target_px": [
+          152,
+          131
+        ],
+        "projected_px": [
+          152.0,
+          131.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder": {
+        "target_px": [
+          213,
+          117
+        ],
+        "projected_px": [
+          213.0,
+          117.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          50,
+          62
+        ],
+        "projected_px": [
+          50.0,
+          62.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          251,
+          56
+        ],
+        "projected_px": [
+          251.0,
+          56.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          337,
+          53
+        ],
+        "projected_px": [
+          337.0,
+          53.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          373,
+          55
+        ],
+        "projected_px": [
+          373.0,
+          55.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          9,
+          68
+        ],
+        "projected_px": [
+          9.0,
+          68.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          413,
+          110
+        ],
+        "projected_px": [
+          413.0,
+          110.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 320,
+    "assets": {
+      "flask": "flask",
+      "cylinder": "cylinder"
+    },
+    "events": [
+      {
+        "phase": "nudge/cylinder",
+        "first_frame": 1,
+        "last_frame": 32
+      },
+      {
+        "phase": "pour/flask",
+        "first_frame": 33,
+        "last_frame": 169
+      },
+      {
+        "phase": "move/flask",
+        "first_frame": 170,
+        "last_frame": 246
+      },
+      {
+        "phase": "move/cylinder",
+        "first_frame": 247,
+        "last_frame": 301
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/flask/cylinder",
+        "value": 0.36,
+        "range": [
+          0.33999999999999997,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "tilted/cylinder",
+        "value": 14,
+        "range": [
+          5,
+          45
+        ],
+        "passed": true
+      },
+      {
+        "metric": "retained/flask/cylinder",
+        "value": 1.0,
+        "range": [
+          0.95,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "upright/flask",
+        "value": 0.0,
+        "range": [
+          0,
+          10
+        ],
+        "passed": true
+      },
+      {
+        "metric": "upright/cylinder",
+        "value": 0.0,
+        "range": [
+          0,
+          10
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.00614,
+        "p95_tcp_error_m": 0.00482,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.00254,
+        "p95_tcp_error_m": 0.00017,
+        "max_joint_sample_delta_rad": 0.10341
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "02",
+    "title": "Liquid transfer and stirring",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-02-poster.jpg",
+    "layout_reference": {
+      "poster": "task-02-poster.jpg",
+      "poster_sha256": "2f52a6f8ce7c98bbfa8553b8265a26b9abd411f82a1f1c44d3f8da7dc1a44a84",
+      "measurement_image": "task-02.mp4#t=0",
+      "objects": {
+        "beaker": [
+          142,
+          127
+        ],
+        "cylinder": [
+          245,
+          139
+        ],
+        "tray": [
+          67,
+          131
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          72,
+          64
+        ],
+        "acrylic_rack": [
+          114,
+          98
+        ],
+        "clear_bottle": [
+          324,
+          69
+        ],
+        "wash_bottle": [
+          376,
+          58
+        ],
+        "amber_bottle": [
+          8,
+          65
+        ],
+        "pipette_carousel": [
+          415,
+          114
+        ]
+      },
+      "inferred": {
+        "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-02-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-02.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/beaker": {
+        "target_px": [
+          142,
+          127
+        ],
+        "projected_px": [
+          142.0,
+          127.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder": {
+        "target_px": [
+          245,
+          139
+        ],
+        "projected_px": [
+          245.0,
+          139.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          67,
+          131
+        ],
+        "projected_px": [
+          67.0,
+          131.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          72,
+          64
+        ],
+        "projected_px": [
+          72.0,
+          64.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          114,
+          98
+        ],
+        "projected_px": [
+          114.0,
+          98.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          324,
+          69
+        ],
+        "projected_px": [
+          324.0,
+          69.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          376,
+          58
+        ],
+        "projected_px": [
+          376.0,
+          58.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          8,
+          65
+        ],
+        "projected_px": [
+          8.0,
+          65.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          415,
+          114
+        ],
+        "projected_px": [
+          415.0,
+          114.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 361,
+    "assets": {
+      "cylinder": "cylinder",
+      "beaker": "beaker",
+      "tray": "tray",
+      "rod": "rod"
+    },
+    "events": [
+      {
+        "phase": "pour/cylinder",
+        "first_frame": 1,
+        "last_frame": 137
+      },
+      {
+        "phase": "move/cylinder",
+        "first_frame": 138,
+        "last_frame": 214
+      },
+      {
+        "phase": "mix/rod",
+        "first_frame": 215,
+        "last_frame": 284
+      },
+      {
+        "phase": "move/rod",
+        "first_frame": 285,
+        "last_frame": 342
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/cylinder/beaker",
+        "value": 0.9600000000000001,
+        "range": [
+          0.94,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "mixed/beaker",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/rod/tray/center",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.0676,
+        "p95_tcp_error_m": 0.01424,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.00145,
+        "p95_tcp_error_m": 0.0005,
+        "max_joint_sample_delta_rad": 0.05772
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "03",
+    "title": "Magnetic stirring setup",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03-poster.jpg",
+    "layout_reference": {
+      "poster": "task-03-poster.jpg",
+      "poster_sha256": "98dfef55e181881514adfda253417dd3c4b7c48cf5cf6e341123b4ee8e187061",
+      "measurement_image": "task-03.mp4#t=0",
+      "objects": {
+        "stirrer": [
+          306,
+          157,
+          "plate"
+        ],
+        "beaker": [
+          212,
+          170
+        ],
+        "tray": [
+          137,
+          148
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          51,
+          56
+        ],
+        "amber_bottle": [
+          22,
+          61
+        ],
+        "clear_bottle": [
+          335,
+          51
+        ],
+        "wash_bottle": [
+          385,
+          71
+        ],
+        "pipette_carousel": [
+          414,
+          103
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/stirrer": {
+        "target_px": [
+          306,
+          157
+        ],
+        "projected_px": [
+          306.0,
+          157.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/beaker": {
+        "target_px": [
+          212,
+          170
+        ],
+        "projected_px": [
+          212.0,
+          170.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          137,
+          148
+        ],
+        "projected_px": [
+          137.0,
+          148.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          51,
+          56
+        ],
+        "projected_px": [
+          51.0,
+          56.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          22,
+          61
+        ],
+        "projected_px": [
+          22.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          335,
+          51
+        ],
+        "projected_px": [
+          335.0,
+          51.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          385,
+          71
+        ],
+        "projected_px": [
+          385.0,
+          71.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          414,
+          103
+        ],
+        "projected_px": [
+          414.0,
+          103.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 176,
+    "assets": {
+      "stirrer": "stirrer",
+      "beaker": "beaker",
+      "tray": "tray",
+      "bar": "bar"
+    },
+    "events": [
+      {
+        "phase": "move/bar",
+        "first_frame": 1,
+        "last_frame": 80
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 81,
+        "last_frame": 157
+      }
+    ],
+    "checks": [
+      {
+        "metric": "at/bar/beaker/inside",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/beaker/stirrer/plate",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "ml/beaker",
+        "value": 58.0,
+        "range": [
+          55.1,
+          58
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.00999,
+        "p95_tcp_error_m": 0.00273,
+        "max_joint_sample_delta_rad": 0.13805
+      },
+      "right": {
+        "max_tcp_error_m": 0.02222,
+        "p95_tcp_error_m": 0.01676,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "04",
+    "title": "Funnel-assisted liquid transfer",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-04-poster.jpg",
+    "layout_reference": {
+      "poster": "task-04-poster.jpg",
+      "poster_sha256": "5723184dd9dd6db62100d2673eb36357ecb0cfbec71b7f20d8c4e201145d4f28",
+      "measurement_image": "task-04.mp4#t=0",
+      "objects": {
+        "receiver": [
+          151,
+          119
+        ],
+        "cylinder": [
+          86,
+          162
+        ],
+        "funnel_rack": [
+          236,
+          112,
+          "shelf"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          64,
+          57
+        ],
+        "amber_bottle": [
+          19,
+          66
+        ],
+        "acrylic_rack": [
+          168,
+          62
+        ],
+        "clear_bottle": [
+          334,
+          63
+        ],
+        "wash_bottle": [
+          382,
+          65
+        ],
+        "pipette_carousel": [
+          413,
+          114
+        ],
+        "tray": [
+          -42,
+          142
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-04-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-04.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/receiver": {
+        "target_px": [
+          151,
+          119
+        ],
+        "projected_px": [
+          151.0,
+          119.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder": {
+        "target_px": [
+          86,
+          162
+        ],
+        "projected_px": [
+          86.0,
+          162.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/funnel_rack": {
+        "target_px": [
+          236,
+          112
+        ],
+        "projected_px": [
+          236.0,
+          112.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          64,
+          57
+        ],
+        "projected_px": [
+          64.0,
+          57.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          19,
+          66
+        ],
+        "projected_px": [
+          19.0,
+          66.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          168,
+          62
+        ],
+        "projected_px": [
+          168.0,
+          62.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          334,
+          63
+        ],
+        "projected_px": [
+          334.0,
+          63.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          382,
+          65
+        ],
+        "projected_px": [
+          382.0,
+          65.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          413,
+          114
+        ],
+        "projected_px": [
+          413.0,
+          114.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tray": {
+        "target_px": [
+          -42,
+          142
+        ],
+        "projected_px": [
+          -42.0,
+          142.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 310,
+    "assets": {
+      "cylinder": "cylinder",
+      "receiver": "bottle",
+      "funnel_rack": "funnel_rack",
+      "funnel": "funnel"
+    },
+    "events": [
+      {
+        "phase": "move/funnel",
+        "first_frame": 1,
+        "last_frame": 77
+      },
+      {
+        "phase": "pour/cylinder",
+        "first_frame": 78,
+        "last_frame": 214
+      },
+      {
+        "phase": "move/cylinder",
+        "first_frame": 215,
+        "last_frame": 291
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/cylinder/receiver",
+        "value": 0.9400000000000001,
+        "range": [
+          0.9199999999999999,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/funnel/receiver/neck",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.00238,
+        "p95_tcp_error_m": 0.00084,
+        "max_joint_sample_delta_rad": 0.09248
+      },
+      "right": {
+        "max_tcp_error_m": 0.07728,
+        "p95_tcp_error_m": 0.05932,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "05",
+    "title": "Bimanual stopper removal",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05-poster.jpg",
+    "layout_reference": {
+      "poster": "task-05-poster.jpg",
+      "poster_sha256": "1a96f449ba59c4ac969983d7305bbac731acdca4b94bca6adfd6f2b3fb32037d",
+      "measurement_image": "task-05.mp4#t=0",
+      "objects": {
+        "bottle": [
+          151,
+          158
+        ],
+        "tray": [
+          269,
+          134
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          54,
+          61
+        ],
+        "pipette_carousel": [
+          327,
+          78
+        ],
+        "wash_bottle": [
+          383,
+          81
+        ],
+        "clear_bottle": [
+          179,
+          78
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/bottle": {
+        "target_px": [
+          151,
+          158
+        ],
+        "projected_px": [
+          151.0,
+          158.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          269,
+          134
+        ],
+        "projected_px": [
+          269.0,
+          134.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          54,
+          61
+        ],
+        "projected_px": [
+          54.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          327,
+          78
+        ],
+        "projected_px": [
+          327.0,
+          78.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          383,
+          81
+        ],
+        "projected_px": [
+          383.0,
+          81.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          179,
+          78
+        ],
+        "projected_px": [
+          179.0,
+          78.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 135,
+    "assets": {
+      "bottle": "bottle",
+      "stopper": "stopper",
+      "tray": "tray"
+    },
+    "events": [
+      {
+        "phase": "hold/bottle",
+        "first_frame": 1,
+        "last_frame": 22
+      },
+      {
+        "phase": "move/stopper",
+        "first_frame": 23,
+        "last_frame": 99
+      },
+      {
+        "phase": "release/left",
+        "first_frame": 100,
+        "last_frame": 116
+      }
+    ],
+    "checks": [
+      {
+        "metric": "at/stopper/tray/center",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "separation/stopper/bottle",
+        "value": 0.4745044812041769,
+        "range": [
+          0.14,
+          0.6
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.0022,
+        "p95_tcp_error_m": 0.00061,
+        "max_joint_sample_delta_rad": 0.12197
+      },
+      "right": {
+        "max_tcp_error_m": 0.00263,
+        "p95_tcp_error_m": 0.00124,
+        "max_joint_sample_delta_rad": 0.09925
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "06",
+    "title": "Centrifuge tube unloading",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06-poster.jpg",
+    "layout_reference": {
+      "poster": "task-06-poster.jpg",
+      "poster_sha256": "caeffe7783dd77d296fc51181c8f244a82ab2d4dfc02db658c5a3911416ed0ea",
+      "measurement_image": "task-06.mp4#t=0",
+      "objects": {
+        "centrifuge": [
+          197,
+          62,
+          "lid"
+        ],
+        "rack": [
+          97,
+          146,
+          "deck"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          85,
+          55
+        ],
+        "amber_bottle": [
+          45,
+          59
+        ],
+        "clear_bottle": [
+          307,
+          51
+        ],
+        "pipette_carousel": [
+          387,
+          104
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/centrifuge": {
+        "target_px": [
+          197,
+          62
+        ],
+        "projected_px": [
+          197.0,
+          62.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/rack": {
+        "target_px": [
+          97,
+          146
+        ],
+        "projected_px": [
+          97.0,
+          146.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          85,
+          55
+        ],
+        "projected_px": [
+          85.0,
+          55.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          45,
+          59
+        ],
+        "projected_px": [
+          45.0,
+          59.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          307,
+          51
+        ],
+        "projected_px": [
+          307.0,
+          51.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          387,
+          104
+        ],
+        "projected_px": [
+          387.0,
+          104.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 283,
+    "assets": {
+      "centrifuge": "centrifuge",
+      "rack": "rack",
+      "sample": "centrifuge_tube",
+      "balance_tube": "centrifuge_tube"
+    },
+    "events": [
+      {
+        "phase": "press/centrifuge",
+        "first_frame": 1,
+        "last_frame": 44
+      },
+      {
+        "phase": "actuate/centrifuge",
+        "first_frame": 45,
+        "last_frame": 98
+      },
+      {
+        "phase": "move/sample",
+        "first_frame": 99,
+        "last_frame": 181
+      },
+      {
+        "phase": "move/balance_tube",
+        "first_frame": 182,
+        "last_frame": 264
+      }
+    ],
+    "checks": [
+      {
+        "metric": "lid_error_from_vertical",
+        "value": 12,
+        "range": [
+          0,
+          30
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/sample/rack/a",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/balance_tube/rack/b",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.05881,
+        "p95_tcp_error_m": 0.0341,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.11491,
+        "p95_tcp_error_m": 0.04298,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "07",
+    "title": "Centrifuge tube loading",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-07-poster.jpg",
+    "layout_reference": {
+      "poster": "task-07-poster.jpg",
+      "poster_sha256": "2607ce10911bd78abdc83b90bf83413d2fddbdb9354a3c3ce6b8b73cc01ba3f1",
+      "measurement_image": "task-07.mp4#t=0",
+      "objects": {
+        "centrifuge": [
+          196,
+          71,
+          "lid"
+        ],
+        "rack": [
+          100,
+          140,
+          "deck"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          84,
+          56
+        ],
+        "amber_bottle": [
+          45,
+          65
+        ],
+        "clear_bottle": [
+          316,
+          61
+        ],
+        "pipette_carousel": [
+          355,
+          98
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-07-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-07.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/centrifuge": {
+        "target_px": [
+          196,
+          71
+        ],
+        "projected_px": [
+          196.0,
+          71.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/rack": {
+        "target_px": [
+          100,
+          140
+        ],
+        "projected_px": [
+          100.0,
+          140.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          84,
+          56
+        ],
+        "projected_px": [
+          84.0,
+          56.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          45,
+          65
+        ],
+        "projected_px": [
+          45.0,
+          65.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          316,
+          61
+        ],
+        "projected_px": [
+          316.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          355,
+          98
+        ],
+        "projected_px": [
+          355.0,
+          98.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 283,
+    "assets": {
+      "centrifuge": "centrifuge",
+      "rack": "rack",
+      "sample": "centrifuge_tube",
+      "balance_tube": "centrifuge_tube"
+    },
+    "events": [
+      {
+        "phase": "press/centrifuge",
+        "first_frame": 1,
+        "last_frame": 44
+      },
+      {
+        "phase": "actuate/centrifuge",
+        "first_frame": 45,
+        "last_frame": 98
+      },
+      {
+        "phase": "move/sample",
+        "first_frame": 99,
+        "last_frame": 181
+      },
+      {
+        "phase": "move/balance_tube",
+        "first_frame": 182,
+        "last_frame": 264
+      }
+    ],
+    "checks": [
+      {
+        "metric": "lid_error_from_vertical",
+        "value": 12,
+        "range": [
+          0,
+          30
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/sample/centrifuge/slot_a",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/balance_tube/centrifuge/slot_b",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "rotor_separation",
+        "value": 180.0,
+        "range": [
+          172.5,
+          187.5
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.04544,
+        "p95_tcp_error_m": 0.02961,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.08554,
+        "p95_tcp_error_m": 0.03314,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "08",
+    "title": "Oven loading and temperature setting",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08-poster.jpg",
+    "layout_reference": {
+      "poster": "task-08-poster.jpg",
+      "poster_sha256": "34e900f656d63d6a7cf1812d4722009cf3a47c9890edbb0adce6339e896ebee5",
+      "measurement_image": "task-08.mp4#t=0",
+      "objects": {
+        "oven": [
+          250,
+          151,
+          "oven_corner"
+        ],
+        "beaker": [
+          219,
+          116
+        ],
+        "flask": [
+          94,
+          122
+        ]
+      },
+      "backdrop": {
+        "funnel_rack": [
+          79,
+          3,
+          "shelf"
+        ],
+        "acrylic_rack": [
+          13,
+          48
+        ],
+        "clear_bottle": [
+          149,
+          45
+        ],
+        "wash_bottle": [
+          187,
+          48
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/oven": {
+        "target_px": [
+          250,
+          151
+        ],
+        "projected_px": [
+          250.0,
+          151.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/beaker": {
+        "target_px": [
+          219,
+          116
+        ],
+        "projected_px": [
+          219.0,
+          116.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/flask": {
+        "target_px": [
+          94,
+          122
+        ],
+        "projected_px": [
+          94.0,
+          122.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/funnel_rack": {
+        "target_px": [
+          79,
+          3
+        ],
+        "projected_px": [
+          79.0,
+          3.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          13,
+          48
+        ],
+        "projected_px": [
+          13.0,
+          48.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          149,
+          45
+        ],
+        "projected_px": [
+          149.0,
+          45.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          187,
+          48
+        ],
+        "projected_px": [
+          187.0,
+          48.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 458,
+    "assets": {
+      "oven": "oven",
+      "beaker": "beaker",
+      "flask": "flask"
+    },
+    "events": [
+      {
+        "phase": "actuate/oven",
+        "first_frame": 1,
+        "last_frame": 48
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 49,
+        "last_frame": 157
+      },
+      {
+        "phase": "move/flask",
+        "first_frame": 158,
+        "last_frame": 234
+      },
+      {
+        "phase": "move/flask",
+        "first_frame": 235,
+        "last_frame": 343
+      },
+      {
+        "phase": "actuate/oven",
+        "first_frame": 344,
+        "last_frame": 391
+      },
+      {
+        "phase": "actuate/oven",
+        "first_frame": 392,
+        "last_frame": 439
+      }
+    ],
+    "checks": [
+      {
+        "metric": "joint/oven/Door",
+        "value": 0,
+        "range": [
+          0,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/beaker/oven/rack_left",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/flask/oven/rack_right",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "opened/oven/Door",
+        "value": 55,
+        "range": [
+          10,
+          60
+        ],
+        "passed": true
+      },
+      {
+        "metric": "joint_abs/oven/Knob",
+        "value": 90,
+        "range": [
+          60,
+          120
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.0186,
+        "p95_tcp_error_m": 0.00021,
+        "max_joint_sample_delta_rad": 0.08525
+      },
+      "right": {
+        "max_tcp_error_m": 0.30029,
+        "p95_tcp_error_m": 0.21093,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "09",
+    "title": "Whole-sample solid weighing",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09-poster.jpg",
+    "layout_reference": {
+      "poster": "task-09-poster.jpg",
+      "poster_sha256": "403305c3e2b7224d7f8f14cfc545473b44253e78a31e673c47bc7d1714ad6e7e",
+      "measurement_image": "task-09.mp4#t=0",
+      "objects": {
+        "balance": [
+          288,
+          81,
+          "pan"
+        ],
+        "bottle": [
+          174,
+          125
+        ],
+        "boat": [
+          134,
+          126
+        ],
+        "tray": [
+          0,
+          104
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          65,
+          35
+        ],
+        "amber_bottle": [
+          23,
+          46
+        ],
+        "acrylic_rack": [
+          156,
+          42
+        ],
+        "clear_bottle": [
+          356,
+          38
+        ],
+        "wash_bottle": [
+          385,
+          56
+        ],
+        "pipette_carousel": [
+          411,
+          96
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/balance": {
+        "target_px": [
+          288,
+          81
+        ],
+        "projected_px": [
+          288.0,
+          81.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/bottle": {
+        "target_px": [
+          174,
+          125
+        ],
+        "projected_px": [
+          174.0,
+          125.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/boat": {
+        "target_px": [
+          134,
+          126
+        ],
+        "projected_px": [
+          134.0,
+          126.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          0,
+          104
+        ],
+        "projected_px": [
+          0.0,
+          104.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          65,
+          35
+        ],
+        "projected_px": [
+          65.0,
+          35.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          23,
+          46
+        ],
+        "projected_px": [
+          23.0,
+          46.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          156,
+          42
+        ],
+        "projected_px": [
+          156.0,
+          42.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          356,
+          38
+        ],
+        "projected_px": [
+          356.0,
+          38.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          385,
+          56
+        ],
+        "projected_px": [
+          385.0,
+          56.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          411,
+          96
+        ],
+        "projected_px": [
+          411.0,
+          96.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 384,
+    "assets": {
+      "balance": "balance",
+      "bottle": "weigh_bottle",
+      "boat": "boat",
+      "tray": "tray"
+    },
+    "events": [
+      {
+        "phase": "move/bottle",
+        "first_frame": 1,
+        "last_frame": 77
+      },
+      {
+        "phase": "tare/balance",
+        "first_frame": 78,
+        "last_frame": 120
+      },
+      {
+        "phase": "move/bottle",
+        "first_frame": 121,
+        "last_frame": 197
+      },
+      {
+        "phase": "solids/boat",
+        "first_frame": 198,
+        "last_frame": 288
+      },
+      {
+        "phase": "move/bottle",
+        "first_frame": 289,
+        "last_frame": 365
+      }
+    ],
+    "checks": [
+      {
+        "metric": "solids/bottle",
+        "value": 5,
+        "range": [
+          5,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "metric": "tare/balance",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "grams/balance",
+        "value": 0.25,
+        "range": [
+          0.2,
+          0.3
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.03247,
+        "p95_tcp_error_m": 0.00647,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.02554,
+        "p95_tcp_error_m": 0.00224,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "10",
+    "title": "Color-endpoint titration",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10-poster.jpg",
+    "layout_reference": {
+      "poster": "task-10-poster.jpg",
+      "poster_sha256": "6e76a9863370bb2dc281e55f2d5b5b35cdacc9f47419cfd2f329889c043c384c",
+      "measurement_image": "task-10.mp4#t=0",
+      "objects": {
+        "stirrer": [
+          234,
+          171,
+          "plate"
+        ],
+        "burette": [
+          241,
+          163,
+          "tip"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          99,
+          95
+        ],
+        "acrylic_rack": [
+          177,
+          98
+        ],
+        "funnel_rack": [
+          234,
+          61,
+          "shelf"
+        ],
+        "clear_bottle": [
+          302,
+          97
+        ],
+        "wash_bottle": [
+          341,
+          101
+        ],
+        "amber_bottle": [
+          63,
+          103
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/stirrer": {
+        "target_px": [
+          234,
+          171
+        ],
+        "projected_px": [
+          234.0,
+          171.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/burette": {
+        "target_px": [
+          241,
+          163
+        ],
+        "projected_px": [
+          242.23,
+          161.92
+        ],
+        "error_px": 1.641
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          99,
+          95
+        ],
+        "projected_px": [
+          99.0,
+          95.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          177,
+          98
+        ],
+        "projected_px": [
+          177.0,
+          98.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/funnel_rack": {
+        "target_px": [
+          234,
+          61
+        ],
+        "projected_px": [
+          234.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          302,
+          97
+        ],
+        "projected_px": [
+          302.0,
+          97.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          341,
+          101
+        ],
+        "projected_px": [
+          341.0,
+          101.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          63,
+          103
+        ],
+        "projected_px": [
+          63.0,
+          103.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 155,
+    "assets": {
+      "burette": "burette",
+      "stirrer": "stirrer",
+      "flask": "flask"
+    },
+    "events": [
+      {
+        "phase": "actuate/burette",
+        "first_frame": 1,
+        "last_frame": 48
+      },
+      {
+        "phase": "titrate/burette",
+        "first_frame": 49,
+        "last_frame": 88
+      },
+      {
+        "phase": "actuate/burette",
+        "first_frame": 89,
+        "last_frame": 136
+      }
+    ],
+    "checks": [
+      {
+        "metric": "opened/burette/Valve",
+        "value": 75,
+        "range": [
+          60,
+          105
+        ],
+        "passed": true
+      },
+      {
+        "metric": "joint_abs/burette/Valve",
+        "value": 0,
+        "range": [
+          0,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "progress/flask",
+        "value": 1.0,
+        "range": [
+          0.98,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.0,
+        "p95_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.0
+      },
+      "right": {
+        "max_tcp_error_m": 0.03077,
+        "p95_tcp_error_m": 0.0248,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "11",
+    "title": "Oven unloading",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11-poster.jpg",
+    "layout_reference": {
+      "poster": "task-11-poster.jpg",
+      "poster_sha256": "2ff84cfe3a7138987cd343fc15881abaed26eb5869ffa6bca3eba3b81912eca1",
+      "measurement_image": "task-11.mp4#t=0",
+      "objects": {
+        "oven": [
+          251,
+          152,
+          "oven_corner"
+        ],
+        "tray": [
+          123,
+          107
+        ]
+      },
+      "backdrop": {
+        "funnel_rack": [
+          79,
+          3,
+          "shelf"
+        ],
+        "acrylic_rack": [
+          13,
+          48
+        ],
+        "clear_bottle": [
+          149,
+          45
+        ],
+        "wash_bottle": [
+          187,
+          48
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/oven": {
+        "target_px": [
+          251,
+          152
+        ],
+        "projected_px": [
+          251.0,
+          152.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          123,
+          107
+        ],
+        "projected_px": [
+          123.0,
+          107.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/funnel_rack": {
+        "target_px": [
+          79,
+          3
+        ],
+        "projected_px": [
+          79.0,
+          3.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          13,
+          48
+        ],
+        "projected_px": [
+          13.0,
+          48.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          149,
+          45
+        ],
+        "projected_px": [
+          149.0,
+          45.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          187,
+          48
+        ],
+        "projected_px": [
+          187.0,
+          48.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 475,
+    "assets": {
+      "oven": "oven",
+      "beaker": "beaker",
+      "flask": "flask",
+      "tray": "tray"
+    },
+    "events": [
+      {
+        "phase": "actuate/oven",
+        "first_frame": 1,
+        "last_frame": 48
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 49,
+        "last_frame": 151
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 152,
+        "last_frame": 228
+      },
+      {
+        "phase": "move/flask",
+        "first_frame": 229,
+        "last_frame": 331
+      },
+      {
+        "phase": "move/flask",
+        "first_frame": 332,
+        "last_frame": 408
+      },
+      {
+        "phase": "actuate/oven",
+        "first_frame": 409,
+        "last_frame": 456
+      }
+    ],
+    "checks": [
+      {
+        "metric": "at/beaker/tray/left",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/flask/tray/right",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "joint/oven/Door",
+        "value": 0,
+        "range": [
+          0,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "metric": "opened/oven/Door",
+        "value": 55,
+        "range": [
+          10,
+          60
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.01579,
+        "p95_tcp_error_m": 0.00622,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.23922,
+        "p95_tcp_error_m": 0.13481,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "12",
+    "title": "Fehling water-bath test",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12-poster.jpg",
+    "layout_reference": {
+      "poster": "task-12-poster.jpg",
+      "poster_sha256": "83e6ac056993d5b166248145fe79b8f0f3d8b4849b7db8be355ebce7f89a9853",
+      "measurement_image": "task-12.mp4#t=0",
+      "objects": {
+        "rack": [
+          69,
+          118,
+          "deck"
+        ],
+        "bath": [
+          193,
+          145,
+          "plate"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          60,
+          56
+        ],
+        "amber_bottle": [
+          21,
+          64
+        ],
+        "clear_bottle": [
+          335,
+          58
+        ],
+        "wash_bottle": [
+          383,
+          66
+        ],
+        "pipette_carousel": [
+          414,
+          111
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/rack": {
+        "target_px": [
+          69,
+          118
+        ],
+        "projected_px": [
+          69.0,
+          118.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/bath": {
+        "target_px": [
+          193,
+          145
+        ],
+        "projected_px": [
+          193.0,
+          145.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          60,
+          56
+        ],
+        "projected_px": [
+          60.0,
+          56.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          21,
+          64
+        ],
+        "projected_px": [
+          21.0,
+          64.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          335,
+          58
+        ],
+        "projected_px": [
+          335.0,
+          58.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          383,
+          66
+        ],
+        "projected_px": [
+          383.0,
+          66.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          414,
+          111
+        ],
+        "projected_px": [
+          414.0,
+          111.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 239,
+    "assets": {
+      "rack": "rack",
+      "bath": "bath",
+      "tube": "test_tube"
+    },
+    "events": [
+      {
+        "phase": "move/tube",
+        "first_frame": 1,
+        "last_frame": 83
+      },
+      {
+        "phase": "reaction/tube",
+        "first_frame": 84,
+        "last_frame": 137
+      },
+      {
+        "phase": "move/tube",
+        "first_frame": 138,
+        "last_frame": 220
+      }
+    ],
+    "checks": [
+      {
+        "metric": "progress/tube",
+        "value": 1.0,
+        "range": [
+          0.95,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/tube/rack/a",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.02922,
+        "p95_tcp_error_m": 0.00977,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.0,
+        "p95_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.0
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "13",
+    "title": "Blue-bottle redox cycle",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13-poster.jpg",
+    "layout_reference": {
+      "poster": "task-13-poster.jpg",
+      "poster_sha256": "80e568025bf4b9d85145596ab9cf2608373470998d88aead2e4993b171e099c8",
+      "measurement_image": "task-13.mp4#t=0",
+      "objects": {
+        "cylinder_a": [
+          262,
+          132
+        ],
+        "cylinder_b": [
+          329,
+          145
+        ],
+        "flask": [
+          199,
+          163
+        ],
+        "indicator": [
+          158,
+          129
+        ],
+        "tray": [
+          88,
+          128
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          57,
+          54
+        ],
+        "acrylic_rack": [
+          104,
+          96
+        ],
+        "amber_bottle": [
+          23,
+          64
+        ],
+        "clear_bottle": [
+          338,
+          57
+        ],
+        "wash_bottle": [
+          390,
+          68
+        ],
+        "pipette_carousel": [
+          414,
+          114
+        ]
+      },
+      "inferred": {
+        "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/cylinder_a": {
+        "target_px": [
+          262,
+          132
+        ],
+        "projected_px": [
+          262.0,
+          132.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder_b": {
+        "target_px": [
+          329,
+          145
+        ],
+        "projected_px": [
+          329.0,
+          145.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/flask": {
+        "target_px": [
+          199,
+          163
+        ],
+        "projected_px": [
+          199.0,
+          163.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/indicator": {
+        "target_px": [
+          158,
+          129
+        ],
+        "projected_px": [
+          158.0,
+          129.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          88,
+          128
+        ],
+        "projected_px": [
+          88.0,
+          128.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          57,
+          54
+        ],
+        "projected_px": [
+          57.0,
+          54.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          104,
+          96
+        ],
+        "projected_px": [
+          104.0,
+          96.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          23,
+          64
+        ],
+        "projected_px": [
+          23.0,
+          64.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          338,
+          57
+        ],
+        "projected_px": [
+          338.0,
+          57.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          390,
+          68
+        ],
+        "projected_px": [
+          390.0,
+          68.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          414,
+          114
+        ],
+        "projected_px": [
+          414.0,
+          114.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "demonstrated",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 706,
+    "assets": {
+      "cylinder_a": "cylinder",
+      "cylinder_b": "cylinder",
+      "flask": "flask",
+      "tray": "tray",
+      "indicator": "weigh_bottle",
+      "rod": "rod"
+    },
+    "events": [
+      {
+        "phase": "pour/cylinder_a",
+        "first_frame": 1,
+        "last_frame": 137
+      },
+      {
+        "phase": "move/cylinder_a",
+        "first_frame": 138,
+        "last_frame": 214
+      },
+      {
+        "phase": "pour/cylinder_b",
+        "first_frame": 215,
+        "last_frame": 351
+      },
+      {
+        "phase": "move/cylinder_b",
+        "first_frame": 352,
+        "last_frame": 428
+      },
+      {
+        "phase": "dip/rod",
+        "first_frame": 429,
+        "last_frame": 511
+      },
+      {
+        "phase": "move/rod",
+        "first_frame": 512,
+        "last_frame": 569
+      },
+      {
+        "phase": "appearance/flask",
+        "first_frame": 570,
+        "last_frame": 599
+      },
+      {
+        "phase": "shake/flask",
+        "first_frame": 600,
+        "last_frame": 672
+      },
+      {
+        "phase": "appearance/flask",
+        "first_frame": 673,
+        "last_frame": 687
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/cylinder_a/flask",
+        "value": 0.93,
+        "range": [
+          0.91,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "fraction/cylinder_b/flask",
+        "value": 0.93,
+        "range": [
+          0.91,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "dipped/rod/indicator",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "seen/flask/colorless",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "seen/flask/blue",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "shaken/flask",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.02803,
+        "p95_tcp_error_m": 0.00395,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.0695,
+        "p95_tcp_error_m": 0.00332,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "14",
+    "title": "Target-mass powder weighing",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/main/assets/media/task-14-poster.jpg",
+    "split": "demonstrated",
+    "physics": "rigid scene, no native task controller in the rebuilt scenes",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 468,
+    "assets": {
+      "balance": "balance",
+      "boat": "boat",
+      "powder": "bottle",
+      "spoon_holder": "beaker",
+      "spoon": "spoon"
+    },
+    "events": [
+      {
+        "phase": "move/boat",
+        "first_frame": 1,
+        "last_frame": 93
+      },
+      {
+        "phase": "tare/balance",
+        "first_frame": 94,
+        "last_frame": 144
+      },
+      {
+        "phase": "dose/spoon",
+        "first_frame": 145,
+        "last_frame": 402
+      },
+      {
+        "phase": "move/spoon",
+        "first_frame": 403,
+        "last_frame": 457
+      }
+    ],
+    "checks": [
+      {
+        "metric": "grams/balance",
+        "value": 0.1999999999999993,
+        "range": [
+          0.18000000000000002,
+          0.22
+        ],
+        "passed": true
+      },
+      {
+        "metric": "tare/balance",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/spoon/spoon_holder/spoon_rest",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "p95_tcp_error_m": 0.0,
+        "max_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.2111
+      },
+      "right": {
+        "p95_tcp_error_m": 0.0,
+        "max_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.2591
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "appearance_reference": {
+      "task": "task_14_fixed_weight_weighing",
+      "dataset": "InternRobotics/WETOP-Bench-Train",
+      "revision": "043dbdb6a26134876bebf82b4468d922f614d0d9",
+      "episode": 0,
+      "fps": 15,
+      "state_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/data/chunk-000/episode_000000.parquet",
+      "initial_state_source": "Frame 0 arm joints and gripper positions mapped to this scene using the released R5a URDF, lifted arm bases and the reference TCP offset. Subsequent actions are locally scripted.",
+      "initial_joints_rad": {
+        "left": [
+          -0.009814775,
+          -0.007438646,
+          0.004768268,
+          -0.009494875,
+          -0.041028008,
+          -0.026893618
+        ],
+        "right": [
+          -0.043679234,
+          0.03147218,
+          0.010871783,
+          0.029945349,
+          0.007158535,
+          0.076767623
+        ]
+      },
+      "initial_arms": {
+        "left": {
+          "tcp_world_m": [
+            -0.25269,
+            -0.3026,
+            0.85916
+          ],
+          "euler_xyz_deg": [
+            -1.547,
+            -0.155,
+            91.788
+          ],
+          "jaw_fraction": 0.0403
+        },
+        "right": {
+          "tcp_world_m": [
+            0.25989,
+            -0.30075,
+            0.86294
+          ],
+          "euler_xyz_deg": [
+            4.402,
+            -0.535,
+            87.087
+          ],
+          "jaw_fraction": 0.0416
+        }
+      },
+      "video_url_template": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/videos/chunk-000/video.{view}_camera_view/episode_000000.mp4",
+      "views": {
+        "overlook": "0 s: bench layout, balance outline, pan and parked spoon; 95 s: boat on the pan",
+        "left": "0 and 15 s: rectangular weighing boat; 35 and 55 s: pan profile and five housing vents",
+        "right": "0 s: open square-bodied jar, pale grains and transparent spoon holder; 75 s: spoon ends",
+        "top": "0 s: front panel, PWR and TARE keys, 0.00 g; 115 s: 0.14 g"
+      },
+      "validation_source": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation",
+      "model_origin": {
+        "from_validation": [
+          "table",
+          "graduated cylinder",
+          "acrylic rack",
+          "glass rod",
+          "amber bottle",
+          "blue-cap bottle",
+          "wash bottle",
+          "tip box",
+          "pipette carousel",
+          "background cabinet"
+        ],
+        "reconstructed_from_rgb": [
+          "balance",
+          "weighing boat",
+          "powder jar",
+          "powder grains",
+          "spoon",
+          "spoon beaker",
+          "small rear sample cup"
+        ]
+      },
+      "camera_fit": "The head view is an effective mount fitted to the deck, LCD and keypad landmarks at frame 0. Dimensions, material response and occluded geometry are estimates. The local motion and scale readings are scripted.",
+      "camera_overrides": {
+        "top_camera": {
+          "translation_m": [
+            0.0654,
+            0.0166,
+            -0.0003
+          ],
+          "down_pitch_deg": 40.07
+        }
+      }
+    },
+    "camera_overrides": {
+      "top_camera": {
+        "translation_m": [
+          0.0654,
+          0.0166,
+          -0.0003
+        ],
+        "down_pitch_deg": 40.07
+      }
+    },
+    "layout_reference": {
+      "poster": "task-14-poster.jpg",
+      "poster_sha256": "3e3b0d75028d05f5511cbf64e4d16fbae49d33cd559bfb7956c3c4bc14ee7f9e",
+      "measurement_image": "episode_000000 overlook frame 0",
+      "objects": {
+        "balance": [
+          202,
+          118,
+          "pan"
+        ],
+        "boat": [
+          103,
+          146
+        ],
+        "powder": [
+          251,
+          146
+        ],
+        "spoon_holder": [
+          312,
+          133
+        ]
+      },
+      "backdrop": {
+        "acrylic_rack": [
+          151,
+          62
+        ],
+        "wash_bottle": [
+          318,
+          59
+        ],
+        "clear_bottle": [
+          271,
+          59
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-14-poster.jpg",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/videos/chunk-000/video.overlook_camera_view/episode_000000.mp4#t=0"
+    },
+    "layout_landmarks": {
+      "objects/balance": {
+        "target_px": [
+          202,
+          118
+        ],
+        "projected_px": [
+          203.29,
+          119.06
+        ],
+        "error_px": 1.669
+      },
+      "objects/boat": {
+        "target_px": [
+          103,
+          146
+        ],
+        "projected_px": [
+          107.74,
+          144.52
+        ],
+        "error_px": 4.97
+      },
+      "objects/powder": {
+        "target_px": [
+          251,
+          146
+        ],
+        "projected_px": [
+          249.21,
+          143.91
+        ],
+        "error_px": 2.754
+      },
+      "objects/spoon_holder": {
+        "target_px": [
+          312,
+          133
+        ],
+        "projected_px": [
+          309.09,
+          134.31
+        ],
+        "error_px": 3.192
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          151,
+          62
+        ],
+        "projected_px": [
+          149.35,
+          55.65
+        ],
+        "error_px": 6.566
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          318,
+          59
+        ],
+        "projected_px": [
+          311.81,
+          61.39
+        ],
+        "error_px": 6.636
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          271,
+          59
+        ],
+        "projected_px": [
+          266.71,
+          63.52
+        ],
+        "error_px": 6.231
+      }
+    },
+    "contact_pass": true
+  },
+  {
+    "task": "15",
+    "title": "Oven retrieval, transfer and shaking",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png",
+    "layout_reference": {
+      "poster": "task-15.png",
+      "poster_sha256": "d54aa94e6424ce3f34e907e4fb6b590dbe11dd6e1ee27ba2dfbe84416a7438e3",
+      "measurement_image": "task-15.png",
+      "comparison_phase": "oven door open, before removing the beaker",
+      "objects": {
+        "oven": [
+          251,
+          152,
+          "oven_corner"
+        ],
+        "cylinder_a": [
+          77,
+          130
+        ],
+        "cylinder_b": [
+          115,
+          110
+        ]
+      },
+      "backdrop": {
+        "funnel_rack": [
+          79,
+          3,
+          "shelf"
+        ],
+        "acrylic_rack": [
+          13,
+          48
+        ],
+        "clear_bottle": [
+          149,
+          45
+        ],
+        "wash_bottle": [
+          187,
+          48
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png"
+    },
+    "layout_landmarks": {
+      "objects/oven": {
+        "target_px": [
+          251,
+          152
+        ],
+        "projected_px": [
+          251.0,
+          152.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder_a": {
+        "target_px": [
+          77,
+          130
+        ],
+        "projected_px": [
+          77.0,
+          130.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder_b": {
+        "target_px": [
+          115,
+          110
+        ],
+        "projected_px": [
+          115.0,
+          110.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/funnel_rack": {
+        "target_px": [
+          79,
+          3
+        ],
+        "projected_px": [
+          79.0,
+          3.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          13,
+          48
+        ],
+        "projected_px": [
+          13.0,
+          48.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          149,
+          45
+        ],
+        "projected_px": [
+          149.0,
+          45.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          187,
+          48
+        ],
+        "projected_px": [
+          187.0,
+          48.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 719,
+    "assets": {
+      "oven": "oven",
+      "beaker": "beaker",
+      "flask": "flask",
+      "cylinder_a": "cylinder",
+      "cylinder_b": "cylinder"
+    },
+    "events": [
+      {
+        "phase": "actuate/oven",
+        "first_frame": 1,
+        "last_frame": 48
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 49,
+        "last_frame": 151
+      },
+      {
+        "phase": "actuate/oven",
+        "first_frame": 152,
+        "last_frame": 199
+      },
+      {
+        "phase": "pour/cylinder_a",
+        "first_frame": 200,
+        "last_frame": 336
+      },
+      {
+        "phase": "move/cylinder_a",
+        "first_frame": 337,
+        "last_frame": 413
+      },
+      {
+        "phase": "pour/cylinder_b",
+        "first_frame": 414,
+        "last_frame": 550
+      },
+      {
+        "phase": "move/cylinder_b",
+        "first_frame": 551,
+        "last_frame": 627
+      },
+      {
+        "phase": "shake/beaker",
+        "first_frame": 628,
+        "last_frame": 700
+      }
+    ],
+    "checks": [
+      {
+        "metric": "joint/oven/Door",
+        "value": 0,
+        "range": [
+          0,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "metric": "opened/oven/Door",
+        "value": 55,
+        "range": [
+          10,
+          60
+        ],
+        "passed": true
+      },
+      {
+        "metric": "fraction/cylinder_a/beaker",
+        "value": 0.92,
+        "range": [
+          0.9,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "fraction/cylinder_b/beaker",
+        "value": 0.92,
+        "range": [
+          0.9,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "shaken/beaker",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/flask/oven/rack_right",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.00296,
+        "p95_tcp_error_m": 0.00081,
+        "max_joint_sample_delta_rad": 0.10893
+      },
+      "right": {
+        "max_tcp_error_m": 0.06769,
+        "p95_tcp_error_m": 0.02432,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "16",
+    "title": "MOF funnel transfer and stirrer setup",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png",
+    "layout_reference": {
+      "poster": "task-16.png",
+      "poster_sha256": "8738a6814114da91ffb7e57142830bb5e23a2b68a3da70058487aab886f94187",
+      "measurement_image": "task-16.png",
+      "objects": {
+        "cylinder": [
+          180,
+          125
+        ],
+        "receiver": [
+          216,
+          161
+        ],
+        "stirrer": [
+          101,
+          142,
+          "plate"
+        ],
+        "funnel_rack": [
+          312,
+          90,
+          "shelf"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          67,
+          50
+        ],
+        "clear_bottle": [
+          157,
+          51
+        ],
+        "amber_bottle": [
+          218,
+          66
+        ],
+        "wash_bottle": [
+          306,
+          59
+        ],
+        "pipette_carousel": [
+          382,
+          65
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png"
+    },
+    "layout_landmarks": {
+      "objects/cylinder": {
+        "target_px": [
+          180,
+          125
+        ],
+        "projected_px": [
+          180.0,
+          125.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/receiver": {
+        "target_px": [
+          216,
+          161
+        ],
+        "projected_px": [
+          216.0,
+          161.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/stirrer": {
+        "target_px": [
+          101,
+          142
+        ],
+        "projected_px": [
+          101.0,
+          142.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/funnel_rack": {
+        "target_px": [
+          312,
+          90
+        ],
+        "projected_px": [
+          312.0,
+          90.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          67,
+          50
+        ],
+        "projected_px": [
+          67.0,
+          50.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          157,
+          51
+        ],
+        "projected_px": [
+          157.0,
+          51.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          218,
+          66
+        ],
+        "projected_px": [
+          218.0,
+          66.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          306,
+          59
+        ],
+        "projected_px": [
+          306.0,
+          59.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          382,
+          65
+        ],
+        "projected_px": [
+          382.0,
+          65.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 464,
+    "assets": {
+      "cylinder": "cylinder",
+      "receiver": "flask",
+      "funnel_rack": "funnel_rack",
+      "funnel": "funnel",
+      "stirrer": "stirrer"
+    },
+    "events": [
+      {
+        "phase": "move/funnel",
+        "first_frame": 1,
+        "last_frame": 77
+      },
+      {
+        "phase": "pour/cylinder",
+        "first_frame": 78,
+        "last_frame": 214
+      },
+      {
+        "phase": "move/cylinder",
+        "first_frame": 215,
+        "last_frame": 291
+      },
+      {
+        "phase": "move/funnel",
+        "first_frame": 292,
+        "last_frame": 368
+      },
+      {
+        "phase": "move/receiver",
+        "first_frame": 369,
+        "last_frame": 445
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/cylinder/receiver",
+        "value": 0.9400000000000001,
+        "range": [
+          0.9199999999999999,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/funnel/funnel_rack/center",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/receiver/stirrer/plate",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.00869,
+        "p95_tcp_error_m": 0.0014,
+        "max_joint_sample_delta_rad": 0.10779
+      },
+      "right": {
+        "max_tcp_error_m": 0.05451,
+        "p95_tcp_error_m": 0.0323,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "17",
+    "title": "Copper-sulfate dissolution",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png",
+    "layout_reference": {
+      "poster": "task-17.png",
+      "poster_sha256": "18851eb9b805bf4c6a0fc9244ad5746c14f9cd0094af3e87dfa90d21e2e0a5ac",
+      "measurement_image": "task-17.png",
+      "objects": {
+        "balance": [
+          273,
+          97,
+          "pan"
+        ],
+        "cylinder": [
+          117,
+          151
+        ],
+        "beaker": [
+          175,
+          148
+        ],
+        "tray": [
+          43,
+          161
+        ]
+      },
+      "backdrop": {
+        "reagent_jar": [
+          185,
+          110
+        ],
+        "sample_cup": [
+          229,
+          61
+        ],
+        "acrylic_rack": [
+          51,
+          105
+        ],
+        "clear_bottle": [
+          271,
+          62
+        ],
+        "amber_bottle": [
+          29,
+          67
+        ],
+        "wash_bottle": [
+          329,
+          53
+        ],
+        "tip_box": [
+          387,
+          57
+        ],
+        "pipette_carousel": [
+          416,
+          145
+        ]
+      },
+      "inferred": {
+        "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png"
+    },
+    "layout_landmarks": {
+      "objects/balance": {
+        "target_px": [
+          273,
+          97
+        ],
+        "projected_px": [
+          273.0,
+          97.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/cylinder": {
+        "target_px": [
+          117,
+          151
+        ],
+        "projected_px": [
+          117.0,
+          151.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/beaker": {
+        "target_px": [
+          175,
+          148
+        ],
+        "projected_px": [
+          175.0,
+          148.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/tray": {
+        "target_px": [
+          43,
+          161
+        ],
+        "projected_px": [
+          43.0,
+          161.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/reagent_jar": {
+        "target_px": [
+          185,
+          110
+        ],
+        "projected_px": [
+          185.0,
+          110.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/sample_cup": {
+        "target_px": [
+          229,
+          61
+        ],
+        "projected_px": [
+          229.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          51,
+          105
+        ],
+        "projected_px": [
+          51.0,
+          105.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          271,
+          62
+        ],
+        "projected_px": [
+          271.0,
+          62.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          29,
+          67
+        ],
+        "projected_px": [
+          29.0,
+          67.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          329,
+          53
+        ],
+        "projected_px": [
+          329.0,
+          53.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          387,
+          57
+        ],
+        "projected_px": [
+          387.0,
+          57.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          416,
+          145
+        ],
+        "projected_px": [
+          416.0,
+          145.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 476,
+    "assets": {
+      "balance": "balance",
+      "boat": "boat",
+      "beaker": "beaker",
+      "tray": "tray",
+      "cylinder": "cylinder",
+      "rod": "rod"
+    },
+    "events": [
+      {
+        "phase": "solids/boat",
+        "first_frame": 1,
+        "last_frame": 91
+      },
+      {
+        "phase": "pour/cylinder",
+        "first_frame": 92,
+        "last_frame": 228
+      },
+      {
+        "phase": "move/cylinder",
+        "first_frame": 229,
+        "last_frame": 305
+      },
+      {
+        "phase": "mix/rod",
+        "first_frame": 306,
+        "last_frame": 375
+      },
+      {
+        "phase": "move/rod",
+        "first_frame": 376,
+        "last_frame": 433
+      },
+      {
+        "phase": "appearance/beaker",
+        "first_frame": 434,
+        "last_frame": 457
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/cylinder/beaker",
+        "value": 0.96,
+        "range": [
+          0.94,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "mixed/beaker",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/rod/tray/center",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "solids/beaker",
+        "value": 5,
+        "range": [
+          5,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "metric": "seen/beaker/dissolved",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.13676,
+        "p95_tcp_error_m": 0.031,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.03201,
+        "p95_tcp_error_m": 0.00701,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "18",
+    "title": "Silver-mirror water-bath test",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-18.png",
+    "layout_reference": {
+      "poster": "task-18.png",
+      "poster_sha256": "f2998d6f6384e816d5970ae6c2c6b3f6079cede80f7547dc87d0d103a9c7967e",
+      "measurement_image": "task-18.png",
+      "objects": {
+        "rack": [
+          69,
+          148,
+          "deck"
+        ],
+        "bath": [
+          194,
+          153,
+          "plate"
+        ]
+      },
+      "backdrop": {
+        "tip_box": [
+          63,
+          57
+        ],
+        "amber_bottle": [
+          22,
+          67
+        ],
+        "clear_bottle": [
+          337,
+          58
+        ],
+        "wash_bottle": [
+          389,
+          66
+        ],
+        "pipette_carousel": [
+          414,
+          114
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-18.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-18.png"
+    },
+    "layout_landmarks": {
+      "objects/rack": {
+        "target_px": [
+          69,
+          148
+        ],
+        "projected_px": [
+          69.0,
+          148.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/bath": {
+        "target_px": [
+          194,
+          153
+        ],
+        "projected_px": [
+          194.0,
+          153.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          63,
+          57
+        ],
+        "projected_px": [
+          63.0,
+          57.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          22,
+          67
+        ],
+        "projected_px": [
+          22.0,
+          67.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          337,
+          58
+        ],
+        "projected_px": [
+          337.0,
+          58.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          389,
+          66
+        ],
+        "projected_px": [
+          389.0,
+          66.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          414,
+          114
+        ],
+        "projected_px": [
+          414.0,
+          114.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 239,
+    "assets": {
+      "rack": "rack",
+      "bath": "bath",
+      "tube": "test_tube"
+    },
+    "events": [
+      {
+        "phase": "move/tube",
+        "first_frame": 1,
+        "last_frame": 83
+      },
+      {
+        "phase": "reaction/tube",
+        "first_frame": 84,
+        "last_frame": 137
+      },
+      {
+        "phase": "move/tube",
+        "first_frame": 138,
+        "last_frame": 220
+      }
+    ],
+    "checks": [
+      {
+        "metric": "progress/tube",
+        "value": 1.0,
+        "range": [
+          0.95,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/tube/rack/a",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.02836,
+        "p95_tcp_error_m": 0.00906,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.0,
+        "p95_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.0
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "19",
+    "title": "Held-out target-mass weighing",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png",
+    "layout_reference": {
+      "poster": "task-19.png",
+      "poster_sha256": "d731f7ccde0ad62bcd18ad05b482f916d879bec94606f012099203ebc195b3a8",
+      "measurement_image": "task-19.png",
+      "objects": {
+        "balance": [
+          198,
+          122,
+          "pan"
+        ],
+        "powder": [
+          260,
+          144
+        ],
+        "spoon_holder": [
+          303,
+          137
+        ]
+      },
+      "backdrop": {
+        "cylinder": [
+          75,
+          53
+        ],
+        "sample_cup": [
+          235,
+          65
+        ],
+        "tip_box": [
+          387,
+          59
+        ],
+        "amber_bottle": [
+          23,
+          61
+        ],
+        "clear_bottle": [
+          271,
+          55
+        ],
+        "wash_bottle": [
+          331,
+          57
+        ],
+        "pipette_carousel": [
+          1,
+          140
+        ],
+        "acrylic_rack": [
+          155,
+          60
+        ]
+      },
+      "inferred": {
+        "boat": "Reset beside the balance as in Task14. The public still shows the boat on the pan.",
+        "spoon": "Seated inside the spoon holder."
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-19.png"
+    },
+    "layout_landmarks": {
+      "objects/balance": {
+        "target_px": [
+          198,
+          122
+        ],
+        "projected_px": [
+          198.0,
+          122.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/powder": {
+        "target_px": [
+          260,
+          144
+        ],
+        "projected_px": [
+          260.0,
+          144.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/spoon_holder": {
+        "target_px": [
+          303,
+          137
+        ],
+        "projected_px": [
+          303.0,
+          137.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/cylinder": {
+        "target_px": [
+          75,
+          53
+        ],
+        "projected_px": [
+          75.0,
+          53.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/sample_cup": {
+        "target_px": [
+          235,
+          65
+        ],
+        "projected_px": [
+          235.0,
+          65.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tip_box": {
+        "target_px": [
+          387,
+          59
+        ],
+        "projected_px": [
+          387.0,
+          59.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/amber_bottle": {
+        "target_px": [
+          23,
+          61
+        ],
+        "projected_px": [
+          23.0,
+          61.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/clear_bottle": {
+        "target_px": [
+          271,
+          55
+        ],
+        "projected_px": [
+          271.0,
+          55.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          331,
+          57
+        ],
+        "projected_px": [
+          331.0,
+          57.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          1,
+          140
+        ],
+        "projected_px": [
+          1.0,
+          140.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          155,
+          60
+        ],
+        "projected_px": [
+          155.0,
+          60.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 468,
+    "assets": {
+      "balance": "balance",
+      "boat": "boat",
+      "powder": "bottle",
+      "spoon_holder": "beaker",
+      "spoon": "spoon"
+    },
+    "events": [
+      {
+        "phase": "move/boat",
+        "first_frame": 1,
+        "last_frame": 93
+      },
+      {
+        "phase": "tare/balance",
+        "first_frame": 94,
+        "last_frame": 144
+      },
+      {
+        "phase": "dose/spoon",
+        "first_frame": 145,
+        "last_frame": 402
+      },
+      {
+        "phase": "move/spoon",
+        "first_frame": 403,
+        "last_frame": 457
+      }
+    ],
+    "checks": [
+      {
+        "metric": "grams/balance",
+        "value": 0.11999999999999922,
+        "range": [
+          0.09999999999999999,
+          0.13999999999999999
+        ],
+        "passed": true
+      },
+      {
+        "metric": "tare/balance",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/spoon/spoon_holder/spoon_rest",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "p95_tcp_error_m": 0.0,
+        "max_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.2053
+      },
+      "right": {
+        "p95_tcp_error_m": 0.0,
+        "max_tcp_error_m": 0.0,
+        "max_joint_sample_delta_rad": 0.2864
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  },
+  {
+    "task": "20",
+    "title": "Evaporative-crystallization setup",
+    "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png",
+    "layout_reference": {
+      "poster": "task-20.png",
+      "poster_sha256": "8a8f89a7176ee285fc170537a56ea1f01c9e55437d11e8027a1ee1545ffa6629",
+      "measurement_image": "task-20.png",
+      "objects": {
+        "ring_stand": [
+          206,
+          164,
+          "ring"
+        ],
+        "beaker": [
+          145,
+          151
+        ],
+        "dish": [
+          304,
+          163
+        ],
+        "lamp": [
+          257,
+          148
+        ]
+      },
+      "backdrop": {
+        "acrylic_rack": [
+          294,
+          114
+        ],
+        "wash_bottle": [
+          327,
+          60
+        ],
+        "pipette_carousel": [
+          68,
+          76
+        ],
+        "tray": [
+          371,
+          152
+        ]
+      },
+      "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png",
+      "image_size": [
+        400,
+        300
+      ],
+      "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png"
+    },
+    "layout_landmarks": {
+      "objects/ring_stand": {
+        "target_px": [
+          206,
+          164
+        ],
+        "projected_px": [
+          206.0,
+          164.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/beaker": {
+        "target_px": [
+          145,
+          151
+        ],
+        "projected_px": [
+          145.0,
+          151.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/dish": {
+        "target_px": [
+          304,
+          163
+        ],
+        "projected_px": [
+          304.0,
+          163.0
+        ],
+        "error_px": 0.0
+      },
+      "objects/lamp": {
+        "target_px": [
+          257,
+          148
+        ],
+        "projected_px": [
+          257.0,
+          148.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/acrylic_rack": {
+        "target_px": [
+          294,
+          114
+        ],
+        "projected_px": [
+          294.0,
+          114.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/wash_bottle": {
+        "target_px": [
+          327,
+          60
+        ],
+        "projected_px": [
+          327.0,
+          60.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/pipette_carousel": {
+        "target_px": [
+          68,
+          76
+        ],
+        "projected_px": [
+          68.0,
+          76.0
+        ],
+        "error_px": 0.0
+      },
+      "backdrop/tray": {
+        "target_px": [
+          371,
+          152
+        ],
+        "projected_px": [
+          371.0,
+          152.0
+        ],
+        "error_px": 0.0
+      }
+    },
+    "split": "zero-shot",
+    "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+    "reference": "scripted object motion plus reduced-order behavior",
+    "fps": 15,
+    "frames": 370,
+    "assets": {
+      "ring_stand": "ring_stand",
+      "lamp": "lamp",
+      "dish": "dish",
+      "beaker": "beaker"
+    },
+    "events": [
+      {
+        "phase": "move/lamp",
+        "first_frame": 1,
+        "last_frame": 60
+      },
+      {
+        "phase": "move/dish",
+        "first_frame": 61,
+        "last_frame": 137
+      },
+      {
+        "phase": "pour/beaker",
+        "first_frame": 138,
+        "last_frame": 274
+      },
+      {
+        "phase": "move/beaker",
+        "first_frame": 275,
+        "last_frame": 351
+      }
+    ],
+    "checks": [
+      {
+        "metric": "fraction/beaker/dish",
+        "value": 0.95,
+        "range": [
+          0.9299999999999999,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/lamp/ring_stand/wick",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "metric": "at/dish/ring_stand/ring",
+        "value": 1,
+        "range": [
+          1,
+          1
+        ],
+        "passed": true
+      }
+    ],
+    "reference_pass": true,
+    "visual_ik_error": {
+      "left": {
+        "max_tcp_error_m": 0.04291,
+        "p95_tcp_error_m": 0.01592,
+        "max_joint_sample_delta_rad": 0.16
+      },
+      "right": {
+        "max_tcp_error_m": 0.0705,
+        "p95_tcp_error_m": 0.02201,
+        "max_joint_sample_delta_rad": 0.16
+      }
+    },
+    "cameras": [
+      "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+      "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+      "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+      "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+    ],
+    "camera_rig": "wetop_public_demo_fit_v1",
+    "contact_pass": true
+  }
+]

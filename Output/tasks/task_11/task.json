@@ -1,0 +1,216 @@
+{
+  "task": "11",
+  "title": "Oven unloading",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11-poster.jpg",
+  "layout_reference": {
+    "poster": "task-11-poster.jpg",
+    "poster_sha256": "2ff84cfe3a7138987cd343fc15881abaed26eb5869ffa6bca3eba3b81912eca1",
+    "measurement_image": "task-11.mp4#t=0",
+    "objects": {
+      "oven": [
+        251,
+        152,
+        "oven_corner"
+      ],
+      "tray": [
+        123,
+        107
+      ]
+    },
+    "backdrop": {
+      "funnel_rack": [
+        79,
+        3,
+        "shelf"
+      ],
+      "acrylic_rack": [
+        13,
+        48
+      ],
+      "clear_bottle": [
+        149,
+        45
+      ],
+      "wash_bottle": [
+        187,
+        48
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-11.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/oven": {
+      "target_px": [
+        251,
+        152
+      ],
+      "projected_px": [
+        251.0,
+        152.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        123,
+        107
+      ],
+      "projected_px": [
+        123.0,
+        107.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/funnel_rack": {
+      "target_px": [
+        79,
+        3
+      ],
+      "projected_px": [
+        79.0,
+        3.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        13,
+        48
+      ],
+      "projected_px": [
+        13.0,
+        48.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        149,
+        45
+      ],
+      "projected_px": [
+        149.0,
+        45.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        187,
+        48
+      ],
+      "projected_px": [
+        187.0,
+        48.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 475,
+  "assets": {
+    "oven": "oven",
+    "beaker": "beaker",
+    "flask": "flask",
+    "tray": "tray"
+  },
+  "events": [
+    {
+      "phase": "actuate/oven",
+      "first_frame": 1,
+      "last_frame": 48
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 49,
+      "last_frame": 151
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 152,
+      "last_frame": 228
+    },
+    {
+      "phase": "move/flask",
+      "first_frame": 229,
+      "last_frame": 331
+    },
+    {
+      "phase": "move/flask",
+      "first_frame": 332,
+      "last_frame": 408
+    },
+    {
+      "phase": "actuate/oven",
+      "first_frame": 409,
+      "last_frame": 456
+    }
+  ],
+  "checks": [
+    {
+      "metric": "at/beaker/tray/left",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/flask/tray/right",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "joint/oven/Door",
+      "value": 0,
+      "range": [
+        0,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "metric": "opened/oven/Door",
+      "value": 55,
+      "range": [
+        10,
+        60
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.01579,
+      "p95_tcp_error_m": 0.00622,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.23922,
+      "p95_tcp_error_m": 0.13481,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

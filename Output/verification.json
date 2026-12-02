@@ -1,0 +1,612 @@
+{
+  "simulator": "Isaac Sim 4.1.0 / PhysX; two GeForce RTX 3090 devices",
+  "usd_portability": "All resolved USD dependencies are inside the bundle. OmniPBR.mdl is supplied by Isaac Sim.",
+  "reference_sampling_hz": 60,
+  "physx_hz": 240,
+  "penetration_failure_mm": 1.0,
+  "reset_max_displacement_m": 0.015,
+  "layout_landmark_coordinates": "400 x 300 public overlook image; reprojection measures the calibrated landmarks",
+  "geometry_scope": "Rigid triangle surfaces for robot links, objects and bench, tested at four samples per frame interval. Internal mounting interfaces and material visuals excluded.",
+  "rollout": "Actual joint drives and contact forces. Outcome checks use observed rigid motion plus the reduced-order material model.",
+  "tasks": {
+    "01": {
+      "reference_frames": 320,
+      "contact_samples": 1277,
+      "geometry_passed": true,
+      "landmarks": 8,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.8001286954354866,
+        "report": "verification/reset/task_01.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3964924996,
+          "passed": false,
+          "observations": 320,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "fraction/flask/cylinder",
+            "retained/flask/cylinder",
+            "upright/flask"
+          ],
+          "report": "verification/reference_drives/task_01/episode_0000.json"
+        }
+      ]
+    },
+    "02": {
+      "reference_frames": 361,
+      "contact_samples": 1441,
+      "geometry_passed": true,
+      "landmarks": 9,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "max_displacement_mm": 0.8030678037600105,
+        "report": "verification/reset/task_02.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3141116543,
+          "passed": false,
+          "observations": 361,
+          "max_depth_mm": 0.0030994415283203125,
+          "failed_checks": [
+            "fraction/cylinder/beaker",
+            "mixed/beaker",
+            "at/rod/tray/center"
+          ],
+          "report": "verification/reference_drives/task_02/episode_0000.json"
+        }
+      ]
+    },
+    "03": {
+      "reference_frames": 176,
+      "contact_samples": 701,
+      "geometry_passed": true,
+      "landmarks": 8,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.8000088214511959,
+        "report": "verification/reset/task_03.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2613022947,
+          "passed": false,
+          "observations": 176,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "at/bar/beaker/inside",
+            "at/beaker/stirrer/plate"
+          ],
+          "report": "verification/reference_drives/task_03/episode_0000.json"
+        }
+      ]
+    },
+    "04": {
+      "reference_frames": 310,
+      "contact_samples": 1237,
+      "geometry_passed": true,
+      "landmarks": 10,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "max_displacement_mm": 2.369273432541365,
+        "report": "verification/reset/task_04.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 1874364848,
+          "passed": false,
+          "observations": 310,
+          "max_depth_mm": 2.584420144557953e-05,
+          "failed_checks": [
+            "fraction/cylinder/receiver",
+            "at/funnel/receiver/neck"
+          ],
+          "report": "verification/reference_drives/task_04/episode_0000.json"
+        }
+      ]
+    },
+    "05": {
+      "reference_frames": 135,
+      "contact_samples": 537,
+      "geometry_passed": true,
+      "landmarks": 6,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "max_displacement_mm": 0.8001879616023237,
+        "report": "verification/reset/task_05.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 161328693,
+          "passed": false,
+          "observations": 135,
+          "max_depth_mm": 2.584420144557953e-05,
+          "failed_checks": [
+            "at/stopper/tray/center",
+            "separation/stopper/bottle"
+          ],
+          "report": "verification/reference_drives/task_05/episode_0000.json"
+        }
+      ]
+    },
+    "06": {
+      "reference_frames": 283,
+      "contact_samples": 1129,
+      "geometry_passed": true,
+      "landmarks": 6,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.2669770187254158,
+        "report": "verification/reset/task_06.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2617721224,
+          "passed": false,
+          "observations": 283,
+          "max_depth_mm": 0.3769323229789734,
+          "failed_checks": [
+            "lid_error_from_vertical",
+            "at/sample/rack/a",
+            "at/balance_tube/rack/b"
+          ],
+          "report": "verification/reference_drives/task_06/episode_0000.json"
+        }
+      ]
+    },
+    "07": {
+      "reference_frames": 283,
+      "contact_samples": 1129,
+      "geometry_passed": true,
+      "landmarks": 6,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.6719827945422325,
+        "report": "verification/reset/task_07.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 1369798745,
+          "passed": false,
+          "observations": 283,
+          "max_depth_mm": 0.0,
+          "failed_checks": [
+            "lid_error_from_vertical",
+            "at/sample/centrifuge/slot_a",
+            "at/balance_tube/centrifuge/slot_b",
+            "rotor_separation",
+            "arm_tracking_p95_rad",
+            "sample_lift_m",
+            "lid_open_during_sample_deg",
+            "sample_slot_error_m",
+            "sample_tilt_deg",
+            "balance_tube_lift_m",
+            "lid_open_during_balance_tube_deg",
+            "balance_tube_slot_error_m",
+            "balance_tube_tilt_deg",
+            "slot_separation_deg"
+          ],
+          "report": "verification/reference_drives/task_07/episode_0000.json"
+        }
+      ]
+    },
+    "08": {
+      "reference_frames": 458,
+      "contact_samples": 1829,
+      "geometry_passed": true,
+      "landmarks": 7,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.8000088124708894,
+        "report": "verification/reset/task_08.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3026431988,
+          "passed": false,
+          "observations": 458,
+          "max_depth_mm": 0.34604594111442566,
+          "failed_checks": [
+            "joint/oven/Door",
+            "at/beaker/oven/rack_left",
+            "at/flask/oven/rack_right",
+            "opened/oven/Door",
+            "joint_abs/oven/Knob"
+          ],
+          "report": "verification/reference_drives/task_08/episode_0000.json"
+        }
+      ]
+    },
+    "09": {
+      "reference_frames": 384,
+      "contact_samples": 1533,
+      "geometry_passed": true,
+      "landmarks": 10,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.800008923627674,
+        "report": "verification/reset/task_09.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2214077229,
+          "passed": false,
+          "observations": 384,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "solids/bottle",
+            "tare/balance",
+            "grams/balance"
+          ],
+          "report": "verification/reference_drives/task_09/episode_0000.json"
+        }
+      ]
+    },
+    "10": {
+      "reference_frames": 155,
+      "contact_samples": 617,
+      "geometry_passed": true,
+      "landmarks": 8,
+      "max_reprojection_error_px": 1.641,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 2.1637256656975428,
+        "report": "verification/reset/task_10.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3587916967,
+          "passed": false,
+          "observations": 155,
+          "max_depth_mm": 0.0,
+          "failed_checks": [
+            "joint_abs/burette/Valve"
+          ],
+          "report": "verification/reference_drives/task_10/episode_0000.json"
+        }
+      ]
+    },
+    "11": {
+      "reference_frames": 475,
+      "contact_samples": 1897,
+      "geometry_passed": true,
+      "landmarks": 6,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.6000706773292928,
+        "report": "verification/reset/task_11.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2218153353,
+          "passed": false,
+          "observations": 475,
+          "max_depth_mm": 0.0,
+          "failed_checks": [
+            "at/beaker/tray/left",
+            "at/flask/tray/right",
+            "opened/oven/Door"
+          ],
+          "report": "verification/reference_drives/task_11/episode_0000.json"
+        }
+      ]
+    },
+    "12": {
+      "reference_frames": 239,
+      "contact_samples": 953,
+      "geometry_passed": true,
+      "landmarks": 7,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.6868244639102655,
+        "report": "verification/reset/task_12.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3997073654,
+          "passed": false,
+          "observations": 239,
+          "max_depth_mm": 0.011742115020751953,
+          "failed_checks": [
+            "progress/tube",
+            "at/tube/rack/a"
+          ],
+          "report": "verification/reference_drives/task_12/episode_0000.json"
+        }
+      ]
+    },
+    "13": {
+      "reference_frames": 706,
+      "contact_samples": 2821,
+      "geometry_passed": true,
+      "landmarks": 11,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "max_displacement_mm": 0.8031285603588771,
+        "report": "verification/reset/task_13.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2807452510,
+          "passed": false,
+          "observations": 706,
+          "max_depth_mm": 0.0030994415283203125,
+          "failed_checks": [
+            "fraction/cylinder_a/flask",
+            "fraction/cylinder_b/flask",
+            "dipped/rod/indicator",
+            "seen/flask/colorless",
+            "seen/flask/blue",
+            "shaken/flask"
+          ],
+          "report": "verification/reference_drives/task_13/episode_0000.json"
+        }
+      ]
+    },
+    "14": {
+      "reference_frames": 468,
+      "contact_samples": 1869,
+      "geometry_passed": true,
+      "landmarks": 7,
+      "max_reprojection_error_px": 6.636,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.913650428864461,
+        "report": "verification/reset/task_14.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 121999420,
+          "passed": false,
+          "observations": 468,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "grams/balance",
+            "tare/balance",
+            "at/spoon/spoon_holder/spoon_rest"
+          ],
+          "report": "verification/reference_drives/task_14/episode_0000.json"
+        },
+        {
+          "episode": 1,
+          "seed": 2115591069,
+          "passed": false,
+          "observations": 468,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "grams/balance",
+            "tare/balance",
+            "at/spoon/spoon_holder/spoon_rest"
+          ],
+          "report": "verification/reference_drives/task_14/episode_0001.json"
+        }
+      ]
+    },
+    "15": {
+      "reference_frames": 719,
+      "contact_samples": 2873,
+      "geometry_passed": true,
+      "landmarks": 7,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.8001279878140789,
+        "report": "verification/reset/task_15.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2228439693,
+          "passed": false,
+          "observations": 719,
+          "max_depth_mm": 0.0,
+          "failed_checks": [
+            "opened/oven/Door",
+            "fraction/cylinder_a/beaker",
+            "fraction/cylinder_b/beaker",
+            "shaken/beaker"
+          ],
+          "report": "verification/reference_drives/task_15/episode_0000.json"
+        }
+      ]
+    },
+    "16": {
+      "reference_frames": 464,
+      "contact_samples": 1853,
+      "geometry_passed": true,
+      "landmarks": 9,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 2.369384060263101,
+        "report": "verification/reset/task_16.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3884535365,
+          "passed": false,
+          "observations": 464,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "fraction/cylinder/receiver",
+            "at/receiver/stirrer/plate"
+          ],
+          "report": "verification/reference_drives/task_16/episode_0000.json"
+        }
+      ]
+    },
+    "17": {
+      "reference_frames": 476,
+      "contact_samples": 1901,
+      "geometry_passed": true,
+      "landmarks": 12,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "max_displacement_mm": 0.8031875835937111,
+        "report": "verification/reset/task_17.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 2512055177,
+          "passed": false,
+          "observations": 476,
+          "max_depth_mm": 0.33223628997802734,
+          "failed_checks": [
+            "fraction/cylinder/beaker",
+            "mixed/beaker",
+            "at/rod/tray/center",
+            "solids/beaker",
+            "seen/beaker/dissolved"
+          ],
+          "report": "verification/reference_drives/task_17/episode_0000.json"
+        }
+      ]
+    },
+    "18": {
+      "reference_frames": 239,
+      "contact_samples": 953,
+      "geometry_passed": true,
+      "landmarks": 7,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "max_displacement_mm": 0.6875993090710564,
+        "report": "verification/reset/task_18.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 3941510019,
+          "passed": false,
+          "observations": 239,
+          "max_depth_mm": 0.37103891372680664,
+          "failed_checks": [
+            "progress/tube",
+            "at/tube/rack/a"
+          ],
+          "report": "verification/reference_drives/task_18/episode_0000.json"
+        }
+      ]
+    },
+    "19": {
+      "reference_frames": 468,
+      "contact_samples": 1869,
+      "geometry_passed": true,
+      "landmarks": 11,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "max_displacement_mm": 0.9142553084990395,
+        "report": "verification/reset/task_19.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 4088419074,
+          "passed": false,
+          "observations": 468,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "failed_checks": [
+            "grams/balance",
+            "tare/balance"
+          ],
+          "report": "verification/reference_drives/task_19/episode_0000.json"
+        }
+      ]
+    },
+    "20": {
+      "reference_frames": 370,
+      "contact_samples": 1477,
+      "geometry_passed": true,
+      "landmarks": 8,
+      "max_reprojection_error_px": 0.0,
+      "reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "max_displacement_mm": 1.2000250819199723,
+        "report": "verification/reset/task_20.json"
+      },
+      "reference_drives": [
+        {
+          "episode": 0,
+          "seed": 1013476761,
+          "passed": false,
+          "observations": 370,
+          "max_depth_mm": 2.584420144557953e-05,
+          "failed_checks": [
+            "fraction/beaker/dish",
+            "at/lamp/ring_stand/wick",
+            "at/dish/ring_stand/ring"
+          ],
+          "report": "verification/reference_drives/task_20/episode_0000.json"
+        }
+      ]
+    }
+  },
+  "assets_sha256": "70e8bf5f44e371212b8275e055aecc123fb01fc59d7fdf86d86677fa7b7d0072",
+  "totals": {
+    "tasks": 20,
+    "reference_frames": 7489,
+    "reference_contact_samples": 29896,
+    "reference_geometry_passed": 20,
+    "reset_passed": 20,
+    "largest_reset_penetration_mm": 0.0030994415283203125,
+    "largest_reset_displacement_mm": 2.369384060263101,
+    "registered_landmarks": 163,
+    "largest_landmark_error_px": 6.636,
+    "largest_rollout_penetration_mm": 0.3769323229789734,
+    "reference_drive_episodes": 21,
+    "reference_drive_within_contact_limit": 21,
+    "reference_drive_successes": 0
+  }
+}

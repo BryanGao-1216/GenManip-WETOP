@@ -1,0 +1,319 @@
+{
+  "task": "14",
+  "title": "Target-mass powder weighing",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/main/assets/media/task-14-poster.jpg",
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 468,
+  "assets": {
+    "balance": "balance",
+    "boat": "boat",
+    "powder": "bottle",
+    "spoon_holder": "beaker",
+    "spoon": "spoon"
+  },
+  "events": [
+    {
+      "phase": "move/boat",
+      "first_frame": 1,
+      "last_frame": 93
+    },
+    {
+      "phase": "tare/balance",
+      "first_frame": 94,
+      "last_frame": 144
+    },
+    {
+      "phase": "dose/spoon",
+      "first_frame": 145,
+      "last_frame": 402
+    },
+    {
+      "phase": "move/spoon",
+      "first_frame": 403,
+      "last_frame": 457
+    }
+  ],
+  "checks": [
+    {
+      "metric": "grams/balance",
+      "value": 0.1999999999999993,
+      "range": [
+        0.18000000000000002,
+        0.22
+      ],
+      "passed": true
+    },
+    {
+      "metric": "tare/balance",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/spoon/spoon_holder/spoon_rest",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "p95_tcp_error_m": 0.0,
+      "max_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.2111
+    },
+    "right": {
+      "p95_tcp_error_m": 0.0,
+      "max_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.2591
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "appearance_reference": {
+    "task": "task_14_fixed_weight_weighing",
+    "dataset": "InternRobotics/WETOP-Bench-Train",
+    "revision": "043dbdb6a26134876bebf82b4468d922f614d0d9",
+    "episode": 0,
+    "fps": 15,
+    "state_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/data/chunk-000/episode_000000.parquet",
+    "initial_state_source": "Frame 0 arm joints and gripper positions mapped to this scene using the released R5a URDF, lifted arm bases and the reference TCP offset. Subsequent actions are locally scripted.",
+    "initial_joints_rad": {
+      "left": [
+        -0.009814775,
+        -0.007438646,
+        0.004768268,
+        -0.009494875,
+        -0.041028008,
+        -0.026893618
+      ],
+      "right": [
+        -0.043679234,
+        0.03147218,
+        0.010871783,
+        0.029945349,
+        0.007158535,
+        0.076767623
+      ]
+    },
+    "initial_arms": {
+      "left": {
+        "tcp_world_m": [
+          -0.25269,
+          -0.3026,
+          0.85916
+        ],
+        "euler_xyz_deg": [
+          -1.547,
+          -0.155,
+          91.788
+        ],
+        "jaw_fraction": 0.0403
+      },
+      "right": {
+        "tcp_world_m": [
+          0.25989,
+          -0.30075,
+          0.86294
+        ],
+        "euler_xyz_deg": [
+          4.402,
+          -0.535,
+          87.087
+        ],
+        "jaw_fraction": 0.0416
+      }
+    },
+    "video_url_template": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/videos/chunk-000/video.{view}_camera_view/episode_000000.mp4",
+    "views": {
+      "overlook": "0 s: bench layout, balance outline, pan and parked spoon; 95 s: boat on the pan",
+      "left": "0 and 15 s: rectangular weighing boat; 35 and 55 s: pan profile and five housing vents",
+      "right": "0 s: open square-bodied jar, pale grains and transparent spoon holder; 75 s: spoon ends",
+      "top": "0 s: front panel, PWR and TARE keys, 0.00 g; 115 s: 0.14 g"
+    },
+    "validation_source": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation",
+    "model_origin": {
+      "from_validation": [
+        "table",
+        "graduated cylinder",
+        "acrylic rack",
+        "glass rod",
+        "amber bottle",
+        "blue-cap bottle",
+        "wash bottle",
+        "tip box",
+        "pipette carousel",
+        "background cabinet"
+      ],
+      "reconstructed_from_rgb": [
+        "balance",
+        "weighing boat",
+        "powder jar",
+        "powder grains",
+        "spoon",
+        "spoon beaker",
+        "small rear sample cup"
+      ]
+    },
+    "camera_fit": "The head view is an effective mount fitted to the deck, LCD and keypad landmarks at frame 0. Dimensions, material response and occluded geometry are estimates. The local motion and scale readings are scripted.",
+    "camera_overrides": {
+      "top_camera": {
+        "translation_m": [
+          0.0654,
+          0.0166,
+          -0.0003
+        ],
+        "down_pitch_deg": 40.07
+      }
+    }
+  },
+  "camera_overrides": {
+    "top_camera": {
+      "translation_m": [
+        0.0654,
+        0.0166,
+        -0.0003
+      ],
+      "down_pitch_deg": 40.07
+    }
+  },
+  "layout_reference": {
+    "poster": "task-14-poster.jpg",
+    "poster_sha256": "3e3b0d75028d05f5511cbf64e4d16fbae49d33cd559bfb7956c3c4bc14ee7f9e",
+    "measurement_image": "episode_000000 overlook frame 0",
+    "objects": {
+      "balance": [
+        202,
+        118,
+        "pan"
+      ],
+      "boat": [
+        103,
+        146
+      ],
+      "powder": [
+        251,
+        146
+      ],
+      "spoon_holder": [
+        312,
+        133
+      ]
+    },
+    "backdrop": {
+      "acrylic_rack": [
+        151,
+        62
+      ],
+      "wash_bottle": [
+        318,
+        59
+      ],
+      "clear_bottle": [
+        271,
+        59
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-14-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/videos/chunk-000/video.overlook_camera_view/episode_000000.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/balance": {
+      "target_px": [
+        202,
+        118
+      ],
+      "projected_px": [
+        203.29,
+        119.06
+      ],
+      "error_px": 1.669
+    },
+    "objects/boat": {
+      "target_px": [
+        103,
+        146
+      ],
+      "projected_px": [
+        107.74,
+        144.52
+      ],
+      "error_px": 4.97
+    },
+    "objects/powder": {
+      "target_px": [
+        251,
+        146
+      ],
+      "projected_px": [
+        249.21,
+        143.91
+      ],
+      "error_px": 2.754
+    },
+    "objects/spoon_holder": {
+      "target_px": [
+        312,
+        133
+      ],
+      "projected_px": [
+        309.09,
+        134.31
+      ],
+      "error_px": 3.192
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        151,
+        62
+      ],
+      "projected_px": [
+        149.35,
+        55.65
+      ],
+      "error_px": 6.566
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        318,
+        59
+      ],
+      "projected_px": [
+        311.81,
+        61.39
+      ],
+      "error_px": 6.636
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        271,
+        59
+      ],
+      "projected_px": [
+        266.71,
+        63.52
+      ],
+      "error_px": 6.231
+    }
+  },
+  "contact_pass": true
+}

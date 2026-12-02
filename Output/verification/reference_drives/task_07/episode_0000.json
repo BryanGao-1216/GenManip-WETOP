@@ -1,0 +1,211 @@
+{
+  "task": "07",
+  "mode": "physical_contact_probe",
+  "samples": 283,
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 1.875945228590861,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 47972,
+    "max_depth_mm": 0.0,
+    "worst_pair": [],
+    "worst_tick": null,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "button_travel/centrifuge/Button": {
+      "value": 0.003522709012031555,
+      "range": [
+        0.0015,
+        0.009
+      ],
+      "passed": true
+    },
+    "lid_error_from_vertical": {
+      "value": 62.68598897755865,
+      "range": [
+        0,
+        30
+      ],
+      "passed": false
+    },
+    "at/sample/centrifuge/slot_a": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "at/balance_tube/centrifuge/slot_b": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "rotor_separation": {
+      "value": 9.276007999609202,
+      "range": [
+        172.5,
+        187.5
+      ],
+      "passed": false
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 283,
+      "expected": 283
+    },
+    "contact_depth": {
+      "passed": true
+    },
+    "verification_window_s": {
+      "value": 0.7999999999999972,
+      "range": [
+        0.4,
+        0.9
+      ],
+      "passed": true
+    },
+    "arm_motion_rad": {
+      "value": 3.1447571516036987,
+      "range": [
+        0.08,
+        6.3
+      ],
+      "passed": true
+    },
+    "arm_tracking_p95_rad": {
+      "value": 1.7408101381284071,
+      "range": [
+        0.0,
+        0.15
+      ],
+      "passed": false
+    },
+    "final_grippers_open_m": {
+      "value": 0.043999869376420975,
+      "range": [
+        0.035,
+        0.05
+      ],
+      "passed": true
+    },
+    "button_travel_m": {
+      "value": 0.0035226941108703613,
+      "range": [
+        0.0015,
+        0.009
+      ],
+      "passed": true
+    },
+    "sample_lift_m": {
+      "value": 0.0,
+      "range": [
+        0.045,
+        0.4
+      ],
+      "passed": false
+    },
+    "lid_open_during_sample_deg": {
+      "value": 5.807061112764451,
+      "range": [
+        60.0,
+        110.0
+      ],
+      "passed": false
+    },
+    "sample_slot_error_m": {
+      "value": 0.3963922890002197,
+      "range": [
+        0.0,
+        0.012
+      ],
+      "passed": false
+    },
+    "sample_settled_motion_m": {
+      "value": 0.0,
+      "range": [
+        0.0,
+        0.004
+      ],
+      "passed": true
+    },
+    "sample_tilt_deg": {
+      "value": 0.0,
+      "range": [
+        15.0,
+        35.0
+      ],
+      "passed": false
+    },
+    "balance_tube_lift_m": {
+      "value": 0.0,
+      "range": [
+        0.045,
+        0.4
+      ],
+      "passed": false
+    },
+    "lid_open_during_balance_tube_deg": {
+      "value": 5.7625282535433735,
+      "range": [
+        60.0,
+        110.0
+      ],
+      "passed": false
+    },
+    "balance_tube_slot_error_m": {
+      "value": 0.43707573177759446,
+      "range": [
+        0.0,
+        0.012
+      ],
+      "passed": false
+    },
+    "balance_tube_settled_motion_m": {
+      "value": 0.0,
+      "range": [
+        0.0,
+        0.004
+      ],
+      "passed": true
+    },
+    "balance_tube_tilt_deg": {
+      "value": 0.0,
+      "range": [
+        15.0,
+        35.0
+      ],
+      "passed": false
+    },
+    "slot_separation_deg": {
+      "value": 9.276007999609202,
+      "range": [
+        172.5,
+        180.0
+      ],
+      "passed": false
+    }
+  },
+  "execution_passed": false
+}

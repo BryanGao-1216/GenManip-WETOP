@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Run independent, contact-monitored Isaac Sim episodes for a local task selection."""
+
+import argparse
+import importlib
+import json
+import traceback
+from pathlib import Path
+
+from capture import preload_aws_sdk
+
+
+def selection(value):
+    if not isinstance(value, dict) or not value:
+        raise ValueError(
+            "tasks must map task IDs (1..20), or just all, to positive episode counts"
+        )
+    result = {}
+    for key, count in value.items():
+        if type(count) is not int or count <= 0:
+            raise ValueError(f"Invalid episode count for {key!r}: {count!r}")
+        if key == "all" and len(value) == 1:
+            return {n: count for n in range(1, 21)}
+        if (
+            not isinstance(key, str)
+            or not key.isascii()
+            or not key.isdecimal()
+            or int(key) not in range(1, 21)
+        ):
+            raise ValueError(f"Unknown task ID: {key!r}")
+        n = int(key)
+        if n in result:
+            raise ValueError(f"Duplicate task: {key}")
+        result[n] = count
+    return result
+
+
+def unique_object(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError(f"Duplicate field: {key}")
+        result[key] = value
+    return result
+
+
+def write_summary(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    )
+    tmp.replace(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--config", type=Path, default=Path(__file__).with_name("benchmark.json")
+    )
+    package = Path(__file__).resolve().parent.parent
+    default_suite = (
+        package
+        if (package / "tasks").is_dir()
+        else package.parent / "saved/wetop_suite"
+    )
+    parser.add_argument("--suite", type=Path, default=default_suite)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--gpu", type=int, default=0)
+    parser.add_argument(
+        "--reset-check",
+        action="store_true",
+        help="Measure a one-second PhysX reset and settle for each episode",
+    )
+    parser.add_argument(
+        "--policy",
+        metavar="MODULE:FACTORY",
+        help="Episode factory(task_id, seed) returning a joint-target policy",
+    )
+    args = parser.parse_args()
+    try:
+        config = json.loads(args.config.read_text(), object_pairs_hook=unique_object)
+        schedule = selection(config["tasks"])
+        for task in schedule:
+            folder = args.suite / f"tasks/task_{task:02}"
+            for name in (
+                "scene.usdc",
+                "task.json",
+                "actions.json",
+                "joint_reference.json",
+                "frames.jsonl",
+            ):
+                if not (folder / name).is_file():
+                    raise ValueError(f"Missing {folder / name}")
+        if args.gpu < 0 or args.seed < 0:
+            raise ValueError("gpu and seed must be nonnegative")
+        if args.policy and args.reset_check:
+            raise ValueError("--policy requires a rollout")
+        if args.policy and len(args.policy.split(":")) != 2:
+            raise ValueError("Use --policy module:factory")
+        args.output.mkdir(parents=True, exist_ok=False)
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        parser.error(str(exc))
+
+    from physics_probe import close_simulation, simulate
+
+    preload_aws_sdk()
+    from isaacsim import SimulationApp
+
+    app = SimulationApp(
+        {
+            "headless": True,
+            "active_gpu": args.gpu,
+            "physics_gpu": args.gpu,
+            "multi_gpu": False,
+        }
+    )
+    episodes = []
+    summary = {
+        "tasks": schedule,
+        "base_seed": args.seed,
+        "gpu": args.gpu,
+        "policy": args.policy or "reference_joint_drives",
+        "mode": "physx_reset" if args.reset_check else "physx_rigid_motion",
+        "episodes": episodes,
+        "by_task": {},
+    }
+    exit_code = 1
+    try:
+        import numpy as np
+        from omni.isaac.core import World
+
+        factory = None
+        if args.policy:
+            module, symbol = args.policy.split(":")
+            factory = getattr(importlib.import_module(module), symbol)
+        for task, count in schedule.items():
+            folder = (args.suite / f"tasks/task_{task:02}").resolve()
+            completed = 0
+            for episode in range(count):
+                seed = int(
+                    np.random.SeedSequence([args.seed, task, episode]).generate_state(
+                        1
+                    )[0]
+                )
+                dest = args.output / f"task_{task:02}/episode_{episode:04}"
+                dest.mkdir(parents=True)
+                entry = {
+                    "task": task,
+                    "episode": episode,
+                    "seed": seed,
+                    "report": str((dest / "probe.json").relative_to(args.output)),
+                }
+                try:
+                    if World.instance() is not None:
+                        World.instance().stop()
+                        World.clear_instance()
+                    policy = factory(task, seed) if factory else None
+                    if factory and not callable(policy):
+                        raise TypeError("Policy factory must return a callable")
+                    simulate(
+                        app, folder, dest, policy=policy, reset_only=args.reset_check
+                    )
+                    probe = json.loads((dest / "probe.json").read_text())
+                    entry["passed"] = probe["execution_passed"]
+                except Exception as exc:
+                    entry.update(passed=False, error=f"{type(exc).__name__}: {exc}")
+                    write_summary(dest / "error.json", entry)
+                    entry["report"] = str(
+                        (dest / "error.json").relative_to(args.output)
+                    )
+                episodes.append(entry)
+                completed += int(entry["passed"])
+                summary["by_task"][f"{task:02}"] = {
+                    "requested": count,
+                    "completed": episode + 1,
+                    "passed": completed,
+                    "success_rate": completed / (episode + 1),
+                }
+                write_summary(args.output / "summary.json", summary)
+                print(
+                    f"Task {task:02} episode {episode + 1}/{count}: {entry}", flush=True
+                )
+        exit_code = 0 if all(row["passed"] for row in episodes) else 2
+    except Exception:
+        traceback.print_exc()
+    finally:
+        close_simulation(app, exit_code)
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1 @@
+The r5a_left_arm.yml planner configuration retains its NVIDIA cuRobo template notice and is distributed subject to LICENSE.curobo (research/evaluation use). Robot-specific parameters, URDF and meshes were supplied by the AI Lab team. The simulator and cuRobo implementation are not bundled.

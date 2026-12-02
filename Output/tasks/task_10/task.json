@@ -1,0 +1,222 @@
+{
+  "task": "10",
+  "title": "Color-endpoint titration",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10-poster.jpg",
+  "layout_reference": {
+    "poster": "task-10-poster.jpg",
+    "poster_sha256": "6e76a9863370bb2dc281e55f2d5b5b35cdacc9f47419cfd2f329889c043c384c",
+    "measurement_image": "task-10.mp4#t=0",
+    "objects": {
+      "stirrer": [
+        234,
+        171,
+        "plate"
+      ],
+      "burette": [
+        241,
+        163,
+        "tip"
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        99,
+        95
+      ],
+      "acrylic_rack": [
+        177,
+        98
+      ],
+      "funnel_rack": [
+        234,
+        61,
+        "shelf"
+      ],
+      "clear_bottle": [
+        302,
+        97
+      ],
+      "wash_bottle": [
+        341,
+        101
+      ],
+      "amber_bottle": [
+        63,
+        103
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-10.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/stirrer": {
+      "target_px": [
+        234,
+        171
+      ],
+      "projected_px": [
+        234.0,
+        171.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/burette": {
+      "target_px": [
+        241,
+        163
+      ],
+      "projected_px": [
+        242.23,
+        161.92
+      ],
+      "error_px": 1.641
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        99,
+        95
+      ],
+      "projected_px": [
+        99.0,
+        95.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        177,
+        98
+      ],
+      "projected_px": [
+        177.0,
+        98.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/funnel_rack": {
+      "target_px": [
+        234,
+        61
+      ],
+      "projected_px": [
+        234.0,
+        61.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        302,
+        97
+      ],
+      "projected_px": [
+        302.0,
+        97.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        341,
+        101
+      ],
+      "projected_px": [
+        341.0,
+        101.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        63,
+        103
+      ],
+      "projected_px": [
+        63.0,
+        103.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 155,
+  "assets": {
+    "burette": "burette",
+    "stirrer": "stirrer",
+    "flask": "flask"
+  },
+  "events": [
+    {
+      "phase": "actuate/burette",
+      "first_frame": 1,
+      "last_frame": 48
+    },
+    {
+      "phase": "titrate/burette",
+      "first_frame": 49,
+      "last_frame": 88
+    },
+    {
+      "phase": "actuate/burette",
+      "first_frame": 89,
+      "last_frame": 136
+    }
+  ],
+  "checks": [
+    {
+      "metric": "opened/burette/Valve",
+      "value": 75,
+      "range": [
+        60,
+        105
+      ],
+      "passed": true
+    },
+    {
+      "metric": "joint_abs/burette/Valve",
+      "value": 0,
+      "range": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "progress/flask",
+      "value": 1.0,
+      "range": [
+        0.98,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.0,
+      "p95_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.0
+    },
+    "right": {
+      "max_tcp_error_m": 0.03077,
+      "p95_tcp_error_m": 0.0248,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

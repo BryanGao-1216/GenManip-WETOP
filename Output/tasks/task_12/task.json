@@ -1,0 +1,197 @@
+{
+  "task": "12",
+  "title": "Fehling water-bath test",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12-poster.jpg",
+  "layout_reference": {
+    "poster": "task-12-poster.jpg",
+    "poster_sha256": "83e6ac056993d5b166248145fe79b8f0f3d8b4849b7db8be355ebce7f89a9853",
+    "measurement_image": "task-12.mp4#t=0",
+    "objects": {
+      "rack": [
+        69,
+        118,
+        "deck"
+      ],
+      "bath": [
+        193,
+        145,
+        "plate"
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        60,
+        56
+      ],
+      "amber_bottle": [
+        21,
+        64
+      ],
+      "clear_bottle": [
+        335,
+        58
+      ],
+      "wash_bottle": [
+        383,
+        66
+      ],
+      "pipette_carousel": [
+        414,
+        111
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-12.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/rack": {
+      "target_px": [
+        69,
+        118
+      ],
+      "projected_px": [
+        69.0,
+        118.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/bath": {
+      "target_px": [
+        193,
+        145
+      ],
+      "projected_px": [
+        193.0,
+        145.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        60,
+        56
+      ],
+      "projected_px": [
+        60.0,
+        56.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        21,
+        64
+      ],
+      "projected_px": [
+        21.0,
+        64.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        335,
+        58
+      ],
+      "projected_px": [
+        335.0,
+        58.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        383,
+        66
+      ],
+      "projected_px": [
+        383.0,
+        66.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        414,
+        111
+      ],
+      "projected_px": [
+        414.0,
+        111.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 239,
+  "assets": {
+    "rack": "rack",
+    "bath": "bath",
+    "tube": "test_tube"
+  },
+  "events": [
+    {
+      "phase": "move/tube",
+      "first_frame": 1,
+      "last_frame": 83
+    },
+    {
+      "phase": "reaction/tube",
+      "first_frame": 84,
+      "last_frame": 137
+    },
+    {
+      "phase": "move/tube",
+      "first_frame": 138,
+      "last_frame": 220
+    }
+  ],
+  "checks": [
+    {
+      "metric": "progress/tube",
+      "value": 1.0,
+      "range": [
+        0.95,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/tube/rack/a",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.02922,
+      "p95_tcp_error_m": 0.00977,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.0,
+      "p95_tcp_error_m": 0.0,
+      "max_joint_sample_delta_rad": 0.0
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

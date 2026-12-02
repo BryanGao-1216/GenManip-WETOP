@@ -1,0 +1,26 @@
+[
+  [
+    "move",
+    "bar",
+    "beaker",
+    "inside",
+    "left",
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  [
+    "move",
+    "beaker",
+    "stirrer",
+    "plate",
+    "right",
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+]

@@ -1,0 +1,226 @@
+{
+  "task": "20",
+  "title": "Evaporative-crystallization setup",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png",
+  "layout_reference": {
+    "poster": "task-20.png",
+    "poster_sha256": "8a8f89a7176ee285fc170537a56ea1f01c9e55437d11e8027a1ee1545ffa6629",
+    "measurement_image": "task-20.png",
+    "objects": {
+      "ring_stand": [
+        206,
+        164,
+        "ring"
+      ],
+      "beaker": [
+        145,
+        151
+      ],
+      "dish": [
+        304,
+        163
+      ],
+      "lamp": [
+        257,
+        148
+      ]
+    },
+    "backdrop": {
+      "acrylic_rack": [
+        294,
+        114
+      ],
+      "wash_bottle": [
+        327,
+        60
+      ],
+      "pipette_carousel": [
+        68,
+        76
+      ],
+      "tray": [
+        371,
+        152
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-20.png"
+  },
+  "layout_landmarks": {
+    "objects/ring_stand": {
+      "target_px": [
+        206,
+        164
+      ],
+      "projected_px": [
+        206.0,
+        164.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/beaker": {
+      "target_px": [
+        145,
+        151
+      ],
+      "projected_px": [
+        145.0,
+        151.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/dish": {
+      "target_px": [
+        304,
+        163
+      ],
+      "projected_px": [
+        304.0,
+        163.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/lamp": {
+      "target_px": [
+        257,
+        148
+      ],
+      "projected_px": [
+        257.0,
+        148.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        294,
+        114
+      ],
+      "projected_px": [
+        294.0,
+        114.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        327,
+        60
+      ],
+      "projected_px": [
+        327.0,
+        60.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        68,
+        76
+      ],
+      "projected_px": [
+        68.0,
+        76.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tray": {
+      "target_px": [
+        371,
+        152
+      ],
+      "projected_px": [
+        371.0,
+        152.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "zero-shot",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 370,
+  "assets": {
+    "ring_stand": "ring_stand",
+    "lamp": "lamp",
+    "dish": "dish",
+    "beaker": "beaker"
+  },
+  "events": [
+    {
+      "phase": "move/lamp",
+      "first_frame": 1,
+      "last_frame": 60
+    },
+    {
+      "phase": "move/dish",
+      "first_frame": 61,
+      "last_frame": 137
+    },
+    {
+      "phase": "pour/beaker",
+      "first_frame": 138,
+      "last_frame": 274
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 275,
+      "last_frame": 351
+    }
+  ],
+  "checks": [
+    {
+      "metric": "fraction/beaker/dish",
+      "value": 0.95,
+      "range": [
+        0.9299999999999999,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/lamp/ring_stand/wick",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/dish/ring_stand/ring",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.04291,
+      "p95_tcp_error_m": 0.01592,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.0705,
+      "p95_tcp_error_m": 0.02201,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

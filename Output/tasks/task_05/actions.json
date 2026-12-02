@@ -1,0 +1,23 @@
+[
+  [
+    "hold",
+    "bottle",
+    "left"
+  ],
+  [
+    "move",
+    "stopper",
+    "tray",
+    "center",
+    "right",
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  [
+    "release",
+    "left"
+  ]
+]

@@ -1,0 +1,261 @@
+{
+  "task": "15",
+  "title": "Oven retrieval, transfer and shaking",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png",
+  "layout_reference": {
+    "poster": "task-15.png",
+    "poster_sha256": "d54aa94e6424ce3f34e907e4fb6b590dbe11dd6e1ee27ba2dfbe84416a7438e3",
+    "measurement_image": "task-15.png",
+    "comparison_phase": "oven door open, before removing the beaker",
+    "objects": {
+      "oven": [
+        251,
+        152,
+        "oven_corner"
+      ],
+      "cylinder_a": [
+        77,
+        130
+      ],
+      "cylinder_b": [
+        115,
+        110
+      ]
+    },
+    "backdrop": {
+      "funnel_rack": [
+        79,
+        3,
+        "shelf"
+      ],
+      "acrylic_rack": [
+        13,
+        48
+      ],
+      "clear_bottle": [
+        149,
+        45
+      ],
+      "wash_bottle": [
+        187,
+        48
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-15.png"
+  },
+  "layout_landmarks": {
+    "objects/oven": {
+      "target_px": [
+        251,
+        152
+      ],
+      "projected_px": [
+        251.0,
+        152.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/cylinder_a": {
+      "target_px": [
+        77,
+        130
+      ],
+      "projected_px": [
+        77.0,
+        130.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/cylinder_b": {
+      "target_px": [
+        115,
+        110
+      ],
+      "projected_px": [
+        115.0,
+        110.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/funnel_rack": {
+      "target_px": [
+        79,
+        3
+      ],
+      "projected_px": [
+        79.0,
+        3.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        13,
+        48
+      ],
+      "projected_px": [
+        13.0,
+        48.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        149,
+        45
+      ],
+      "projected_px": [
+        149.0,
+        45.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        187,
+        48
+      ],
+      "projected_px": [
+        187.0,
+        48.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "zero-shot",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 719,
+  "assets": {
+    "oven": "oven",
+    "beaker": "beaker",
+    "flask": "flask",
+    "cylinder_a": "cylinder",
+    "cylinder_b": "cylinder"
+  },
+  "events": [
+    {
+      "phase": "actuate/oven",
+      "first_frame": 1,
+      "last_frame": 48
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 49,
+      "last_frame": 151
+    },
+    {
+      "phase": "actuate/oven",
+      "first_frame": 152,
+      "last_frame": 199
+    },
+    {
+      "phase": "pour/cylinder_a",
+      "first_frame": 200,
+      "last_frame": 336
+    },
+    {
+      "phase": "move/cylinder_a",
+      "first_frame": 337,
+      "last_frame": 413
+    },
+    {
+      "phase": "pour/cylinder_b",
+      "first_frame": 414,
+      "last_frame": 550
+    },
+    {
+      "phase": "move/cylinder_b",
+      "first_frame": 551,
+      "last_frame": 627
+    },
+    {
+      "phase": "shake/beaker",
+      "first_frame": 628,
+      "last_frame": 700
+    }
+  ],
+  "checks": [
+    {
+      "metric": "joint/oven/Door",
+      "value": 0,
+      "range": [
+        0,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "metric": "opened/oven/Door",
+      "value": 55,
+      "range": [
+        10,
+        60
+      ],
+      "passed": true
+    },
+    {
+      "metric": "fraction/cylinder_a/beaker",
+      "value": 0.92,
+      "range": [
+        0.9,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "fraction/cylinder_b/beaker",
+      "value": 0.92,
+      "range": [
+        0.9,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "shaken/beaker",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/flask/oven/rack_right",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.00296,
+      "p95_tcp_error_m": 0.00081,
+      "max_joint_sample_delta_rad": 0.10893
+    },
+    "right": {
+      "max_tcp_error_m": 0.06769,
+      "p95_tcp_error_m": 0.02432,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

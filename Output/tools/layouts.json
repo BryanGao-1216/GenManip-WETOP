@@ -1,0 +1,359 @@
+{
+  "01": {
+    "poster": "task-01-poster.jpg",
+    "poster_sha256": "6b7dfffa4e82816eb772a7ba251f6caa2fe8d699df8e9532dab7cb5eb3efdcce",
+    "measurement_image": "task-01.mp4#t=0",
+    "objects": {
+      "flask": [152, 131],
+      "cylinder": [213, 117]
+    },
+    "backdrop": {
+      "tip_box": [50, 62],
+      "acrylic_rack": [251, 56],
+      "clear_bottle": [337, 53],
+      "wash_bottle": [373, 55],
+      "amber_bottle": [9, 68],
+      "pipette_carousel": [413, 110]
+    }
+  },
+  "02": {
+    "poster": "task-02-poster.jpg",
+    "poster_sha256": "2f52a6f8ce7c98bbfa8553b8265a26b9abd411f82a1f1c44d3f8da7dc1a44a84",
+    "measurement_image": "task-02.mp4#t=0",
+    "objects": {
+      "beaker": [142, 127],
+      "cylinder": [245, 139],
+      "tray": [67, 131]
+    },
+    "backdrop": {
+      "tip_box": [72, 64],
+      "acrylic_rack": [114, 98],
+      "clear_bottle": [324, 69],
+      "wash_bottle": [376, 58],
+      "amber_bottle": [8, 65],
+      "pipette_carousel": [415, 114]
+    },
+    "inferred": {
+      "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+    }
+  },
+  "03": {
+    "poster": "task-03-poster.jpg",
+    "poster_sha256": "98dfef55e181881514adfda253417dd3c4b7c48cf5cf6e341123b4ee8e187061",
+    "measurement_image": "task-03.mp4#t=0",
+    "objects": {
+      "stirrer": [306, 157, "plate"],
+      "beaker": [212, 170],
+      "tray": [137, 148]
+    },
+    "backdrop": {
+      "tip_box": [51, 56],
+      "amber_bottle": [22, 61],
+      "clear_bottle": [335, 51],
+      "wash_bottle": [385, 71],
+      "pipette_carousel": [414, 103]
+    }
+  },
+  "04": {
+    "poster": "task-04-poster.jpg",
+    "poster_sha256": "5723184dd9dd6db62100d2673eb36357ecb0cfbec71b7f20d8c4e201145d4f28",
+    "measurement_image": "task-04.mp4#t=0",
+    "objects": {
+      "receiver": [151, 119],
+      "cylinder": [86, 162],
+      "funnel_rack": [236, 112, "shelf"]
+    },
+    "backdrop": {
+      "tip_box": [64, 57],
+      "amber_bottle": [19, 66],
+      "acrylic_rack": [168, 62],
+      "clear_bottle": [334, 63],
+      "wash_bottle": [382, 65],
+      "pipette_carousel": [413, 114],
+      "tray": [-42, 142]
+    }
+  },
+  "05": {
+    "poster": "task-05-poster.jpg",
+    "poster_sha256": "1a96f449ba59c4ac969983d7305bbac731acdca4b94bca6adfd6f2b3fb32037d",
+    "measurement_image": "task-05.mp4#t=0",
+    "objects": {
+      "bottle": [151, 158],
+      "tray": [269, 134]
+    },
+    "backdrop": {
+      "tip_box": [54, 61],
+      "pipette_carousel": [327, 78],
+      "wash_bottle": [383, 81],
+      "clear_bottle": [179, 78]
+    }
+  },
+  "06": {
+    "poster": "task-06-poster.jpg",
+    "poster_sha256": "caeffe7783dd77d296fc51181c8f244a82ab2d4dfc02db658c5a3911416ed0ea",
+    "measurement_image": "task-06.mp4#t=0",
+    "objects": {
+      "centrifuge": [197, 62, "lid"],
+      "rack": [97, 146, "deck"]
+    },
+    "backdrop": {
+      "tip_box": [85, 55],
+      "amber_bottle": [45, 59],
+      "clear_bottle": [307, 51],
+      "pipette_carousel": [387, 104]
+    }
+  },
+  "07": {
+    "poster": "task-07-poster.jpg",
+    "poster_sha256": "2607ce10911bd78abdc83b90bf83413d2fddbdb9354a3c3ce6b8b73cc01ba3f1",
+    "measurement_image": "task-07.mp4#t=0",
+    "objects": {
+      "centrifuge": [196, 71, "lid"],
+      "rack": [100, 140, "deck"]
+    },
+    "backdrop": {
+      "tip_box": [84, 56],
+      "amber_bottle": [45, 65],
+      "clear_bottle": [316, 61],
+      "pipette_carousel": [355, 98]
+    }
+  },
+  "08": {
+    "poster": "task-08-poster.jpg",
+    "poster_sha256": "34e900f656d63d6a7cf1812d4722009cf3a47c9890edbb0adce6339e896ebee5",
+    "measurement_image": "task-08.mp4#t=0",
+    "objects": {
+      "oven": [250, 151, "oven_corner"],
+      "beaker": [219, 116],
+      "flask": [94, 122]
+    },
+    "backdrop": {
+      "funnel_rack": [79, 3, "shelf"],
+      "acrylic_rack": [13, 48],
+      "clear_bottle": [149, 45],
+      "wash_bottle": [187, 48]
+    }
+  },
+  "09": {
+    "poster": "task-09-poster.jpg",
+    "poster_sha256": "403305c3e2b7224d7f8f14cfc545473b44253e78a31e673c47bc7d1714ad6e7e",
+    "measurement_image": "task-09.mp4#t=0",
+    "objects": {
+      "balance": [288, 81, "pan"],
+      "bottle": [174, 125],
+      "boat": [134, 126],
+      "tray": [0, 104]
+    },
+    "backdrop": {
+      "tip_box": [65, 35],
+      "amber_bottle": [23, 46],
+      "acrylic_rack": [156, 42],
+      "clear_bottle": [356, 38],
+      "wash_bottle": [385, 56],
+      "pipette_carousel": [411, 96]
+    }
+  },
+  "10": {
+    "poster": "task-10-poster.jpg",
+    "poster_sha256": "6e76a9863370bb2dc281e55f2d5b5b35cdacc9f47419cfd2f329889c043c384c",
+    "measurement_image": "task-10.mp4#t=0",
+    "objects": {
+      "stirrer": [234, 171, "plate"],
+      "burette": [241, 163, "tip"]
+    },
+    "backdrop": {
+      "tip_box": [99, 95],
+      "acrylic_rack": [177, 98],
+      "funnel_rack": [234, 61, "shelf"],
+      "clear_bottle": [302, 97],
+      "wash_bottle": [341, 101],
+      "amber_bottle": [63, 103]
+    }
+  },
+  "11": {
+    "poster": "task-11-poster.jpg",
+    "poster_sha256": "2ff84cfe3a7138987cd343fc15881abaed26eb5869ffa6bca3eba3b81912eca1",
+    "measurement_image": "task-11.mp4#t=0",
+    "objects": {
+      "oven": [251, 152, "oven_corner"],
+      "tray": [123, 107]
+    },
+    "backdrop": {
+      "funnel_rack": [79, 3, "shelf"],
+      "acrylic_rack": [13, 48],
+      "clear_bottle": [149, 45],
+      "wash_bottle": [187, 48]
+    }
+  },
+  "12": {
+    "poster": "task-12-poster.jpg",
+    "poster_sha256": "83e6ac056993d5b166248145fe79b8f0f3d8b4849b7db8be355ebce7f89a9853",
+    "measurement_image": "task-12.mp4#t=0",
+    "objects": {
+      "rack": [69, 118, "deck"],
+      "bath": [193, 145, "plate"]
+    },
+    "backdrop": {
+      "tip_box": [60, 56],
+      "amber_bottle": [21, 64],
+      "clear_bottle": [335, 58],
+      "wash_bottle": [383, 66],
+      "pipette_carousel": [414, 111]
+    }
+  },
+  "13": {
+    "poster": "task-13-poster.jpg",
+    "poster_sha256": "80e568025bf4b9d85145596ab9cf2608373470998d88aead2e4993b171e099c8",
+    "measurement_image": "task-13.mp4#t=0",
+    "objects": {
+      "cylinder_a": [262, 132],
+      "cylinder_b": [329, 145],
+      "flask": [199, 163],
+      "indicator": [158, 129],
+      "tray": [88, 128]
+    },
+    "backdrop": {
+      "tip_box": [57, 54],
+      "acrylic_rack": [104, 96],
+      "amber_bottle": [23, 64],
+      "clear_bottle": [338, 57],
+      "wash_bottle": [390, 68],
+      "pipette_carousel": [414, 114]
+    },
+    "inferred": {
+      "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+    }
+  },
+  "14": {
+    "poster": "task-14-poster.jpg",
+    "poster_sha256": "3e3b0d75028d05f5511cbf64e4d16fbae49d33cd559bfb7956c3c4bc14ee7f9e",
+    "measurement_image": "episode_000000 overlook frame 0",
+    "objects": {
+      "balance": [202, 118, "pan"],
+      "boat": [103, 146],
+      "powder": [251, 146],
+      "spoon_holder": [312, 133]
+    },
+    "backdrop": {
+      "acrylic_rack": [151, 62],
+      "wash_bottle": [318, 59],
+      "clear_bottle": [271, 59]
+    }
+  },
+  "15": {
+    "poster": "task-15.png",
+    "poster_sha256": "d54aa94e6424ce3f34e907e4fb6b590dbe11dd6e1ee27ba2dfbe84416a7438e3",
+    "measurement_image": "task-15.png",
+    "comparison_phase": "oven door open, before removing the beaker",
+    "objects": {
+      "oven": [251, 152, "oven_corner"],
+      "cylinder_a": [77, 130],
+      "cylinder_b": [115, 110]
+    },
+    "backdrop": {
+      "funnel_rack": [79, 3, "shelf"],
+      "acrylic_rack": [13, 48],
+      "clear_bottle": [149, 45],
+      "wash_bottle": [187, 48]
+    }
+  },
+  "16": {
+    "poster": "task-16.png",
+    "poster_sha256": "8738a6814114da91ffb7e57142830bb5e23a2b68a3da70058487aab886f94187",
+    "measurement_image": "task-16.png",
+    "objects": {
+      "cylinder": [180, 125],
+      "receiver": [216, 161],
+      "stirrer": [101, 142, "plate"],
+      "funnel_rack": [312, 90, "shelf"]
+    },
+    "backdrop": {
+      "tip_box": [67, 50],
+      "clear_bottle": [157, 51],
+      "amber_bottle": [218, 66],
+      "wash_bottle": [306, 59],
+      "pipette_carousel": [382, 65]
+    }
+  },
+  "17": {
+    "poster": "task-17.png",
+    "poster_sha256": "18851eb9b805bf4c6a0fc9244ad5746c14f9cd0094af3e87dfa90d21e2e0a5ac",
+    "measurement_image": "task-17.png",
+    "objects": {
+      "balance": [273, 97, "pan"],
+      "cylinder": [117, 151],
+      "beaker": [175, 148],
+      "tray": [43, 161]
+    },
+    "backdrop": {
+      "reagent_jar": [185, 110],
+      "sample_cup": [229, 61],
+      "acrylic_rack": [51, 105],
+      "clear_bottle": [271, 62],
+      "amber_bottle": [29, 67],
+      "wash_bottle": [329, 53],
+      "tip_box": [387, 57],
+      "pipette_carousel": [416, 145]
+    },
+    "inferred": {
+      "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+    }
+  },
+  "18": {
+    "poster": "task-18.png",
+    "poster_sha256": "f2998d6f6384e816d5970ae6c2c6b3f6079cede80f7547dc87d0d103a9c7967e",
+    "measurement_image": "task-18.png",
+    "objects": {
+      "rack": [69, 148, "deck"],
+      "bath": [194, 153, "plate"]
+    },
+    "backdrop": {
+      "tip_box": [63, 57],
+      "amber_bottle": [22, 67],
+      "clear_bottle": [337, 58],
+      "wash_bottle": [389, 66],
+      "pipette_carousel": [414, 114]
+    }
+  },
+  "19": {
+    "poster": "task-19.png",
+    "poster_sha256": "d731f7ccde0ad62bcd18ad05b482f916d879bec94606f012099203ebc195b3a8",
+    "measurement_image": "task-19.png",
+    "objects": {
+      "balance": [198, 122, "pan"],
+      "powder": [260, 144],
+      "spoon_holder": [303, 137]
+    },
+    "backdrop": {
+      "cylinder": [75, 53],
+      "sample_cup": [235, 65],
+      "tip_box": [387, 59],
+      "amber_bottle": [23, 61],
+      "clear_bottle": [271, 55],
+      "wash_bottle": [331, 57],
+      "pipette_carousel": [1, 140],
+      "acrylic_rack": [155, 60]
+    },
+    "inferred": {
+      "boat": "Reset beside the balance as in Task14. The public still shows the boat on the pan.",
+      "spoon": "Seated inside the spoon holder."
+    }
+  },
+  "20": {
+    "poster": "task-20.png",
+    "poster_sha256": "8a8f89a7176ee285fc170537a56ea1f01c9e55437d11e8027a1ee1545ffa6629",
+    "measurement_image": "task-20.png",
+    "objects": {
+      "ring_stand": [206, 164, "ring"],
+      "beaker": [145, 151],
+      "dish": [304, 163],
+      "lamp": [257, 148]
+    },
+    "backdrop": {
+      "acrylic_rack": [294, 114],
+      "wash_bottle": [327, 60],
+      "pipette_carousel": [68, 76],
+      "tray": [371, 152]
+    }
+  }
+}

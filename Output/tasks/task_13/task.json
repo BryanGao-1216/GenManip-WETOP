@@ -1,0 +1,327 @@
+{
+  "task": "13",
+  "title": "Blue-bottle redox cycle",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13-poster.jpg",
+  "layout_reference": {
+    "poster": "task-13-poster.jpg",
+    "poster_sha256": "80e568025bf4b9d85145596ab9cf2608373470998d88aead2e4993b171e099c8",
+    "measurement_image": "task-13.mp4#t=0",
+    "objects": {
+      "cylinder_a": [
+        262,
+        132
+      ],
+      "cylinder_b": [
+        329,
+        145
+      ],
+      "flask": [
+        199,
+        163
+      ],
+      "indicator": [
+        158,
+        129
+      ],
+      "tray": [
+        88,
+        128
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        57,
+        54
+      ],
+      "acrylic_rack": [
+        104,
+        96
+      ],
+      "amber_bottle": [
+        23,
+        64
+      ],
+      "clear_bottle": [
+        338,
+        57
+      ],
+      "wash_bottle": [
+        390,
+        68
+      ],
+      "pipette_carousel": [
+        414,
+        114
+      ]
+    },
+    "inferred": {
+      "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-13.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/cylinder_a": {
+      "target_px": [
+        262,
+        132
+      ],
+      "projected_px": [
+        262.0,
+        132.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/cylinder_b": {
+      "target_px": [
+        329,
+        145
+      ],
+      "projected_px": [
+        329.0,
+        145.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/flask": {
+      "target_px": [
+        199,
+        163
+      ],
+      "projected_px": [
+        199.0,
+        163.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/indicator": {
+      "target_px": [
+        158,
+        129
+      ],
+      "projected_px": [
+        158.0,
+        129.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        88,
+        128
+      ],
+      "projected_px": [
+        88.0,
+        128.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        57,
+        54
+      ],
+      "projected_px": [
+        57.0,
+        54.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        104,
+        96
+      ],
+      "projected_px": [
+        104.0,
+        96.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        23,
+        64
+      ],
+      "projected_px": [
+        23.0,
+        64.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        338,
+        57
+      ],
+      "projected_px": [
+        338.0,
+        57.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        390,
+        68
+      ],
+      "projected_px": [
+        390.0,
+        68.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        414,
+        114
+      ],
+      "projected_px": [
+        414.0,
+        114.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 706,
+  "assets": {
+    "cylinder_a": "cylinder",
+    "cylinder_b": "cylinder",
+    "flask": "flask",
+    "tray": "tray",
+    "indicator": "weigh_bottle",
+    "rod": "rod"
+  },
+  "events": [
+    {
+      "phase": "pour/cylinder_a",
+      "first_frame": 1,
+      "last_frame": 137
+    },
+    {
+      "phase": "move/cylinder_a",
+      "first_frame": 138,
+      "last_frame": 214
+    },
+    {
+      "phase": "pour/cylinder_b",
+      "first_frame": 215,
+      "last_frame": 351
+    },
+    {
+      "phase": "move/cylinder_b",
+      "first_frame": 352,
+      "last_frame": 428
+    },
+    {
+      "phase": "dip/rod",
+      "first_frame": 429,
+      "last_frame": 511
+    },
+    {
+      "phase": "move/rod",
+      "first_frame": 512,
+      "last_frame": 569
+    },
+    {
+      "phase": "appearance/flask",
+      "first_frame": 570,
+      "last_frame": 599
+    },
+    {
+      "phase": "shake/flask",
+      "first_frame": 600,
+      "last_frame": 672
+    },
+    {
+      "phase": "appearance/flask",
+      "first_frame": 673,
+      "last_frame": 687
+    }
+  ],
+  "checks": [
+    {
+      "metric": "fraction/cylinder_a/flask",
+      "value": 0.93,
+      "range": [
+        0.91,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "fraction/cylinder_b/flask",
+      "value": 0.93,
+      "range": [
+        0.91,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "dipped/rod/indicator",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "seen/flask/colorless",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "seen/flask/blue",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "shaken/flask",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.02803,
+      "p95_tcp_error_m": 0.00395,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.0695,
+      "p95_tcp_error_m": 0.00332,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

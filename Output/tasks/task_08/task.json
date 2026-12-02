@@ -1,0 +1,239 @@
+{
+  "task": "08",
+  "title": "Oven loading and temperature setting",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08-poster.jpg",
+  "layout_reference": {
+    "poster": "task-08-poster.jpg",
+    "poster_sha256": "34e900f656d63d6a7cf1812d4722009cf3a47c9890edbb0adce6339e896ebee5",
+    "measurement_image": "task-08.mp4#t=0",
+    "objects": {
+      "oven": [
+        250,
+        151,
+        "oven_corner"
+      ],
+      "beaker": [
+        219,
+        116
+      ],
+      "flask": [
+        94,
+        122
+      ]
+    },
+    "backdrop": {
+      "funnel_rack": [
+        79,
+        3,
+        "shelf"
+      ],
+      "acrylic_rack": [
+        13,
+        48
+      ],
+      "clear_bottle": [
+        149,
+        45
+      ],
+      "wash_bottle": [
+        187,
+        48
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-08.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/oven": {
+      "target_px": [
+        250,
+        151
+      ],
+      "projected_px": [
+        250.0,
+        151.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/beaker": {
+      "target_px": [
+        219,
+        116
+      ],
+      "projected_px": [
+        219.0,
+        116.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/flask": {
+      "target_px": [
+        94,
+        122
+      ],
+      "projected_px": [
+        94.0,
+        122.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/funnel_rack": {
+      "target_px": [
+        79,
+        3
+      ],
+      "projected_px": [
+        79.0,
+        3.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        13,
+        48
+      ],
+      "projected_px": [
+        13.0,
+        48.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        149,
+        45
+      ],
+      "projected_px": [
+        149.0,
+        45.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        187,
+        48
+      ],
+      "projected_px": [
+        187.0,
+        48.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 458,
+  "assets": {
+    "oven": "oven",
+    "beaker": "beaker",
+    "flask": "flask"
+  },
+  "events": [
+    {
+      "phase": "actuate/oven",
+      "first_frame": 1,
+      "last_frame": 48
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 49,
+      "last_frame": 157
+    },
+    {
+      "phase": "move/flask",
+      "first_frame": 158,
+      "last_frame": 234
+    },
+    {
+      "phase": "move/flask",
+      "first_frame": 235,
+      "last_frame": 343
+    },
+    {
+      "phase": "actuate/oven",
+      "first_frame": 344,
+      "last_frame": 391
+    },
+    {
+      "phase": "actuate/oven",
+      "first_frame": 392,
+      "last_frame": 439
+    }
+  ],
+  "checks": [
+    {
+      "metric": "joint/oven/Door",
+      "value": 0,
+      "range": [
+        0,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/beaker/oven/rack_left",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/flask/oven/rack_right",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "opened/oven/Door",
+      "value": 55,
+      "range": [
+        10,
+        60
+      ],
+      "passed": true
+    },
+    {
+      "metric": "joint_abs/oven/Knob",
+      "value": 90,
+      "range": [
+        60,
+        120
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.0186,
+      "p95_tcp_error_m": 0.00021,
+      "max_joint_sample_delta_rad": 0.08525
+    },
+    "right": {
+      "max_tcp_error_m": 0.30029,
+      "p95_tcp_error_m": 0.21093,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

@@ -1,0 +1,16 @@
+{
+  "task": "10",
+  "frames": 155,
+  "samples": 617,
+  "substeps": 4,
+  "input_sha256": {
+    "scene.usdc": "60282b2029447e532a574c1a3aa804b788f26270f8fa4b621c6bcc993fc17667",
+    "reference.usda": "bb9e4d57eed85898141303e94df899c6149e2e3605a675ab82bf112d8068a144",
+    "frames.jsonl": "85eb7be6a8f255e235d7ea7151f5acb6e0f31503aa50568b318c9a722fe66142"
+  },
+  "intersections": {
+    "visible": {},
+    "labware_colliders": {}
+  },
+  "passed": true
+}

@@ -1,0 +1,216 @@
+{
+  "task": "03",
+  "title": "Magnetic stirring setup",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03-poster.jpg",
+  "layout_reference": {
+    "poster": "task-03-poster.jpg",
+    "poster_sha256": "98dfef55e181881514adfda253417dd3c4b7c48cf5cf6e341123b4ee8e187061",
+    "measurement_image": "task-03.mp4#t=0",
+    "objects": {
+      "stirrer": [
+        306,
+        157,
+        "plate"
+      ],
+      "beaker": [
+        212,
+        170
+      ],
+      "tray": [
+        137,
+        148
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        51,
+        56
+      ],
+      "amber_bottle": [
+        22,
+        61
+      ],
+      "clear_bottle": [
+        335,
+        51
+      ],
+      "wash_bottle": [
+        385,
+        71
+      ],
+      "pipette_carousel": [
+        414,
+        103
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-03.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/stirrer": {
+      "target_px": [
+        306,
+        157
+      ],
+      "projected_px": [
+        306.0,
+        157.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/beaker": {
+      "target_px": [
+        212,
+        170
+      ],
+      "projected_px": [
+        212.0,
+        170.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        137,
+        148
+      ],
+      "projected_px": [
+        137.0,
+        148.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        51,
+        56
+      ],
+      "projected_px": [
+        51.0,
+        56.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        22,
+        61
+      ],
+      "projected_px": [
+        22.0,
+        61.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        335,
+        51
+      ],
+      "projected_px": [
+        335.0,
+        51.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        385,
+        71
+      ],
+      "projected_px": [
+        385.0,
+        71.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        414,
+        103
+      ],
+      "projected_px": [
+        414.0,
+        103.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 176,
+  "assets": {
+    "stirrer": "stirrer",
+    "beaker": "beaker",
+    "tray": "tray",
+    "bar": "bar"
+  },
+  "events": [
+    {
+      "phase": "move/bar",
+      "first_frame": 1,
+      "last_frame": 80
+    },
+    {
+      "phase": "move/beaker",
+      "first_frame": 81,
+      "last_frame": 157
+    }
+  ],
+  "checks": [
+    {
+      "metric": "at/bar/beaker/inside",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/beaker/stirrer/plate",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "ml/beaker",
+      "value": 58.0,
+      "range": [
+        55.1,
+        58
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.00999,
+      "p95_tcp_error_m": 0.00273,
+      "max_joint_sample_delta_rad": 0.13805
+    },
+    "right": {
+      "max_tcp_error_m": 0.02222,
+      "p95_tcp_error_m": 0.01676,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

@@ -1,0 +1,248 @@
+{
+  "task": "16",
+  "title": "MOF funnel transfer and stirrer setup",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png",
+  "layout_reference": {
+    "poster": "task-16.png",
+    "poster_sha256": "8738a6814114da91ffb7e57142830bb5e23a2b68a3da70058487aab886f94187",
+    "measurement_image": "task-16.png",
+    "objects": {
+      "cylinder": [
+        180,
+        125
+      ],
+      "receiver": [
+        216,
+        161
+      ],
+      "stirrer": [
+        101,
+        142,
+        "plate"
+      ],
+      "funnel_rack": [
+        312,
+        90,
+        "shelf"
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        67,
+        50
+      ],
+      "clear_bottle": [
+        157,
+        51
+      ],
+      "amber_bottle": [
+        218,
+        66
+      ],
+      "wash_bottle": [
+        306,
+        59
+      ],
+      "pipette_carousel": [
+        382,
+        65
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-16.png"
+  },
+  "layout_landmarks": {
+    "objects/cylinder": {
+      "target_px": [
+        180,
+        125
+      ],
+      "projected_px": [
+        180.0,
+        125.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/receiver": {
+      "target_px": [
+        216,
+        161
+      ],
+      "projected_px": [
+        216.0,
+        161.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/stirrer": {
+      "target_px": [
+        101,
+        142
+      ],
+      "projected_px": [
+        101.0,
+        142.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/funnel_rack": {
+      "target_px": [
+        312,
+        90
+      ],
+      "projected_px": [
+        312.0,
+        90.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        67,
+        50
+      ],
+      "projected_px": [
+        67.0,
+        50.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        157,
+        51
+      ],
+      "projected_px": [
+        157.0,
+        51.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        218,
+        66
+      ],
+      "projected_px": [
+        218.0,
+        66.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        306,
+        59
+      ],
+      "projected_px": [
+        306.0,
+        59.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        382,
+        65
+      ],
+      "projected_px": [
+        382.0,
+        65.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "zero-shot",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 464,
+  "assets": {
+    "cylinder": "cylinder",
+    "receiver": "flask",
+    "funnel_rack": "funnel_rack",
+    "funnel": "funnel",
+    "stirrer": "stirrer"
+  },
+  "events": [
+    {
+      "phase": "move/funnel",
+      "first_frame": 1,
+      "last_frame": 77
+    },
+    {
+      "phase": "pour/cylinder",
+      "first_frame": 78,
+      "last_frame": 214
+    },
+    {
+      "phase": "move/cylinder",
+      "first_frame": 215,
+      "last_frame": 291
+    },
+    {
+      "phase": "move/funnel",
+      "first_frame": 292,
+      "last_frame": 368
+    },
+    {
+      "phase": "move/receiver",
+      "first_frame": 369,
+      "last_frame": 445
+    }
+  ],
+  "checks": [
+    {
+      "metric": "fraction/cylinder/receiver",
+      "value": 0.9400000000000001,
+      "range": [
+        0.9199999999999999,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/funnel/funnel_rack/center",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/receiver/stirrer/plate",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.00869,
+      "p95_tcp_error_m": 0.0014,
+      "max_joint_sample_delta_rad": 0.10779
+    },
+    "right": {
+      "max_tcp_error_m": 0.05451,
+      "p95_tcp_error_m": 0.0323,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

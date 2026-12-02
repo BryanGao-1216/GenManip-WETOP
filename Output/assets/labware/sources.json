@@ -1,0 +1,55 @@
+{
+  "public_validation": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation",
+  "source_scene": "saved/assets/scene_usds/scientific_experiments/task_01_pour_flask_to_cylinder/public_validation/scene.usda",
+  "official_meshes": {
+    "flask": "obj_conical_flask",
+    "cylinder": "obj_graduated_cylinder",
+    "rod": "obj_glass_rod",
+    "tip_box": "obj_r9_tip_box",
+    "amber_bottle": "obj_r9_amber_bottle",
+    "clear_bottle": "obj_r9_clear_bottle",
+    "wash_bottle": "obj_r9_wash_bottle",
+    "pipette_carousel": "obj_r9_pipette_carousel",
+    "acrylic_rack": "obj_acrylic_rod_rack",
+    "bench": "table",
+    "rear_cabinet": "Room/Asset/East_Wall_Side_Lab_Bench_with_Sink"
+  },
+  "placement_fit": {
+    "rod": {
+      "length_m": 0.3,
+      "lay_flat_pitch_deg": 90
+    }
+  },
+  "reconstruction_scale": {
+    "balance": 1.38,
+    "bath": 1.24,
+    "centrifuge": 1.53,
+    "rack": 1.28,
+    "stirrer": 1.2,
+    "tray": 1.5
+  },
+  "reconstructed_from_images": [
+    "balance",
+    "bar",
+    "bath",
+    "beaker",
+    "boat",
+    "bottle",
+    "burette",
+    "centrifuge",
+    "centrifuge_tube",
+    "dish",
+    "funnel",
+    "funnel_rack",
+    "lamp",
+    "oven",
+    "rack",
+    "ring_stand",
+    "spoon",
+    "stirrer",
+    "stopper",
+    "test_tube",
+    "tray",
+    "weigh_bottle"
+  ]
+}

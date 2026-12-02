@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+"""Attempt the reference arm targets with Isaac/PhysX and log actual rigid motion."""
+
+import argparse
+import copy
+import json
+import traceback
+from pathlib import Path
+
+from capture import preload_aws_sdk
+
+ARM_JOINTS = [*range(6), *range(8, 14)]
+GRIPPER_JOINTS = [6, 7, 14, 15]
+
+
+def check_task_07(observed, reference, reference_timing=True):
+    """Check the physical outcomes of the reconstructed centrifuge-loading task."""
+    import numpy as np
+
+    def origin(frame, name):
+        return np.asarray(frame["object_poses"][name]["p_m"], dtype=float)
+
+    def vertical(quaternion):
+        w, x, y, z = np.asarray(quaternion) / np.linalg.norm(quaternion)
+        return np.array(
+            [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]
+        )
+
+    def tilt(pose, axis):
+        return float(
+            np.degrees(np.arccos(np.clip(vertical(pose["q_wxyz"]) @ axis, -1, 1)))
+        )
+
+    def lid_angle(frame):
+        axis = vertical(frame["object_poses"]["centrifuge"]["q_wxyz"])
+        return tilt(frame["instrument_poses"]["lid"], axis)
+
+    checks = {}
+
+    def check(key, value, low, high):
+        value = float(value)
+        checks[key] = {
+            "value": value,
+            "range": [low, high],
+            "passed": low <= value <= high,
+        }
+
+    final_time = observed[-1]["timestamp"]
+    sample_period = (
+        observed[1]["timestamp"] - observed[0]["timestamp"]
+        if len(observed) >= 2
+        else 0.0
+    )
+    window = max(0.9, 2.1 * sample_period)
+    settled = [
+        frame
+        for frame in observed
+        if (not reference_timing or frame["phase"] == "settle")
+        and final_time - frame["timestamp"] <= window
+    ]
+    check(
+        "verification_window_s",
+        final_time - settled[0]["timestamp"] if len(settled) >= 3 else 0.0,
+        0.4,
+        window,
+    )
+    tail = settled or [observed[-1]]
+    final = tail[-1]
+    axis = vertical(final["object_poses"]["centrifuge"]["q_wxyz"])
+    target = reference[-1]["poses"]
+    positions = np.asarray([frame["joint_position"] for frame in observed])
+    commands = np.asarray([frame["joint_target"] for frame in observed])
+    check(
+        "arm_motion_rad",
+        float(np.ptp(positions[:, ARM_JOINTS], axis=0).max()),
+        0.08,
+        6.3,
+    )
+    check(
+        "arm_tracking_p95_rad",
+        float(
+            np.percentile(
+                np.abs(positions[:, ARM_JOINTS] - commands[:, ARM_JOINTS]).max(axis=1),
+                95,
+            )
+        ),
+        0.0,
+        0.15,
+    )
+    check(
+        "final_grippers_open_m", float(positions[-1, GRIPPER_JOINTS].min()), 0.035, 0.05
+    )
+
+    press = [
+        frame
+        for frame in observed
+        if not reference_timing or frame["phase"] == "press/centrifuge"
+    ]
+    button_initial = observed[0]["instrument_poses"]["button"]["p_m"][1]
+    travel = max(
+        (
+            frame["instrument_poses"]["button"]["p_m"][1] - button_initial
+            for frame in press
+        ),
+        default=0.0,
+    )
+    check("button_travel_m", travel, 0.0015, 0.009)
+
+    for name in ("sample", "balance_tube"):
+        move = [
+            frame
+            for frame in observed
+            if not reference_timing or frame["phase"] == f"move/{name}"
+        ]
+        initial_z = (origin(observed[0], name) - origin(observed[0], "rack"))[2]
+        lift = max(
+            (
+                (origin(frame, name) - origin(frame, "rack"))[2] - initial_z
+                for frame in move
+            ),
+            default=0.0,
+        )
+        check(f"{name}_lift_m", lift, 0.045, 0.4)
+        angle_range = [
+            lid_angle(frame)
+            for frame in move
+            if reference_timing
+            or (
+                np.linalg.norm((origin(frame, name) - origin(frame, "centrifuge"))[:2])
+                < 0.20
+                and origin(frame, name)[2] > origin(observed[0], name)[2] + 0.045
+            )
+        ]
+        check(f"lid_open_during_{name}_deg", min(angle_range, default=0.0), 60.0, 110.0)
+
+        slot = np.asarray(target[name][0]) - np.asarray(target["centrifuge"][0])
+        relative = [origin(frame, name) - origin(frame, "centrifuge") for frame in tail]
+        slot_error = max(float(np.linalg.norm(pos - slot)) for pos in relative)
+        check(f"{name}_slot_error_m", slot_error, 0.0, 0.012)
+        check(
+            f"{name}_settled_motion_m",
+            max(float(np.linalg.norm(pos - relative[-1])) for pos in relative),
+            0.0,
+            0.004,
+        )
+        check(f"{name}_tilt_deg", tilt(final["object_poses"][name], axis), 15.0, 35.0)
+
+    center = origin(final, "centrifuge")
+    a, b = [(origin(final, name) - center)[:2] for name in ("sample", "balance_tube")]
+    norm = np.linalg.norm(a) * np.linalg.norm(b)
+    separation = (
+        float(np.degrees(np.arccos(np.clip(a @ b / norm, -1, 1))))
+        if norm > 1e-8
+        else 0.0
+    )
+    check("slot_separation_deg", separation, 172.5, 180.0)
+    return checks
+
+
+def simulate(app, folder, output, policy=None, reset_only=False):
+    import numpy as np
+    import omni.usd
+    from omni.isaac.core import World
+    from omni.isaac.core.prims import XFormPrim
+    from omni.isaac.core.robots import Robot
+    from omni.physx import get_physx_simulation_interface
+    from outcomes import task_outcomes
+    from pxr import PhysicsSchemaTools, PhysxSchema, UsdPhysics
+    from scene_physics import PHYSICS_HZ, configure_physics
+    from scipy.spatial.transform import Rotation
+
+    context = omni.usd.get_context()
+    context.open_stage(str(folder / "scene.usdc"))
+    if not context.get_stage().GetPrimAtPath("/World/Lift2"):
+        raise RuntimeError("Scene does not include the expected Lift2 articulation")
+    metadata = json.loads((folder / "task.json").read_text())
+    joints = json.loads((folder / "joint_reference.json").read_text())
+    if set(joints) != {"left", "right"}:
+        raise ValueError(
+            "Build the suite with CPU IK enabled before using the physics probe"
+        )
+    fps = metadata["fps"]
+    if PHYSICS_HZ % fps != 0:
+        raise ValueError("Reference rate must divide physics rate")
+    rates = []
+    for samples in joints.values():
+        times = np.asarray([entry[0] for entry in samples]) / fps
+        position = np.asarray([entry[1] for entry in samples])
+        rates.append(
+            float(np.max(np.abs(np.diff(position, axis=0) / np.diff(times)[:, None])))
+        )
+    # Reference motion is time-compressed for viewing. Slow it for the drives.
+    time_scale = max(1, int(np.ceil(max(rates) / 2.5)))
+    stride = (PHYSICS_HZ // fps) * time_scale
+    states = [
+        json.loads(line) for line in (folder / "frames.jsonl").read_text().splitlines()
+    ]
+    frame_count = len(states)
+    if frame_count != metadata["frames"]:
+        raise ValueError("Frame metadata does not match the reference")
+    stage = context.get_stage()
+    # Session-only overrides also give older scene bundles the same solver settings.
+    stage.SetEditTarget(stage.GetSessionLayer())
+    configure_physics(stage)
+    for prim in stage.Traverse():
+        if prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr().Set(0.0)
+    contacts = {
+        "samples": 0,
+        "max_depth_mm": 0.0,
+        "worst_pair": [],
+        "worst_tick": None,
+        "threshold_mm": 1.0,
+    }
+    tick = -1
+    paths = {}
+
+    def path_for(identifier):
+        if identifier not in paths:
+            paths[identifier] = str(PhysicsSchemaTools.intToSdfPath(identifier))
+        return paths[identifier]
+
+    def on_contacts(headers, data):
+        for h in headers:
+            if not h.num_contact_data:
+                continue
+            a, b = path_for(h.collider0), path_for(h.collider1)
+            # Interfaces between parts of one articulated instrument are intentional.
+            if (
+                a.startswith("/World/Objects/")
+                and b.startswith("/World/Objects/")
+                and a.split("/")[3] == b.split("/")[3]
+            ):
+                continue
+            for j in range(
+                h.contact_data_offset, h.contact_data_offset + h.num_contact_data
+            ):
+                depth = -1000 * data[j].separation
+                contacts["samples"] += 1
+                if depth > contacts["max_depth_mm"]:
+                    contacts.update(
+                        max_depth_mm=depth, worst_pair=[a, b], worst_tick=tick
+                    )
+
+    subscription = get_physx_simulation_interface().subscribe_contact_report_events(
+        on_contacts
+    )
+    world = World(
+        physics_dt=1 / PHYSICS_HZ,
+        rendering_dt=1 / PHYSICS_HZ,
+        physics_prim_path="/World/Physics",
+    )
+    robot = world.scene.add(Robot(prim_path="/World/Lift2", name="wetop_lift2"))
+    world.reset()
+    objects = {name: XFormPrim(f"/World/Objects/{name}") for name in metadata["assets"]}
+    instruments = {}
+    axes = {
+        "Lid": "x",
+        "Door": "z",
+        "Knob": "y",
+        "Valve": "x",
+        "Tare": "y",
+        "Button": "y",
+    }
+    for name in objects:
+        for part in axes:
+            path = f"/World/Objects/{name}/{part}"
+            if stage.GetPrimAtPath(path):
+                instruments[f"{name}/{part}"] = XFormPrim(path)
+    rest_poses = {key: obj.get_world_pose() for key, obj in instruments.items()}
+    targets = {}
+    indices = {}
+    for arm, code in (("left", "fl"), ("right", "fr")):
+        source = joints[arm]
+        ticks = [entry[0] * stride for entry in source]
+        values = np.array([entry[1] for entry in source])
+        destinations = np.arange(frame_count * stride)
+        joint_commands = [
+            np.interp(destinations, ticks, values[:, j]) for j in range(6)
+        ]
+        jaw = np.interp(
+            destinations,
+            np.arange(frame_count) * stride,
+            [s["arms"][arm][2] for s in states],
+        )
+        targets[arm] = np.column_stack([*joint_commands, 0.044 * jaw, 0.044 * jaw])
+        indices[arm] = [robot.dof_names.index(f"{code}_joint{i}") for i in range(1, 9)]
+    joint_ids = np.asarray([*indices["left"], *indices["right"]], dtype=np.int32)
+    command = np.concatenate((targets["left"], targets["right"]), axis=1)
+    # Set initial pose once. All subsequent motion comes from position targets
+    # in the R5a joint drives, with rigid contacts handled by PhysX.
+    start = np.asarray(robot.get_joint_positions()).copy()
+    start[joint_ids] = command[0]
+    if "joint4" in robot.dof_names:
+        start[robot.dof_names.index("joint4")] = 0.46
+    robot.set_joint_positions(start)
+    robot.set_joint_velocities(np.zeros_like(start))
+    robot._articulation_view.set_joint_position_targets(start)
+    for tick in range(-PHYSICS_HZ, 0):
+        world.step(render=False)
+
+    cumulative_error = 0.0
+    samples = 0
+    observations = []
+
+    def read_poses(prims):
+        poses = {}
+        for name, obj in prims.items():
+            p, q = obj.get_world_pose()
+            if (
+                not np.isfinite(p).all()
+                or not np.isfinite(q).all()
+                or np.linalg.norm(q) < 1e-8
+            ):
+                raise RuntimeError(f"Invalid PhysX pose for {name} at tick {tick}")
+            poses[name] = {"p_m": p.tolist(), "q_wxyz": q.tolist()}
+        return poses
+
+    actual = read_poses(objects)
+    drift = {
+        name: float(
+            np.linalg.norm(np.subtract(pose["p_m"], states[0]["poses"][name][0]))
+        )
+        for name, pose in actual.items()
+    }
+    reset_passed = bool(
+        contacts["samples"]
+        and contacts["max_depth_mm"] <= contacts["threshold_mm"]
+        and max(drift.values()) <= 0.015
+    )
+    if reset_only or not reset_passed:
+        result = {
+            "task": metadata["task"],
+            "mode": "physx_reset" if reset_only else "rejected_reset",
+            "settle_steps": PHYSICS_HZ,
+            "contacts": contacts,
+            "object_displacement_m": drift,
+            "object_poses": actual,
+            "execution_passed": reset_passed,
+        }
+        del subscription
+        (output / "probe.json").write_text(
+            json.dumps(result, indent=2, allow_nan=False) + "\n"
+        )
+        return 0 if result["execution_passed"] else 2
+
+    policy_goal = command[0].copy()
+    with (output / "observed.jsonl").open("w") as file:
+        for tick, goal in enumerate(command):
+            if not app.is_running():
+                raise RuntimeError("Isaac Sim closed during the probe")
+            if tick % stride == 0:
+                frame = tick // stride
+                angles = robot.get_joint_positions()[joint_ids]
+                if not np.isfinite(angles).all():
+                    raise RuntimeError(f"Invalid robot state at frame {frame}")
+                error = float(
+                    np.max(np.abs(angles - (policy_goal if policy else goal)))
+                )
+                cumulative_error = max(cumulative_error, error)
+                samples += 1
+                entry = {
+                    "frame": frame,
+                    "timestamp": tick / PHYSICS_HZ,
+                    "phase": states[frame]["phase"],
+                    "object_poses": read_poses(objects),
+                    "joint_target": goal.tolist(),
+                    "joint_position": angles.tolist(),
+                }
+                entry["instrument_joints"] = {}
+                for key, obj in instruments.items():
+                    p, q = obj.get_world_pose()
+                    p0, q0 = rest_poses[key]
+                    part = key.split("/")[-1]
+                    if part in ("Button", "Tare"):
+                        value = (p - p0)[1]
+                    else:
+                        relative = Rotation.from_quat(
+                            np.roll(q0, -1)
+                        ).inv() * Rotation.from_quat(np.roll(q, -1))
+                        value = np.rad2deg(
+                            relative.as_rotvec()["xyz".index(axes[part])]
+                        )
+                    entry["instrument_joints"][key] = float(value)
+                if metadata["task"] == "07":
+                    entry["instrument_poses"] = read_poses(
+                        {k.split("/")[1].lower(): v for k, v in instruments.items()}
+                    )
+                observations.append(entry)
+                if policy:
+                    observation = {
+                        key: entry[key]
+                        for key in (
+                            "frame",
+                            "timestamp",
+                            "object_poses",
+                            "joint_position",
+                            "instrument_joints",
+                        )
+                    }
+                    policy_goal = np.asarray(
+                        policy(copy.deepcopy(observation)), dtype=float
+                    )
+                    if policy_goal.shape != (16,) or not np.isfinite(policy_goal).all():
+                        raise ValueError(
+                            "Policy must return 16 finite joint position targets"
+                        )
+                    entry["joint_target"] = policy_goal.tolist()
+                file.write(json.dumps(entry, allow_nan=False) + "\n")
+            control = start.copy()
+            control[joint_ids] = policy_goal if policy else goal
+            robot._articulation_view.set_joint_position_targets(control)
+            world.step(render=False)
+            if contacts["max_depth_mm"] > contacts["threshold_mm"]:
+                break
+    result = {
+        "task": metadata["task"],
+        "mode": "physical_contact_probe",
+        "samples": samples,
+        "last_observed_frame": observations[-1]["frame"],
+        "termination": "contact_depth"
+        if contacts["max_depth_mm"] > contacts["threshold_mm"]
+        else "horizon",
+        "reference_time_scale": time_scale,
+        "max_joint_tracking_error": cumulative_error,
+        "joint_names": [robot.dof_names[i] for i in joint_ids],
+    }
+    del subscription
+    result["contacts"] = contacts
+    actions = json.loads((folder / "actions.json").read_text())
+    checks = task_outcomes(metadata, actions, states, observations)
+    checks["completed_horizon"] = {
+        "passed": tick + 1 == len(command),
+        "observed": samples,
+        "expected": frame_count,
+    }
+    checks["contact_depth"] = {
+        "passed": contacts["samples"] > 0
+        and contacts["max_depth_mm"] <= contacts["threshold_mm"]
+    }
+    if metadata["task"] == "07":
+        checks.update(
+            check_task_07(observations, states, reference_timing=policy is None)
+        )
+    result["checks"] = checks
+    result["execution_passed"] = all(item["passed"] for item in checks.values())
+    (output / "probe.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(f"Logged {samples} physical state samples to {output}", flush=True)
+    return 2 if result.get("execution_passed") is False else 0
+
+
+def close_simulation(app, exit_code):
+    # Kit's fast shutdown terminates the process inside close() in Isaac 4.1.
+    # Set the return code before unloading the plugins.
+    import omni.kit.app
+
+    omni.kit.app.get_app().post_quit(exit_code)
+    app.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite", type=Path, required=True)
+    parser.add_argument("--task", type=int, required=True, choices=range(1, 21))
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    folder = args.suite.resolve() / f"tasks/task_{args.task:02d}"
+    if not (folder / "scene.usdc").is_file():
+        parser.error(f"Task not built: {folder}")
+    output = args.output.resolve()
+    if output.exists():
+        parser.error(f"Choose a new output directory: {output}")
+    preload_aws_sdk()
+    from isaacsim import SimulationApp
+
+    app = SimulationApp({"headless": True})
+    exit_code = 1
+    try:
+        output.mkdir(parents=True)
+        exit_code = simulate(app, folder, output)
+    except Exception:
+        traceback.print_exc()
+    finally:
+        close_simulation(app, exit_code)
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

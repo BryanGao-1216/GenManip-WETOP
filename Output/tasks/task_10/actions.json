@@ -1,0 +1,29 @@
+[
+  [
+    "actuate",
+    "burette",
+    "Valve",
+    75,
+    "right",
+    "valve"
+  ],
+  [
+    "titrate",
+    "burette",
+    "flask",
+    7.2,
+    [
+      0.94,
+      0.5,
+      0.63
+    ]
+  ],
+  [
+    "actuate",
+    "burette",
+    "Valve",
+    0,
+    "right",
+    "valve"
+  ]
+]

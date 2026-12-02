@@ -1,0 +1,180 @@
+{
+  "task": "05",
+  "title": "Bimanual stopper removal",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05-poster.jpg",
+  "layout_reference": {
+    "poster": "task-05-poster.jpg",
+    "poster_sha256": "1a96f449ba59c4ac969983d7305bbac731acdca4b94bca6adfd6f2b3fb32037d",
+    "measurement_image": "task-05.mp4#t=0",
+    "objects": {
+      "bottle": [
+        151,
+        158
+      ],
+      "tray": [
+        269,
+        134
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        54,
+        61
+      ],
+      "pipette_carousel": [
+        327,
+        78
+      ],
+      "wash_bottle": [
+        383,
+        81
+      ],
+      "clear_bottle": [
+        179,
+        78
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-05.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/bottle": {
+      "target_px": [
+        151,
+        158
+      ],
+      "projected_px": [
+        151.0,
+        158.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        269,
+        134
+      ],
+      "projected_px": [
+        269.0,
+        134.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        54,
+        61
+      ],
+      "projected_px": [
+        54.0,
+        61.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        327,
+        78
+      ],
+      "projected_px": [
+        327.0,
+        78.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        383,
+        81
+      ],
+      "projected_px": [
+        383.0,
+        81.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        179,
+        78
+      ],
+      "projected_px": [
+        179.0,
+        78.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 135,
+  "assets": {
+    "bottle": "bottle",
+    "stopper": "stopper",
+    "tray": "tray"
+  },
+  "events": [
+    {
+      "phase": "hold/bottle",
+      "first_frame": 1,
+      "last_frame": 22
+    },
+    {
+      "phase": "move/stopper",
+      "first_frame": 23,
+      "last_frame": 99
+    },
+    {
+      "phase": "release/left",
+      "first_frame": 100,
+      "last_frame": 116
+    }
+  ],
+  "checks": [
+    {
+      "metric": "at/stopper/tray/center",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "separation/stopper/bottle",
+      "value": 0.4745044812041769,
+      "range": [
+        0.14,
+        0.6
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.0022,
+      "p95_tcp_error_m": 0.00061,
+      "max_joint_sample_delta_rad": 0.12197
+    },
+    "right": {
+      "max_tcp_error_m": 0.00263,
+      "p95_tcp_error_m": 0.00124,
+      "max_joint_sample_delta_rad": 0.09925
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

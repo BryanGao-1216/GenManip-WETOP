@@ -1,0 +1,86 @@
+{
+  "task": "01",
+  "mode": "physical_contact_probe",
+  "samples": 320,
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.2053284223362023,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 699173,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/flask/Collision/Wall0_0",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "fraction/flask/cylinder": {
+      "value": 0.0,
+      "range": [
+        0.33999999999999997,
+        1
+      ],
+      "passed": false
+    },
+    "tilted/cylinder": {
+      "value": 5.908544408176724,
+      "range": [
+        5,
+        45
+      ],
+      "passed": true
+    },
+    "retained/flask/cylinder": {
+      "value": 0.0,
+      "range": [
+        0.95,
+        1
+      ],
+      "passed": false
+    },
+    "upright/flask": {
+      "value": 99.91185533246292,
+      "range": [
+        0,
+        10
+      ],
+      "passed": false
+    },
+    "upright/cylinder": {
+      "value": 0.029604908365274525,
+      "range": [
+        0,
+        10
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 320,
+      "expected": 320
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

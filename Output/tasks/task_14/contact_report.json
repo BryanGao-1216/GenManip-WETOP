@@ -1,0 +1,71 @@
+{
+  "task": "14",
+  "frames": 468,
+  "fps": 15.0,
+  "substeps": 4,
+  "sample_times": 1869,
+  "pairs_per_sample": {
+    "visible": 590,
+    "labware_colliders": 630
+  },
+  "scope": "Sampled triangle-surface intersections for visible robot links, bench, set dressing and labware. The second pass uses authored labware colliders and includes the physical tabletop and legs. Joint mounting interfaces, powder grains and LCD segments are excluded.",
+  "input_sha256": {
+    "reference.usda": "61790a31fb7d1aac24413b9d49e1a70c0b082f0c029527b584206e2d164a62d4",
+    "scene.usdc": "a96b20b5f7590509180d7766e756a371c2aba47e9952f42f278a0fb2b5dc4816",
+    "frames.jsonl": "b06a2b9e2577e2871091b9efac985ba15f4dabe24604439f7e81cd4bf7e8b226"
+  },
+  "intersections": {
+    "visible": {},
+    "labware_colliders": {}
+  },
+  "max_grip_gap_mm": {
+    "boat": 0.062,
+    "spoon": 0.203
+  },
+  "max_key_gap_mm": 0.08,
+  "scoops": [
+    {
+      "frame": 204,
+      "jar_wall_gap_mm": 4.65,
+      "bowl_to_powder_center_mm": 0.0
+    },
+    {
+      "frame": 273,
+      "jar_wall_gap_mm": 4.65,
+      "bowl_to_powder_center_mm": 0.0
+    },
+    {
+      "frame": 342,
+      "jar_wall_gap_mm": 4.65,
+      "bowl_to_powder_center_mm": 0.0
+    }
+  ],
+  "final_mass_g": 0.2,
+  "checks": {
+    "no_mesh_intersections": true,
+    "object_motion_while_grasped": true,
+    "both_pads_within_0.5_mm_while_carrying": true,
+    "finger_within_0.5_mm_during_key_travel": true,
+    "three_scoops_at_powder_surface": true,
+    "boat_supported_on_pan": true,
+    "spoon_parked_in_holder": true,
+    "target_mass_reached": true
+  },
+  "passed": true,
+  "scene_checks": {
+    "task": "14",
+    "frames": 468,
+    "samples": 1869,
+    "substeps": 4,
+    "input_sha256": {
+      "scene.usdc": "a96b20b5f7590509180d7766e756a371c2aba47e9952f42f278a0fb2b5dc4816",
+      "reference.usda": "61790a31fb7d1aac24413b9d49e1a70c0b082f0c029527b584206e2d164a62d4",
+      "frames.jsonl": "b06a2b9e2577e2871091b9efac985ba15f4dabe24604439f7e81cd4bf7e8b226"
+    },
+    "intersections": {
+      "visible": {},
+      "labware_colliders": {}
+    },
+    "passed": true
+  }
+}

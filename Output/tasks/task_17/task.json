@@ -1,0 +1,319 @@
+{
+  "task": "17",
+  "title": "Copper-sulfate dissolution",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png",
+  "layout_reference": {
+    "poster": "task-17.png",
+    "poster_sha256": "18851eb9b805bf4c6a0fc9244ad5746c14f9cd0094af3e87dfa90d21e2e0a5ac",
+    "measurement_image": "task-17.png",
+    "objects": {
+      "balance": [
+        273,
+        97,
+        "pan"
+      ],
+      "cylinder": [
+        117,
+        151
+      ],
+      "beaker": [
+        175,
+        148
+      ],
+      "tray": [
+        43,
+        161
+      ]
+    },
+    "backdrop": {
+      "reagent_jar": [
+        185,
+        110
+      ],
+      "sample_cup": [
+        229,
+        61
+      ],
+      "acrylic_rack": [
+        51,
+        105
+      ],
+      "clear_bottle": [
+        271,
+        62
+      ],
+      "amber_bottle": [
+        29,
+        67
+      ],
+      "wash_bottle": [
+        329,
+        53
+      ],
+      "tip_box": [
+        387,
+        57
+      ],
+      "pipette_carousel": [
+        416,
+        145
+      ]
+    },
+    "inferred": {
+      "rod": "Vertical in the centre hole of the acrylic rack; the transparent shaft is poorly resolved."
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-17.png"
+  },
+  "layout_landmarks": {
+    "objects/balance": {
+      "target_px": [
+        273,
+        97
+      ],
+      "projected_px": [
+        273.0,
+        97.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/cylinder": {
+      "target_px": [
+        117,
+        151
+      ],
+      "projected_px": [
+        117.0,
+        151.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/beaker": {
+      "target_px": [
+        175,
+        148
+      ],
+      "projected_px": [
+        175.0,
+        148.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        43,
+        161
+      ],
+      "projected_px": [
+        43.0,
+        161.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/reagent_jar": {
+      "target_px": [
+        185,
+        110
+      ],
+      "projected_px": [
+        185.0,
+        110.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/sample_cup": {
+      "target_px": [
+        229,
+        61
+      ],
+      "projected_px": [
+        229.0,
+        61.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        51,
+        105
+      ],
+      "projected_px": [
+        51.0,
+        105.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        271,
+        62
+      ],
+      "projected_px": [
+        271.0,
+        62.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        29,
+        67
+      ],
+      "projected_px": [
+        29.0,
+        67.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        329,
+        53
+      ],
+      "projected_px": [
+        329.0,
+        53.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        387,
+        57
+      ],
+      "projected_px": [
+        387.0,
+        57.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        416,
+        145
+      ],
+      "projected_px": [
+        416.0,
+        145.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "zero-shot",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 476,
+  "assets": {
+    "balance": "balance",
+    "boat": "boat",
+    "beaker": "beaker",
+    "tray": "tray",
+    "cylinder": "cylinder",
+    "rod": "rod"
+  },
+  "events": [
+    {
+      "phase": "solids/boat",
+      "first_frame": 1,
+      "last_frame": 91
+    },
+    {
+      "phase": "pour/cylinder",
+      "first_frame": 92,
+      "last_frame": 228
+    },
+    {
+      "phase": "move/cylinder",
+      "first_frame": 229,
+      "last_frame": 305
+    },
+    {
+      "phase": "mix/rod",
+      "first_frame": 306,
+      "last_frame": 375
+    },
+    {
+      "phase": "move/rod",
+      "first_frame": 376,
+      "last_frame": 433
+    },
+    {
+      "phase": "appearance/beaker",
+      "first_frame": 434,
+      "last_frame": 457
+    }
+  ],
+  "checks": [
+    {
+      "metric": "fraction/cylinder/beaker",
+      "value": 0.96,
+      "range": [
+        0.94,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "mixed/beaker",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/rod/tray/center",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "solids/beaker",
+      "value": 5,
+      "range": [
+        5,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "metric": "seen/beaker/dissolved",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.13676,
+      "p95_tcp_error_m": 0.031,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.03201,
+      "p95_tcp_error_m": 0.00701,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

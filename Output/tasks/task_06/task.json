@@ -1,0 +1,197 @@
+{
+  "task": "06",
+  "title": "Centrifuge tube unloading",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06-poster.jpg",
+  "layout_reference": {
+    "poster": "task-06-poster.jpg",
+    "poster_sha256": "caeffe7783dd77d296fc51181c8f244a82ab2d4dfc02db658c5a3911416ed0ea",
+    "measurement_image": "task-06.mp4#t=0",
+    "objects": {
+      "centrifuge": [
+        197,
+        62,
+        "lid"
+      ],
+      "rack": [
+        97,
+        146,
+        "deck"
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        85,
+        55
+      ],
+      "amber_bottle": [
+        45,
+        59
+      ],
+      "clear_bottle": [
+        307,
+        51
+      ],
+      "pipette_carousel": [
+        387,
+        104
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-06.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/centrifuge": {
+      "target_px": [
+        197,
+        62
+      ],
+      "projected_px": [
+        197.0,
+        62.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/rack": {
+      "target_px": [
+        97,
+        146
+      ],
+      "projected_px": [
+        97.0,
+        146.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        85,
+        55
+      ],
+      "projected_px": [
+        85.0,
+        55.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        45,
+        59
+      ],
+      "projected_px": [
+        45.0,
+        59.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        307,
+        51
+      ],
+      "projected_px": [
+        307.0,
+        51.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        387,
+        104
+      ],
+      "projected_px": [
+        387.0,
+        104.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "PhysX rigid bodies and joint drives; local material outcomes are computed from observed poses",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 283,
+  "assets": {
+    "centrifuge": "centrifuge",
+    "rack": "rack",
+    "sample": "centrifuge_tube",
+    "balance_tube": "centrifuge_tube"
+  },
+  "events": [
+    {
+      "phase": "press/centrifuge",
+      "first_frame": 1,
+      "last_frame": 44
+    },
+    {
+      "phase": "actuate/centrifuge",
+      "first_frame": 45,
+      "last_frame": 98
+    },
+    {
+      "phase": "move/sample",
+      "first_frame": 99,
+      "last_frame": 181
+    },
+    {
+      "phase": "move/balance_tube",
+      "first_frame": 182,
+      "last_frame": 264
+    }
+  ],
+  "checks": [
+    {
+      "metric": "lid_error_from_vertical",
+      "value": 12,
+      "range": [
+        0,
+        30
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/sample/rack/a",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "at/balance_tube/rack/b",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.05881,
+      "p95_tcp_error_m": 0.0341,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.11491,
+      "p95_tcp_error_m": 0.04298,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

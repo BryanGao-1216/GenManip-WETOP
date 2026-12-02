@@ -1,0 +1,261 @@
+{
+  "task": "09",
+  "title": "Whole-sample solid weighing",
+  "poster_reference": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09-poster.jpg",
+  "layout_reference": {
+    "poster": "task-09-poster.jpg",
+    "poster_sha256": "403305c3e2b7224d7f8f14cfc545473b44253e78a31e673c47bc7d1714ad6e7e",
+    "measurement_image": "task-09.mp4#t=0",
+    "objects": {
+      "balance": [
+        288,
+        81,
+        "pan"
+      ],
+      "bottle": [
+        174,
+        125
+      ],
+      "boat": [
+        134,
+        126
+      ],
+      "tray": [
+        0,
+        104
+      ]
+    },
+    "backdrop": {
+      "tip_box": [
+        65,
+        35
+      ],
+      "amber_bottle": [
+        23,
+        46
+      ],
+      "acrylic_rack": [
+        156,
+        42
+      ],
+      "clear_bottle": [
+        356,
+        38
+      ],
+      "wash_bottle": [
+        385,
+        56
+      ],
+      "pipette_carousel": [
+        411,
+        96
+      ]
+    },
+    "poster_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09-poster.jpg",
+    "image_size": [
+      400,
+      300
+    ],
+    "measurement_url": "https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/blob/76ef1c9237cc954e8548f32ac63a706a4c4a4380/assets/media/task-09.mp4#t=0"
+  },
+  "layout_landmarks": {
+    "objects/balance": {
+      "target_px": [
+        288,
+        81
+      ],
+      "projected_px": [
+        288.0,
+        81.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/bottle": {
+      "target_px": [
+        174,
+        125
+      ],
+      "projected_px": [
+        174.0,
+        125.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/boat": {
+      "target_px": [
+        134,
+        126
+      ],
+      "projected_px": [
+        134.0,
+        126.0
+      ],
+      "error_px": 0.0
+    },
+    "objects/tray": {
+      "target_px": [
+        0,
+        104
+      ],
+      "projected_px": [
+        0.0,
+        104.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/tip_box": {
+      "target_px": [
+        65,
+        35
+      ],
+      "projected_px": [
+        65.0,
+        35.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/amber_bottle": {
+      "target_px": [
+        23,
+        46
+      ],
+      "projected_px": [
+        23.0,
+        46.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/acrylic_rack": {
+      "target_px": [
+        156,
+        42
+      ],
+      "projected_px": [
+        156.0,
+        42.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/clear_bottle": {
+      "target_px": [
+        356,
+        38
+      ],
+      "projected_px": [
+        356.0,
+        38.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/wash_bottle": {
+      "target_px": [
+        385,
+        56
+      ],
+      "projected_px": [
+        385.0,
+        56.0
+      ],
+      "error_px": 0.0
+    },
+    "backdrop/pipette_carousel": {
+      "target_px": [
+        411,
+        96
+      ],
+      "projected_px": [
+        411.0,
+        96.0
+      ],
+      "error_px": 0.0
+    }
+  },
+  "split": "demonstrated",
+  "physics": "rigid scene, no native task controller in the rebuilt scenes",
+  "reference": "scripted object motion plus reduced-order behavior",
+  "fps": 15,
+  "frames": 384,
+  "assets": {
+    "balance": "balance",
+    "bottle": "weigh_bottle",
+    "boat": "boat",
+    "tray": "tray"
+  },
+  "events": [
+    {
+      "phase": "move/bottle",
+      "first_frame": 1,
+      "last_frame": 77
+    },
+    {
+      "phase": "tare/balance",
+      "first_frame": 78,
+      "last_frame": 120
+    },
+    {
+      "phase": "move/bottle",
+      "first_frame": 121,
+      "last_frame": 197
+    },
+    {
+      "phase": "solids/boat",
+      "first_frame": 198,
+      "last_frame": 288
+    },
+    {
+      "phase": "move/bottle",
+      "first_frame": 289,
+      "last_frame": 365
+    }
+  ],
+  "checks": [
+    {
+      "metric": "solids/bottle",
+      "value": 5,
+      "range": [
+        5,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "metric": "tare/balance",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "metric": "grams/balance",
+      "value": 0.25,
+      "range": [
+        0.2,
+        0.3
+      ],
+      "passed": true
+    }
+  ],
+  "reference_pass": true,
+  "visual_ik_error": {
+    "left": {
+      "max_tcp_error_m": 0.03247,
+      "p95_tcp_error_m": 0.00647,
+      "max_joint_sample_delta_rad": 0.16
+    },
+    "right": {
+      "max_tcp_error_m": 0.02554,
+      "p95_tcp_error_m": 0.00224,
+      "max_joint_sample_delta_rad": 0.16
+    }
+  },
+  "cameras": [
+    "/World/Lift2/lift2/lift2/h_link6/WETOP_top_camera",
+    "/World/Lift2/lift2/lift2/fl/link6/WETOP_left_camera",
+    "/World/Lift2/lift2/lift2/fr/link6/WETOP_right_camera",
+    "/World/Lift2/lift2/lift2/base_link/WETOP_overlook_camera"
+  ],
+  "camera_rig": "wetop_public_demo_fit_v1",
+  "contact_pass": true
+}

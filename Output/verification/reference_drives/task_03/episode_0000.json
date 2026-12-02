@@ -1,0 +1,70 @@
+{
+  "task": "03",
+  "mode": "physical_contact_probe",
+  "samples": 176,
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.30004340155671305,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 35381,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/beaker/Collision/Wall0_23",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "at/bar/beaker/inside": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "at/beaker/stirrer/plate": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "ml/beaker": {
+      "value": 58.0,
+      "range": [
+        55.1,
+        58
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 176,
+      "expected": 176
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

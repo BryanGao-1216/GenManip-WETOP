@@ -1,0 +1,86 @@
+{
+  "task": "17",
+  "mode": "physical_contact_probe",
+  "samples": 476,
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.28985149085938344,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 198284,
+    "max_depth_mm": 0.33223628997802734,
+    "worst_pair": [
+      "/World/Lift2/lift2/lift2/fl/link3/collisions",
+      "/World/Objects/tray/PressedSteel"
+    ],
+    "worst_tick": 26187,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "fraction/cylinder/beaker": {
+      "value": 0.0,
+      "range": [
+        0.94,
+        1
+      ],
+      "passed": false
+    },
+    "mixed/beaker": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "at/rod/tray/center": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "solids/beaker": {
+      "value": 0.0,
+      "range": [
+        5,
+        5
+      ],
+      "passed": false
+    },
+    "seen/beaker/dissolved": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 476,
+      "expected": 476
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

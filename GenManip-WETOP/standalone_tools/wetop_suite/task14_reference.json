@@ -1,0 +1,33 @@
+{
+  "task": "task_14_fixed_weight_weighing",
+  "dataset": "InternRobotics/WETOP-Bench-Train",
+  "revision": "043dbdb6a26134876bebf82b4468d922f614d0d9",
+  "episode": 0,
+  "fps": 15,
+  "state_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/data/chunk-000/episode_000000.parquet",
+  "initial_state_source": "Frame 0 arm joints and gripper positions mapped to this scene using the released R5a URDF, lifted arm bases and the reference TCP offset. Subsequent actions are locally scripted.",
+  "initial_joints_rad": {
+    "left": [-0.009814775, -0.007438646, 0.004768268, -0.009494875, -0.041028008, -0.026893618],
+    "right": [-0.043679234, 0.031472180, 0.010871783, 0.029945349, 0.007158535, 0.076767623]
+  },
+  "initial_arms": {
+    "left": {"tcp_world_m": [-0.25269, -0.30260, 0.85916], "euler_xyz_deg": [-1.547, -0.155, 91.788], "jaw_fraction": 0.0403},
+    "right": {"tcp_world_m": [0.25989, -0.30075, 0.86294], "euler_xyz_deg": [4.402, -0.535, 87.087], "jaw_fraction": 0.0416}
+  },
+  "video_url_template": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train/resolve/043dbdb6a26134876bebf82b4468d922f614d0d9/task_14_fixed_weight_weighing/videos/chunk-000/video.{view}_camera_view/episode_000000.mp4",
+  "views": {
+    "overlook": "0 s: bench layout, balance outline, pan and parked spoon; 95 s: boat on the pan",
+    "left": "0 and 15 s: rectangular weighing boat; 35 and 55 s: pan profile and five housing vents",
+    "right": "0 s: open square-bodied jar, pale grains and transparent spoon holder; 75 s: spoon ends",
+    "top": "0 s: front panel, PWR and TARE keys, 0.00 g; 115 s: 0.14 g"
+  },
+  "validation_source": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation",
+  "model_origin": {
+    "from_validation": ["table", "graduated cylinder", "acrylic rack", "glass rod", "amber bottle", "blue-cap bottle", "wash bottle", "tip box", "pipette carousel", "background cabinet"],
+    "reconstructed_from_rgb": ["balance", "weighing boat", "powder jar", "powder grains", "spoon", "spoon beaker", "small rear sample cup"]
+  },
+  "camera_fit": "The head view is an effective mount fitted to the deck, LCD and keypad landmarks at frame 0. Dimensions, material response and occluded geometry are estimates. The local motion and scale readings are scripted.",
+  "camera_overrides": {
+    "top_camera": {"translation_m": [0.0654, 0.0166, -0.0003], "down_pitch_deg": 40.07}
+  }
+}

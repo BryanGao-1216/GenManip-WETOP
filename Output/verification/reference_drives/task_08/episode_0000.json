@@ -1,0 +1,86 @@
+{
+  "task": "08",
+  "mode": "physical_contact_probe",
+  "samples": 458,
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 1.252983163914359,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "contacts": {
+    "samples": 169145,
+    "max_depth_mm": 0.34604594111442566,
+    "worst_pair": [
+      "/World/Lift2/lift2/lift2/fr/link6/collisions",
+      "/World/Objects/oven/Door/Left"
+    ],
+    "worst_tick": 4671,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "joint/oven/Door": {
+      "value": -0.16309547205371608,
+      "range": [
+        0,
+        5
+      ],
+      "passed": false
+    },
+    "at/beaker/oven/rack_left": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "at/flask/oven/rack_right": {
+      "value": 0.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": false
+    },
+    "opened/oven/Door": {
+      "value": 0.40243086912298653,
+      "range": [
+        10,
+        60
+      ],
+      "passed": false
+    },
+    "joint_abs/oven/Knob": {
+      "value": 0.00045861647495346606,
+      "range": [
+        60,
+        120
+      ],
+      "passed": false
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 458,
+      "expected": 458
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

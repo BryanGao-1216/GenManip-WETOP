@@ -1,0 +1,11 @@
+{
+  "id": "wetop_public_demo_fit_v1",
+  "resolution": [640, 480],
+  "source": "Approximation from the four released RGB streams and Lift2 CAD for WET-OP Bench Train tasks 01 and 07, episode 000000. The public validation payload omits the original camera calibration.",
+  "cameras": {
+    "top_camera": {"parent_suffix": "/lift2/lift2/h_link6", "translation_m": [0.11, 0.022, 0.0133], "down_pitch_deg": 45.42, "focal_px": 338.0},
+    "left_camera": {"parent_suffix": "/lift2/lift2/fl/link6", "translation_m": [0.07, 0.01, 0.08], "down_pitch_deg": 33.95, "focal_px": 433.64},
+    "right_camera": {"parent_suffix": "/lift2/lift2/fr/link6", "translation_m": [0.07, 0.01, 0.08], "down_pitch_deg": 33.95, "focal_px": 433.64},
+    "overlook_camera": {"parent_suffix": "/lift2/lift2/base_link", "translation_m": [0.2802, -0.0005, 1.5492], "down_pitch_deg": 74.52, "focal_px": 338.0}
+  }
+}
