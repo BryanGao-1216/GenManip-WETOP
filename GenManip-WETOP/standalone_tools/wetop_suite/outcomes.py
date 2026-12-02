@@ -60,6 +60,9 @@ def task_outcomes(metadata, actions, states, observations):
         return bool(np.all(mask[-min(n, max(1, round(metadata["fps"] * 0.3))) :]))
 
     volumes = dict(states[0]["ml"])
+    particle_state = observations[-1].get("liquid")
+    if particle_state is not None:
+        volumes.update(particle_state["ml"])
     fractions = {}
     solids = {}
     tared = np.zeros(n, dtype=bool)
@@ -88,6 +91,13 @@ def task_outcomes(metadata, actions, states, observations):
         name = args[0]
         if op == "pour":
             dest, desired, _, via = args[1:]
+            if particle_state is not None:
+                counts = particle_state["particles_by_source"][name]
+                total = sum(counts.values())
+                fractions[name, dest] = counts[dest] / total
+                metrics[f"fraction/{name}/{dest}"] = fractions[name, dest]
+                metrics[f"retained/{name}/{dest}"] = (counts[name] + counts[dest]) / total
+                continue
             receiver = via or dest
             aligned = in_mouth(
                 rim(name),
@@ -125,6 +135,11 @@ def task_outcomes(metadata, actions, states, observations):
             metrics[f"progress/{name}"] = min(1.0, dt * submerged.sum() / duration)
         elif op == "titrate":
             dest, amount, _ = args[1:]
+            if particle_state is not None:
+                counts = particle_state["particles_by_source"][name]
+                delivered = states[0]["ml"][name] * counts[dest] / sum(counts.values())
+                metrics[f"progress/{dest}"] = min(1.0, delivered / amount)
+                continue
             nozzle = point(name, (0, 0, 0.216))
             aligned = in_mouth(
                 nozzle,

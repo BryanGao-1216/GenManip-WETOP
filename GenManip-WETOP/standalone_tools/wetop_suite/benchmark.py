@@ -7,6 +7,8 @@ import json
 import traceback
 from pathlib import Path
 
+from astra_policy import AstraPolicy
+from buycode_transport import BuyCodeAccessError, read_key
 from capture import preload_aws_sdk
 
 
@@ -52,10 +54,16 @@ def write_summary(path, data):
     tmp.replace(path)
 
 
-def main():
+def main(argv=None, *, astra_cli=False):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--config", type=Path, default=Path(__file__).with_name("benchmark.json")
+    selection_args = parser.add_mutually_exclusive_group()
+    selection_args.add_argument(
+        "--config", type=Path, help="JSON task/episode schedule"
+    )
+    selection_args.add_argument(
+        "--task",
+        metavar="ID|all",
+        help="Run one episode for a task (1..20) or all tasks",
     )
     package = Path(__file__).resolve().parent.parent
     default_suite = (
@@ -64,28 +72,46 @@ def main():
         else package.parent / "saved/wetop_suite"
     )
     parser.add_argument("--suite", type=Path, default=default_suite)
-    parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--gpu", type=int, default=0)
-    parser.add_argument(
-        "--reset-check",
-        action="store_true",
-        help="Measure a one-second PhysX reset and settle for each episode",
-    )
-    parser.add_argument(
-        "--policy",
-        metavar="MODULE:FACTORY",
-        help="Episode factory(task_id, seed) returning a joint-target policy",
-    )
-    parser.add_argument(
-        "--reference-drives",
-        action="store_true",
-        help="Replay the original open-loop joint reference",
-    )
-    args = parser.parse_args()
+    if astra_cli:
+        parser.add_argument(
+            "action",
+            choices=("run", "smoke"),
+            help="Astra rollout or one local interface check",
+        )
+        parser.add_argument("output", type=Path)
+        parser.set_defaults(policy="astra", reference_drives=False, reset_check=False)
+    else:
+        parser.set_defaults(action=None)
+        parser.add_argument("--output", type=Path, required=True)
+        parser.add_argument(
+            "--reset-check",
+            action="store_true",
+            help="Measure a one-second PhysX reset",
+        )
+        parser.add_argument(
+            "--policy",
+            metavar="astra|MODULE:FACTORY",
+            help="Use Astra via BuyCode, or an episode factory(task_id, seed)",
+        )
+        parser.add_argument(
+            "--reference-drives",
+            action="store_true",
+            help="Replay the original open-loop joint reference",
+        )
+    args = parser.parse_args(argv)
+    astra = args.policy == "astra"
+    smoke = args.action == "smoke"
     try:
-        config = json.loads(args.config.read_text(), object_pairs_hook=unique_object)
-        schedule = selection(config["tasks"])
+        if args.task is not None or (astra_cli and args.config is None):
+            schedule = selection({args.task or "1": 1})
+        else:
+            config_path = args.config or Path(__file__).with_name("benchmark.json")
+            config = json.loads(
+                config_path.read_text(), object_pairs_hook=unique_object
+            )
+            schedule = selection(config["tasks"])
         for task in schedule:
             folder = args.suite / f"tasks/task_{task:02}"
             for name in (
@@ -103,8 +129,11 @@ def main():
             raise ValueError("--reference-drives requires a standalone rollout")
         if args.policy and args.reset_check:
             raise ValueError("--policy requires a rollout")
-        if args.policy and len(args.policy.split(":")) != 2:
-            raise ValueError("Use --policy module:factory")
+        if args.policy and not astra and len(args.policy.split(":")) != 2:
+            raise ValueError("Use --policy astra or --policy module:factory")
+        if args.output.exists():
+            raise ValueError(f"Choose a new output directory: {args.output}")
+        key = read_key() if astra and not smoke else None
         args.output.mkdir(parents=True, exist_ok=False)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         parser.error(str(exc))
@@ -135,7 +164,11 @@ def main():
         if args.reset_check
         else args.policy
         or ("reference_joint_drives" if args.reference_drives else "physx_expert"),
-        "mode": "physx_reset" if args.reset_check else "physx_rigid_motion",
+        "mode": "astra_smoke"
+        if smoke
+        else "physx_reset"
+        if args.reset_check
+        else "physx_rigid_motion",
         "episodes": episodes,
         "by_task": {},
     }
@@ -145,7 +178,7 @@ def main():
         from omni.isaac.core import World
 
         factory = None
-        if args.policy:
+        if args.policy and not astra:
             module, symbol = args.policy.split(":")
             factory = getattr(importlib.import_module(module), symbol)
         for task, count in schedule.items():
@@ -163,8 +196,13 @@ def main():
                     "task": task,
                     "episode": episode,
                     "seed": seed,
-                    "report": str((dest / "probe.json").relative_to(args.output)),
+                    "report": str(
+                        (dest / ("smoke.json" if smoke else "probe.json")).relative_to(
+                            args.output
+                        )
+                    ),
                 }
+                stop_batch = False
                 try:
                     if World.instance() is not None:
                         World.instance().stop()
@@ -172,6 +210,9 @@ def main():
                     policy = factory(task, seed) if factory else None
                     if factory and not callable(policy):
                         raise TypeError("Policy factory must return a callable")
+                    if astra:
+                        metadata = json.loads((folder / "task.json").read_text())
+                        policy = AstraPolicy(metadata, seed, dest, key, smoke=smoke)
                     simulate(
                         app,
                         folder,
@@ -180,9 +221,10 @@ def main():
                         reset_only=args.reset_check,
                         reference_drives=args.reference_drives,
                     )
-                    probe = json.loads((dest / "probe.json").read_text())
+                    probe = json.loads((args.output / entry["report"]).read_text())
                     entry["passed"] = probe["execution_passed"]
                 except Exception as exc:
+                    stop_batch = isinstance(exc, BuyCodeAccessError) and exc.account_error
                     entry.update(passed=False, error=f"{type(exc).__name__}: {exc}")
                     write_summary(dest / "error.json", entry)
                     entry["report"] = str(
@@ -200,6 +242,8 @@ def main():
                 print(
                     f"Task {task:02} episode {episode + 1}/{count}: {entry}", flush=True
                 )
+                if stop_batch:
+                    return exit_code
         exit_code = 0 if all(row["passed"] for row in episodes) else 2
     except Exception:
         traceback.print_exc()

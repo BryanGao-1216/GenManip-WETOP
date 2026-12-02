@@ -5,9 +5,11 @@ import argparse
 import copy
 import json
 import traceback
+from contextlib import ExitStack
 from pathlib import Path
 
-from capture import preload_aws_sdk
+from astra_policy import AstraPolicy
+from capture import attach_rgb_cameras, preload_aws_sdk, read_rgb
 
 ARM_JOINTS = [*range(6), *range(8, 14)]
 GRIPPER_JOINTS = [6, 7, 14, 15]
@@ -160,6 +162,11 @@ def check_task_07(observed, reference, reference_timing=True):
 def simulate(
     app, folder, output, policy=None, reset_only=False, reference_drives=False
 ):
+    with ExitStack() as physics_resources:
+        return _simulate(app, folder, output, policy, reset_only, reference_drives, physics_resources)
+
+
+def _simulate(app, folder, output, policy, reset_only, reference_drives, physics_resources):
     import numpy as np
     import omni.usd
     from omni.isaac.core import World
@@ -176,6 +183,9 @@ def simulate(
     if not context.get_stage().GetPrimAtPath("/World/Lift2"):
         raise RuntimeError("Scene does not include the expected Lift2 articulation")
     metadata = json.loads((folder / "task.json").read_text())
+    astra = isinstance(policy, AstraPolicy)
+    smoke = astra and policy.smoke
+    report_path = output / ("smoke.json" if smoke else "probe.json")
     joints = json.loads((folder / "joint_reference.json").read_text())
     if set(joints) != {"left", "right"}:
         raise ValueError(
@@ -288,6 +298,11 @@ def simulate(
     subscription = get_physx_simulation_interface().subscribe_contact_report_events(
         on_contacts
     )
+    from liquid_physics import LiveLiquid, wet
+
+    liquid = None
+    if not reset_only and wet(states[0]):
+        liquid = LiveLiquid(stage, metadata, states[0], physics_resources, surface=astra)
     world = World(
         physics_dt=1 / PHYSICS_HZ,
         rendering_dt=1 / PHYSICS_HZ,
@@ -340,8 +355,12 @@ def simulate(
     robot.set_joint_positions(start)
     robot.set_joint_velocities(np.zeros_like(start))
     robot._articulation_view.set_joint_position_targets(start)
+    if liquid:
+        liquid.start()
     for tick in range(-PHYSICS_HZ, 0):
         world.step(render=False)
+        if liquid and tick >= -(PHYSICS_HZ // 2):
+            liquid.advance(1 / PHYSICS_HZ)
 
     cumulative_error = 0.0
     samples = 0
@@ -383,9 +402,7 @@ def simulate(
             "execution_passed": reset_passed,
         }
         del subscription
-        (output / "probe.json").write_text(
-            json.dumps(result, indent=2, allow_nan=False) + "\n"
-        )
+        report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
         return 0 if result["execution_passed"] else 2
 
     actions = json.loads((folder / "actions.json").read_text())
@@ -431,7 +448,7 @@ def simulate(
     highest_substeps = 1
     elapsed = 0.0
     planner = None
-    if not reference_drives:
+    if not reference_drives and not smoke:
         from expert import Expert
         from drive_demonstration import DriveDemonstration, DemonstratedApproach
 
@@ -455,7 +472,15 @@ def simulate(
         sample_ticks = range(0, len(command), stride)
     frames_at = dict(zip(sample_ticks, range(frame_count)))
     policy_goal = command[0].copy()
-    with (output / "observed.jsonl").open("w") as file:
+    if smoke:
+        clock = clock[:1]
+    with ExitStack() as resources, (output / "observed.jsonl").open("w") as file:
+        resources.callback(grips.close)
+        if astra:
+            import omni.replicator.core as rep
+
+            sources = attach_rgb_cameras(rep, stage, metadata, resources)
+
         for tick, t in enumerate(clock):
             goal = command[min(int(t * stride), len(command) - 1)]
             if not app.is_running():
@@ -488,6 +513,8 @@ def simulate(
                     "joint_position": angles.tolist(),
                 }
                 entry["base_xy_m"] = robot.get_joint_positions()[mobile_ids].tolist()
+                if liquid:
+                    entry["liquid"] = liquid.measure(liquid.poses)
                 entry["instrument_joints"] = {}
                 for key, obj in instruments.items():
                     p, q = obj.get_world_pose()
@@ -526,9 +553,16 @@ def simulate(
                             "base_xy_m",
                         )
                     }
-                    policy_goal = np.asarray(
-                        policy(copy.deepcopy(observation)), dtype=float
-                    )
+                    if astra:
+                        observation.update(
+                            physics_step=tick, finger_contacts=entry["finger_contacts"]
+                        )
+                        target = policy.action(
+                            observation, lambda frame=frame: read_rgb(sources, frame, world.render)
+                        )
+                    else:
+                        target = policy(copy.deepcopy(observation))
+                    policy_goal = np.asarray(target, dtype=float)
                     if (
                         policy_goal.shape not in ((16,), (18,))
                         or not np.isfinite(policy_goal).all()
@@ -603,6 +637,8 @@ def simulate(
                 integrations += 1
                 if contacts["max_depth_mm"] > contacts["threshold_mm"]:
                     break
+            if liquid:
+                liquid.advance(1 / PHYSICS_HZ)
             if contacts["max_depth_mm"] > contacts["threshold_mm"]:
                 break
     result = {
@@ -616,7 +652,7 @@ def simulate(
             else "cartesian_expert"
         )
         if expert
-        else ("external" if policy else "reference_joint_drives"),
+        else ("astra" if astra else "external" if policy else "reference_joint_drives"),
         "physics_hz": PHYSICS_HZ,
         "simulation_seconds": elapsed,
         "integration_steps": integrations,
@@ -632,8 +668,34 @@ def simulate(
     }
     del subscription
     result["grasp_events"] = grips.events
-    grips.close()
     result["contacts"] = contacts
+    if liquid:
+        final = liquid.measure(liquid.poses)
+        total = sum(states[0]["ml"].values())
+        result["liquid"] = {
+            "engine": "PhysX GPU PBD",
+            "coupling": "one_way_measured_rigid_poses",
+            "physics_hz": PHYSICS_HZ,
+            "initial_ml": {k: v for k, v in states[0]["ml"].items() if v > 0},
+            "ml_per_particle": liquid.weights,
+            "initial_particles": {k: v.stop-v.start for k,v in liquid.pieces.items()},
+            "final_particles_by_source": final["particles_by_source"],
+            "final_ml": final["ml"],
+            "mass_balance_error_ml": abs(sum(final["ml"].values())-total),
+        }
+        points = liquid.points()
+        np.savez_compressed(output / "liquid_final.npz", **{k: points[s] for k,s in liquid.pieces.items()})
+    if astra:
+        result["astra"] = policy.report()
+    if smoke:
+        passed = (
+            samples == 1
+            and integrations >= 1
+            and contacts["max_depth_mm"] <= contacts["threshold_mm"]
+        )
+        result.update(mode="astra_smoke", execution_passed=passed)
+        report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+        return 0 if passed else 2
     checks = task_outcomes(metadata, actions, states, observations)
     checks["completed_horizon"] = {
         "passed": tick + 1 == len(clock),
@@ -650,7 +712,7 @@ def simulate(
         )
     result["checks"] = checks
     result["execution_passed"] = all(item["passed"] for item in checks.values())
-    (output / "probe.json").write_text(json.dumps(result, indent=2) + "\n")
+    report_path.write_text(json.dumps(result, indent=2) + "\n")
     print(f"Logged {samples} physical state samples to {output}", flush=True)
     return 2 if result.get("execution_passed") is False else 0
 

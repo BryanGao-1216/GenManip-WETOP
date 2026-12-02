@@ -1,0 +1,16 @@
+#usda 1.0
+(
+    defaultPrim = "Water"
+    documentation = "Water surface from WETOP-Bench-Validation Task 01 /World/LiquidMaterial (MIT, see assets/lift2/LICENSE)."
+)
+def Material "Water" {
+    token outputs:surface.connect = </Water/PreviewSurface.outputs:surface>
+    def Shader "PreviewSurface" {
+        uniform token info:id = "UsdPreviewSurface"
+        color3f inputs:diffuseColor = (0.28487948, 0.90999997, 0.89)
+        float inputs:ior = 1.333
+        float inputs:opacity = 0.23
+        float inputs:roughness = 0.05
+        token outputs:surface
+    }
+}
