@@ -5,8 +5,7 @@ cd -- "$(dirname -- "$0")"
 # 模型路径
 export WETOP_CHECKPOINT="/srv/public/models/wetop-pi05-55k-inference/"
 export WETOP_SAM3_CHECKPOINT="/srv/public/sam3.pt"
-export OPENPI_DATA_HOME="${OPENPI_DATA_HOME:-$HOME/.cache/openpi}"
-mkdir -p "$OPENPI_DATA_HOME"
+export OPENPI_DATA_HOME="${OPENPI_DATA_HOME:-$WETOP_CHECKPOINT/cache}"
 
 # Python 环境
 export WETOP_ISAAC_PYTHON="/srv/public/conda-envs/wetop-sim/bin/python"
