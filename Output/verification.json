@@ -35,7 +35,19 @@
           ],
           "report": "verification/reference_drives/task_01/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_01/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_01.json"
+      }
     },
     "02": {
       "reference_frames": 361,
@@ -63,7 +75,19 @@
           ],
           "report": "verification/reference_drives/task_02/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0030994415283203125,
+          "report": "verification/physx_expert/task_02/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "report": "verification/expert_reset/task_02.json"
+      }
     },
     "03": {
       "reference_frames": 176,
@@ -90,7 +114,19 @@
           ],
           "report": "verification/reference_drives/task_03/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_03/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_03.json"
+      }
     },
     "04": {
       "reference_frames": 310,
@@ -117,7 +153,19 @@
           ],
           "report": "verification/reference_drives/task_04/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 2.584420144557953e-05,
+          "report": "verification/physx_expert/task_04/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "report": "verification/expert_reset/task_04.json"
+      }
     },
     "05": {
       "reference_frames": 135,
@@ -144,7 +192,19 @@
           ],
           "report": "verification/reference_drives/task_05/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 2.584420144557953e-05,
+          "report": "verification/physx_expert/task_05/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "report": "verification/expert_reset/task_05.json"
+      }
     },
     "06": {
       "reference_frames": 283,
@@ -172,7 +232,19 @@
           ],
           "report": "verification/reference_drives/task_06/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.6128252134658396,
+          "report": "verification/physx_expert/task_06/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_06.json"
+      }
     },
     "07": {
       "reference_frames": 283,
@@ -211,7 +283,19 @@
           ],
           "report": "verification/reference_drives/task_07/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0,
+          "report": "verification/physx_expert/task_07/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_07.json"
+      }
     },
     "08": {
       "reference_frames": 458,
@@ -241,7 +325,19 @@
           ],
           "report": "verification/reference_drives/task_08/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_08/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_08.json"
+      }
     },
     "09": {
       "reference_frames": 384,
@@ -269,7 +365,19 @@
           ],
           "report": "verification/reference_drives/task_09/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_09/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_09.json"
+      }
     },
     "10": {
       "reference_frames": 155,
@@ -295,7 +403,19 @@
           ],
           "report": "verification/reference_drives/task_10/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0,
+          "report": "verification/physx_expert/task_10/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_10.json"
+      }
     },
     "11": {
       "reference_frames": 475,
@@ -323,7 +443,19 @@
           ],
           "report": "verification/reference_drives/task_11/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0,
+          "report": "verification/physx_expert/task_11/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_11.json"
+      }
     },
     "12": {
       "reference_frames": 239,
@@ -350,7 +482,19 @@
           ],
           "report": "verification/reference_drives/task_12/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0,
+          "report": "verification/physx_expert/task_12/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_12.json"
+      }
     },
     "13": {
       "reference_frames": 706,
@@ -381,7 +525,19 @@
           ],
           "report": "verification/reference_drives/task_13/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0030994415283203125,
+          "report": "verification/physx_expert/task_13/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "report": "verification/expert_reset/task_13.json"
+      }
     },
     "14": {
       "reference_frames": 468,
@@ -422,7 +578,24 @@
           ],
           "report": "verification/reference_drives/task_14/episode_0001.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_14/episode_0000/probe.json"
+        },
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_14/episode_0001/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_14.json"
+      }
     },
     "15": {
       "reference_frames": 719,
@@ -451,7 +624,19 @@
           ],
           "report": "verification/reference_drives/task_15/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.12235715985298157,
+          "report": "verification/physx_expert/task_15/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_15.json"
+      }
     },
     "16": {
       "reference_frames": 464,
@@ -478,7 +663,19 @@
           ],
           "report": "verification/reference_drives/task_16/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_16/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_16.json"
+      }
     },
     "17": {
       "reference_frames": 476,
@@ -508,7 +705,19 @@
           ],
           "report": "verification/reference_drives/task_17/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0030994415283203125,
+          "report": "verification/physx_expert/task_17/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0030994415283203125,
+        "report": "verification/expert_reset/task_17.json"
+      }
     },
     "18": {
       "reference_frames": 239,
@@ -535,7 +744,19 @@
           ],
           "report": "verification/reference_drives/task_18/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.0,
+          "report": "verification/physx_expert/task_18/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 0.0,
+        "report": "verification/expert_reset/task_18.json"
+      }
     },
     "19": {
       "reference_frames": 468,
@@ -562,7 +783,19 @@
           ],
           "report": "verification/reference_drives/task_19/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 1.6763806343078613e-05,
+          "report": "verification/physx_expert/task_19/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 1.6763806343078613e-05,
+        "report": "verification/expert_reset/task_19.json"
+      }
     },
     "20": {
       "reference_frames": 370,
@@ -590,7 +823,19 @@
           ],
           "report": "verification/reference_drives/task_20/episode_0000.json"
         }
-      ]
+      ],
+      "physx_expert": [
+        {
+          "passed": true,
+          "max_depth_mm": 0.019632745534181595,
+          "report": "verification/physx_expert/task_20/episode_0000/probe.json"
+        }
+      ],
+      "expert_reset": {
+        "passed": true,
+        "max_depth_mm": 2.584420144557953e-05,
+        "report": "verification/expert_reset/task_20.json"
+      }
     }
   },
   "assets_sha256": "70e8bf5f44e371212b8275e055aecc123fb01fc59d7fdf86d86677fa7b7d0072",
@@ -607,6 +852,17 @@
     "largest_rollout_penetration_mm": 0.3769323229789734,
     "reference_drive_episodes": 21,
     "reference_drive_within_contact_limit": 21,
-    "reference_drive_successes": 0
-  }
+    "reference_drive_successes": 0,
+    "physx_expert_episodes": 21,
+    "physx_expert_successes": 21,
+    "physx_expert_successful_tasks": 20,
+    "physx_expert_within_contact_limit": 21,
+    "physx_expert_max_depth_mm": 0.6128252134658396,
+    "expert_resets_passed": 20,
+    "expert_reset_max_depth_mm": 0.0030994415283203125
+  },
+  "physx_expert": "verification/physx_expert/summary.json",
+  "reference_drive_baseline": "Historical open-loop run prior to contact and controller calibration.",
+  "geometry_recheck": "verification/reference_recheck.json",
+  "physx_expert_diagnostics": "verification/physx_expert/diagnostics.md"
 }

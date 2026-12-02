@@ -1,0 +1,488 @@
+{
+  "mode": "physx_rigid_motion",
+  "base_seed": 0,
+  "tasks": {
+    "01": 1,
+    "02": 1,
+    "03": 1,
+    "04": 1,
+    "05": 1,
+    "06": 1,
+    "07": 1,
+    "08": 1,
+    "09": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 2,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1
+  },
+  "episodes": [
+    {
+      "task": 1,
+      "episode": 0,
+      "seed": 3964924996,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_01/episode_0000/probe.json",
+      "observations": "task_01/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 2,
+      "episode": 0,
+      "seed": 3141116543,
+      "policy": "calibrated_joint_drives",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0030994415283203125,
+      "failed_checks": [],
+      "report": "task_02/episode_0000/probe.json",
+      "observations": "task_02/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 3,
+      "episode": 0,
+      "seed": 2613022947,
+      "policy": "calibrated_joint_drives",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_03/episode_0000/probe.json",
+      "observations": "task_03/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 4,
+      "episode": 0,
+      "seed": 1874364848,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 2.584420144557953e-05,
+      "failed_checks": [],
+      "report": "task_04/episode_0000/probe.json",
+      "observations": "task_04/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 5,
+      "episode": 0,
+      "seed": 161328693,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 2.584420144557953e-05,
+      "failed_checks": [],
+      "report": "task_05/episode_0000/probe.json",
+      "observations": "task_05/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 6,
+      "episode": 0,
+      "seed": 2617721224,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.6128252134658396,
+      "failed_checks": [],
+      "report": "task_06/episode_0000/probe.json",
+      "observations": "task_06/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 7,
+      "episode": 0,
+      "seed": 1369798745,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0,
+      "failed_checks": [],
+      "report": "task_07/episode_0000/probe.json",
+      "observations": "task_07/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 8,
+      "episode": 0,
+      "seed": 3026431988,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_08/episode_0000/probe.json",
+      "observations": "task_08/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 9,
+      "episode": 0,
+      "seed": 2214077229,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_09/episode_0000/probe.json",
+      "observations": "task_09/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 10,
+      "episode": 0,
+      "seed": 3587916967,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0,
+      "failed_checks": [],
+      "report": "task_10/episode_0000/probe.json",
+      "observations": "task_10/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 11,
+      "episode": 0,
+      "seed": 2218153353,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0,
+      "failed_checks": [],
+      "report": "task_11/episode_0000/probe.json",
+      "observations": "task_11/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 12,
+      "episode": 0,
+      "seed": 3997073654,
+      "policy": "calibrated_joint_drives",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0,
+      "failed_checks": [],
+      "report": "task_12/episode_0000/probe.json",
+      "observations": "task_12/episode_0000/observed.jsonl.gz",
+      "gpu": 0
+    },
+    {
+      "task": 13,
+      "episode": 0,
+      "seed": 2807452510,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0030994415283203125,
+      "failed_checks": [],
+      "report": "task_13/episode_0000/probe.json",
+      "observations": "task_13/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 14,
+      "episode": 0,
+      "seed": 121999420,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_14/episode_0000/probe.json",
+      "observations": "task_14/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 14,
+      "episode": 1,
+      "seed": 2115591069,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_14/episode_0001/probe.json",
+      "observations": "task_14/episode_0001/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 15,
+      "episode": 0,
+      "seed": 2228439693,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.12235715985298157,
+      "failed_checks": [],
+      "report": "task_15/episode_0000/probe.json",
+      "observations": "task_15/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 16,
+      "episode": 0,
+      "seed": 3884535365,
+      "policy": "calibrated_joint_drives",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_16/episode_0000/probe.json",
+      "observations": "task_16/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 17,
+      "episode": 0,
+      "seed": 2512055177,
+      "policy": "demonstration_and_cartesian",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0030994415283203125,
+      "failed_checks": [],
+      "report": "task_17/episode_0000/probe.json",
+      "observations": "task_17/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 18,
+      "episode": 0,
+      "seed": 3941510019,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.0,
+      "failed_checks": [],
+      "report": "task_18/episode_0000/probe.json",
+      "observations": "task_18/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 19,
+      "episode": 0,
+      "seed": 4088419074,
+      "policy": "cartesian_expert",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [],
+      "report": "task_19/episode_0000/probe.json",
+      "observations": "task_19/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    },
+    {
+      "task": 20,
+      "episode": 0,
+      "seed": 1013476761,
+      "policy": "calibrated_joint_drives",
+      "passed": true,
+      "termination": "horizon",
+      "max_depth_mm": 0.019632745534181595,
+      "failed_checks": [],
+      "report": "task_20/episode_0000/probe.json",
+      "observations": "task_20/episode_0000/observed.jsonl.gz",
+      "gpu": 1
+    }
+  ],
+  "by_task": {
+    "01": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "02": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "03": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "04": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "05": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "06": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "07": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "08": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "09": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "10": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "11": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "12": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "13": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "14": {
+      "requested": 2,
+      "completed": 2,
+      "passed": 2,
+      "success_rate": 1.0
+    },
+    "15": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "16": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "17": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "18": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "19": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    },
+    "20": {
+      "requested": 1,
+      "completed": 1,
+      "passed": 1,
+      "success_rate": 1.0
+    }
+  },
+  "episode_count": 21,
+  "episode_successes": 21,
+  "tasks_with_success": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "within_1mm": 21,
+  "max_depth_mm": 0.6128252134658396,
+  "idle_controls": {
+    "description": "External policy holds the initial 16 measured arm and finger positions for the entire episode.",
+    "episodes": [
+      {
+        "task": 7,
+        "passed": false,
+        "failed_checks": [
+          "button_travel/centrifuge/Button",
+          "lid_error_from_vertical",
+          "at/sample/centrifuge/slot_a",
+          "at/balance_tube/centrifuge/slot_b",
+          "rotor_separation",
+          "arm_motion_rad",
+          "final_grippers_open_m",
+          "button_travel_m",
+          "sample_lift_m",
+          "lid_open_during_sample_deg",
+          "sample_slot_error_m",
+          "sample_tilt_deg",
+          "balance_tube_lift_m",
+          "lid_open_during_balance_tube_deg",
+          "balance_tube_slot_error_m",
+          "balance_tube_tilt_deg",
+          "slot_separation_deg"
+        ],
+        "report": "verification/idle_control/task_07.json"
+      },
+      {
+        "task": 14,
+        "passed": false,
+        "failed_checks": [
+          "grams/balance",
+          "tare/balance"
+        ],
+        "report": "verification/idle_control/task_14.json"
+      }
+    ]
+  },
+  "schedule_note": "Fixed official layouts. One episode per task and one additional episode of Task 14. The default controller is deterministic."
+}

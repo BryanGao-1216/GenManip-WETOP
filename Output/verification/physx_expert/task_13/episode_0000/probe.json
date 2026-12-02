@@ -1,0 +1,177 @@
+{
+  "task": "13",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 213.17083333259916,
+  "integration_steps": 133677,
+  "maximum_substeps_per_tick": 24,
+  "samples": 706,
+  "last_observed_frame": 705,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.9597036838531494,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1377,
+      "fr",
+      "grasp",
+      "/World/Objects/cylinder_a"
+    ],
+    [
+      8022,
+      "fr",
+      "release",
+      "/World/Objects/cylinder_a"
+    ],
+    [
+      10416,
+      "fr",
+      "grasp",
+      "/World/Objects/cylinder_a"
+    ],
+    [
+      13200,
+      "fr",
+      "release",
+      "/World/Objects/cylinder_a"
+    ],
+    [
+      15669,
+      "fr",
+      "grasp",
+      "/World/Objects/cylinder_b"
+    ],
+    [
+      22314,
+      "fr",
+      "release",
+      "/World/Objects/cylinder_b"
+    ],
+    [
+      24861,
+      "fr",
+      "grasp",
+      "/World/Objects/cylinder_b"
+    ],
+    [
+      27666,
+      "fr",
+      "release",
+      "/World/Objects/cylinder_b"
+    ],
+    [
+      30168,
+      "fl",
+      "grasp",
+      "/World/Objects/rod"
+    ],
+    [
+      40572,
+      "fl",
+      "release",
+      "/World/Objects/rod"
+    ],
+    [
+      45318,
+      "fr",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      47868,
+      "fr",
+      "release",
+      "/World/Objects/flask"
+    ]
+  ],
+  "contacts": {
+    "samples": 3824746,
+    "max_depth_mm": 0.0030994415283203125,
+    "worst_pair": [
+      "/World/Objects/rod/Shaft",
+      "/World/Backdrop/acrylic_rack/Official/First_Shelf_Mesh"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "checks": {
+    "fraction/cylinder_a/flask": {
+      "value": 1.0,
+      "range": [
+        0.91,
+        1
+      ],
+      "passed": true
+    },
+    "fraction/cylinder_b/flask": {
+      "value": 1.0,
+      "range": [
+        0.91,
+        1
+      ],
+      "passed": true
+    },
+    "dipped/rod/indicator": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "seen/flask/colorless": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "seen/flask/blue": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "shaken/flask": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 706,
+      "expected": 706
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

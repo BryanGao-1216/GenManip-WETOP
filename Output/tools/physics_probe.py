@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attempt the reference arm targets with Isaac/PhysX and log actual rigid motion."""
+"""Execute Lift2 policies in Isaac/PhysX and score measured rigid-body motion."""
 
 import argparse
 import copy
@@ -157,7 +157,9 @@ def check_task_07(observed, reference, reference_timing=True):
     return checks
 
 
-def simulate(app, folder, output, policy=None, reset_only=False):
+def simulate(
+    app, folder, output, policy=None, reset_only=False, reference_drives=False
+):
     import numpy as np
     import omni.usd
     from omni.isaac.core import World
@@ -201,6 +203,9 @@ def simulate(app, folder, output, policy=None, reset_only=False):
     stage = context.get_stage()
     # Session-only overrides also give older scene bundles the same solver settings.
     stage.SetEditTarget(stage.GetSessionLayer())
+    from instrument_physics import LidLatch, fit_instruments
+
+    fit_instruments(stage)
     configure_physics(stage)
     for prim in stage.Traverse():
         if prim.HasAPI(UsdPhysics.RigidBodyAPI):
@@ -212,8 +217,12 @@ def simulate(app, folder, output, policy=None, reset_only=False):
         "worst_tick": None,
         "threshold_mm": 1.0,
     }
+    substep = 0
+    substeps = 1
     tick = -1
     paths = {}
+    finger_contacts = set()
+    grips = None
 
     def path_for(identifier):
         if identifier not in paths:
@@ -232,6 +241,36 @@ def simulate(app, folder, output, policy=None, reset_only=False):
                 and a.split("/")[3] == b.split("/")[3]
             ):
                 continue
+            for finger, other in ((a, b), (b, a)):
+                if other.startswith("/World/Objects/") and finger.startswith(
+                    "/World/Lift2/"
+                ):
+                    parts = finger.split("/")
+                    if parts[-2] in ("link7", "link8"):
+                        finger_contacts.add(
+                            (
+                                parts[-3],
+                                parts[-2],
+                                other.split("/")[3],
+                                "/".join(other.split("/")[4:6]),
+                            )
+                        )
+                        if grips is not None:
+                            actor = path_for(h.actor1 if finger == a else h.actor0)
+                            grips.contact(
+                                tick,
+                                parts[-3],
+                                parts[-2],
+                                actor,
+                                (
+                                    data[j]
+                                    for j in range(
+                                        h.contact_data_offset,
+                                        h.contact_data_offset + h.num_contact_data,
+                                    )
+                                ),
+                                1 if finger == a else -1,
+                            )
             for j in range(
                 h.contact_data_offset, h.contact_data_offset + h.num_contact_data
             ):
@@ -239,7 +278,11 @@ def simulate(app, folder, output, policy=None, reset_only=False):
                 contacts["samples"] += 1
                 if depth > contacts["max_depth_mm"]:
                     contacts.update(
-                        max_depth_mm=depth, worst_pair=[a, b], worst_tick=tick
+                        max_depth_mm=depth,
+                        worst_pair=[a, b],
+                        worst_tick=tick,
+                        worst_substep=substep,
+                        worst_time_s=(tick + (substep + 1) / substeps) / PHYSICS_HZ,
                     )
 
     subscription = get_physx_simulation_interface().subscribe_contact_report_events(
@@ -268,6 +311,7 @@ def simulate(app, folder, output, policy=None, reset_only=False):
             if stage.GetPrimAtPath(path):
                 instruments[f"{name}/{part}"] = XFormPrim(path)
     rest_poses = {key: obj.get_world_pose() for key, obj in instruments.items()}
+    latch = LidLatch(stage, instruments, rest_poses)
     targets = {}
     indices = {}
     for arm, code in (("left", "fl"), ("right", "fr")):
@@ -344,18 +388,94 @@ def simulate(app, folder, output, policy=None, reset_only=False):
         )
         return 0 if result["execution_passed"] else 2
 
+    actions = json.loads((folder / "actions.json").read_text())
+    from grip_contact import ContactGrips
+
+    grips = ContactGrips(metadata)
+    fine_pairs = []
+    for name, support, radius, reach, height in (
+        ("beaker", "oven", 0.075, 0.19, 0.135),
+        ("flask", "oven", 0.095, 0.19, 0.135),
+        ("rod", "tray", 0.15, 0.25, 0.075),
+        ("bar", "beaker", 0.022, 0.075, 0.135),
+        ("sample", "rack", 0.13, 0.12, 0.16),
+        ("balance_tube", "rack", 0.13, 0.12, 0.16),
+        ("sample", "centrifuge", 0.13, 0.18, 0.15),
+        ("balance_tube", "centrifuge", 0.13, 0.18, 0.15),
+    ):
+        if (
+            name in objects
+            and support in objects
+            and (
+                support != "centrifuge"
+                or Rotation.from_quat(states[0]["poses"][name][1]).apply([0, 0, 1])[2]
+                < 0.985
+            )
+        ):
+            fine_pairs.append(
+                (
+                    grips.dc.get_rigid_body("/World/Objects/" + name),
+                    grips.dc.get_rigid_body("/World/Objects/" + support)
+                    if stage.GetPrimAtPath("/World/Objects/" + support).HasAPI(
+                        UsdPhysics.RigidBodyAPI
+                    )
+                    else grips.api.INVALID_HANDLE,
+                    support,
+                    radius,
+                    reach,
+                    height,
+                )
+            )
+    native = get_physx_simulation_interface()
+    integrations = 0
+    highest_substeps = 1
+    elapsed = 0.0
+    planner = None
+    if not reference_drives:
+        from expert import Expert
+        from drive_demonstration import DriveDemonstration, DemonstratedApproach
+
+        planner = DriveDemonstration.load(robot, indices, metadata["task"], len(states))
+        if planner is None or metadata["task"] == "17":
+            motion = Expert(robot, indices, states, metadata, actions, folder, joints)
+            planner = (
+                DemonstratedApproach(
+                    motion, planner, metadata["events"][0]["last_frame"]
+                )
+                if planner
+                else motion
+            )
+    expert = planner if policy is None else None
+    mobile_ids = [robot.dof_names.index(f"mobile_translate_{a}") for a in "yx"]
+    policy_base = start[mobile_ids].copy()
+    if planner is not None:
+        clock, sample_ticks = planner.timing(stride)
+    else:
+        clock = np.arange(len(command)) / stride
+        sample_ticks = range(0, len(command), stride)
+    frames_at = dict(zip(sample_ticks, range(frame_count)))
     policy_goal = command[0].copy()
     with (output / "observed.jsonl").open("w") as file:
-        for tick, goal in enumerate(command):
+        for tick, t in enumerate(clock):
+            goal = command[min(int(t * stride), len(command) - 1)]
             if not app.is_running():
                 raise RuntimeError("Isaac Sim closed during the probe")
-            if tick % stride == 0:
-                frame = tick // stride
+            if tick in frames_at:
+                frame = frames_at[tick]
                 angles = robot.get_joint_positions()[joint_ids]
                 if not np.isfinite(angles).all():
                     raise RuntimeError(f"Invalid robot state at frame {frame}")
                 error = float(
-                    np.max(np.abs(angles - (policy_goal if policy else goal)))
+                    np.max(
+                        np.abs(
+                            angles
+                            - (
+                                expert.command[joint_ids]
+                                if expert
+                                else (policy_goal if policy else goal)
+                            )
+                        )
+                    )
                 )
                 cumulative_error = max(cumulative_error, error)
                 samples += 1
@@ -367,6 +487,7 @@ def simulate(app, folder, output, policy=None, reset_only=False):
                     "joint_target": goal.tolist(),
                     "joint_position": angles.tolist(),
                 }
+                entry["base_xy_m"] = robot.get_joint_positions()[mobile_ids].tolist()
                 entry["instrument_joints"] = {}
                 for key, obj in instruments.items():
                     p, q = obj.get_world_pose()
@@ -386,6 +507,12 @@ def simulate(app, folder, output, policy=None, reset_only=False):
                     entry["instrument_poses"] = read_poses(
                         {k.split("/")[1].lower(): v for k, v in instruments.items()}
                     )
+                if expert is not None:
+                    entry["joint_target"] = expert.command[joint_ids].tolist()
+                    entry["base_target_xy_m"] = expert.command[mobile_ids].tolist()
+                    entry["wrist_tracking"] = expert.details.copy()
+                entry["finger_contacts"] = sorted(finger_contacts)
+                finger_contacts.clear()
                 observations.append(entry)
                 if policy:
                     observation = {
@@ -396,26 +523,104 @@ def simulate(app, folder, output, policy=None, reset_only=False):
                             "object_poses",
                             "joint_position",
                             "instrument_joints",
+                            "base_xy_m",
                         )
                     }
                     policy_goal = np.asarray(
                         policy(copy.deepcopy(observation)), dtype=float
                     )
-                    if policy_goal.shape != (16,) or not np.isfinite(policy_goal).all():
+                    if (
+                        policy_goal.shape not in ((16,), (18,))
+                        or not np.isfinite(policy_goal).all()
+                    ):
                         raise ValueError(
-                            "Policy must return 16 finite joint position targets"
+                            "Policy must return 16 finite arm/finger targets, optionally followed by two base targets in metres"
                         )
+                    if len(policy_goal) == 18:
+                        policy_base = policy_goal[16:].copy()
+                        policy_goal = policy_goal[:16]
                     entry["joint_target"] = policy_goal.tolist()
+                    entry["base_target_xy_m"] = policy_base.tolist()
                 file.write(json.dumps(entry, allow_nan=False) + "\n")
-            control = start.copy()
-            control[joint_ids] = policy_goal if policy else goal
-            robot._articulation_view.set_joint_position_targets(control)
-            world.step(render=False)
+            if expert is not None:
+                if tick % expert.period == 0:
+                    control = expert.step(t, grips)
+                    robot._articulation_view.set_joint_position_targets(control)
+            else:
+                control = start.copy()
+                control[joint_ids] = policy_goal if policy else goal
+                if policy:
+                    control[mobile_ids] = policy_base
+                robot._articulation_view.set_joint_position_targets(control)
+            if tick % 3 == 0:
+                actual_jaws = robot.get_joint_positions()[joint_ids][
+                    GRIPPER_JOINTS
+                ].reshape(2, 2)
+                desired_jaws = control[joint_ids][GRIPPER_JOINTS].reshape(2, 2)
+                grips.step(tick, desired_jaws, actual_jaws)
+            # Thin tools can cross a thin steel or glass support within a single tick.
+            # Bound travel per integration from the real linear and angular velocity.
+            substeps = 1
+            for moving, fixture, support, radius, reach, height in fine_pairs:
+                center = np.array(grips.dc.get_rigid_body_pose(moving).p)
+                surface = (
+                    actual[support]["p_m"]
+                    if fixture == grips.api.INVALID_HANDLE
+                    else grips.dc.get_rigid_body_pose(fixture).p
+                )
+                offset = center - np.asarray(surface)
+                if np.linalg.norm(offset[:2]) < reach and offset[2] < height:
+                    speed = np.linalg.norm(
+                        grips.dc.get_rigid_body_linear_velocity(moving)
+                    ) + radius * np.linalg.norm(
+                        grips.dc.get_rigid_body_angular_velocity(moving)
+                    )
+                    if (
+                        support == "rack"
+                        and grips.dc.get_rigid_body_linear_velocity(moving)[2] >= -0.004
+                    ):
+                        continue
+                    if support == "oven" and speed < 0.012:
+                        continue
+                    minimum, maximum, travel = (
+                        (1, 16, 0.00035) if support == "beaker" else (8, 24, 0.00018)
+                    )
+                    substeps = max(
+                        substeps,
+                        minimum,
+                        min(maximum, int(np.ceil(speed / (travel * PHYSICS_HZ)))),
+                    )
+            highest_substeps = max(highest_substeps, substeps)
+            for substep in range(substeps):
+                grips.apply(tick)
+                if substeps == 1:
+                    world.step(render=False)
+                else:
+                    native.simulate(1.0 / (PHYSICS_HZ * substeps), elapsed)
+                    native.fetch_results()
+                latch.step()
+                elapsed += 1.0 / (PHYSICS_HZ * substeps)
+                integrations += 1
+                if contacts["max_depth_mm"] > contacts["threshold_mm"]:
+                    break
             if contacts["max_depth_mm"] > contacts["threshold_mm"]:
                 break
     result = {
         "task": metadata["task"],
         "mode": "physical_contact_probe",
+        "policy": (
+            "calibrated_joint_drives"
+            if hasattr(expert, "sample_ticks")
+            else "demonstration_and_cartesian"
+            if hasattr(expert, "setup")
+            else "cartesian_expert"
+        )
+        if expert
+        else ("external" if policy else "reference_joint_drives"),
+        "physics_hz": PHYSICS_HZ,
+        "simulation_seconds": elapsed,
+        "integration_steps": integrations,
+        "maximum_substeps_per_tick": highest_substeps,
         "samples": samples,
         "last_observed_frame": observations[-1]["frame"],
         "termination": "contact_depth"
@@ -426,11 +631,12 @@ def simulate(app, folder, output, policy=None, reset_only=False):
         "joint_names": [robot.dof_names[i] for i in joint_ids],
     }
     del subscription
+    result["grasp_events"] = grips.events
+    grips.close()
     result["contacts"] = contacts
-    actions = json.loads((folder / "actions.json").read_text())
     checks = task_outcomes(metadata, actions, states, observations)
     checks["completed_horizon"] = {
-        "passed": tick + 1 == len(command),
+        "passed": tick + 1 == len(clock),
         "observed": samples,
         "expected": frame_count,
     }
@@ -463,6 +669,11 @@ def main():
     parser.add_argument("--suite", type=Path, required=True)
     parser.add_argument("--task", type=int, required=True, choices=range(1, 21))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--reference-drives",
+        action="store_true",
+        help="Replay the original open-loop arm drives",
+    )
     args = parser.parse_args()
     folder = args.suite.resolve() / f"tasks/task_{args.task:02d}"
     if not (folder / "scene.usdc").is_file():
@@ -477,7 +688,9 @@ def main():
     exit_code = 1
     try:
         output.mkdir(parents=True)
-        exit_code = simulate(app, folder, output)
+        exit_code = simulate(
+            app, folder, output, reference_drives=args.reference_drives
+        )
     except Exception:
         traceback.print_exc()
     finally:

@@ -1,0 +1,50 @@
+{
+  "task": "01",
+  "mode": "physx_reset",
+  "settle_steps": 240,
+  "contacts": {
+    "samples": 19800,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/flask/Collision/Wall0_0",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "object_displacement_m": {
+    "flask": 0.0008001286954354866,
+    "cylinder": 0.000800008816528929
+  },
+  "object_poses": {
+    "flask": {
+      "p_m": [
+        -0.19153273105621338,
+        -0.12097202986478806,
+        0.7558001279830933
+      ],
+      "q_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "cylinder": {
+      "p_m": [
+        0.05350695177912712,
+        -0.06022697314620018,
+        0.7558000087738037
+      ],
+      "q_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "execution_passed": true
+}

@@ -1,0 +1,145 @@
+{
+  "task": "17",
+  "mode": "physical_contact_probe",
+  "policy": "demonstration_and_cartesian",
+  "physics_hz": 240,
+  "simulation_seconds": 132.53750000009458,
+  "integration_steps": 63458,
+  "maximum_substeps_per_tick": 24,
+  "samples": 476,
+  "last_observed_frame": 475,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.8710169792175293,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1494,
+      "fr",
+      "grasp",
+      "/World/Objects/boat"
+    ],
+    [
+      4770,
+      "fr",
+      "release",
+      "/World/Objects/boat"
+    ],
+    [
+      7188,
+      "fl",
+      "grasp",
+      "/World/Objects/cylinder"
+    ],
+    [
+      13830,
+      "fl",
+      "release",
+      "/World/Objects/cylinder"
+    ],
+    [
+      16200,
+      "fl",
+      "grasp",
+      "/World/Objects/cylinder"
+    ],
+    [
+      19002,
+      "fl",
+      "release",
+      "/World/Objects/cylinder"
+    ],
+    [
+      21435,
+      "fl",
+      "grasp",
+      "/World/Objects/rod"
+    ],
+    [
+      27591,
+      "fl",
+      "release",
+      "/World/Objects/rod"
+    ]
+  ],
+  "contacts": {
+    "samples": 858735,
+    "max_depth_mm": 0.0030994415283203125,
+    "worst_pair": [
+      "/World/Objects/rod/Shaft",
+      "/World/Backdrop/acrylic_rack/Official/First_Shelf_Mesh"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "checks": {
+    "fraction/cylinder/beaker": {
+      "value": 1.0,
+      "range": [
+        0.94,
+        1
+      ],
+      "passed": true
+    },
+    "mixed/beaker": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/rod/tray/center": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "solids/beaker": {
+      "value": 5.0,
+      "range": [
+        5,
+        5
+      ],
+      "passed": true
+    },
+    "seen/beaker/dissolved": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 476,
+      "expected": 476
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

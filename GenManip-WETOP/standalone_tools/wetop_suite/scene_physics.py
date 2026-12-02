@@ -88,10 +88,16 @@ def configure_physics(stage):
     scene.CreateAttribute("physxScene:solverType", Sdf.ValueTypeNames.Token).Set("TGS")
     for p in stage.Traverse():
         # Finite rubber contact patches resist a glass shaft rolling between the pads.
-        if p.GetParent().GetName() in ("link7","link8") and p.HasAPI(UsdPhysics.CollisionAPI):
+        if p.GetParent().GetName() in ("link7", "link8") and p.HasAPI(
+            UsdPhysics.CollisionAPI
+        ):
             p.AddAppliedSchema("PhysxCollisionAPI")
-            p.CreateAttribute("physxCollision:torsionalPatchRadius",Sdf.ValueTypeNames.Float).Set(.006)
-            p.CreateAttribute("physxCollision:minTorsionalPatchRadius",Sdf.ValueTypeNames.Float).Set(.004)
+            p.CreateAttribute(
+                "physxCollision:torsionalPatchRadius", Sdf.ValueTypeNames.Float
+            ).Set(0.006)
+            p.CreateAttribute(
+                "physxCollision:minTorsionalPatchRadius", Sdf.ValueTypeNames.Float
+            ).Set(0.004)
         if p.HasAPI(UsdPhysics.ArticulationRootAPI):
             p.AddAppliedSchema("PhysxArticulationAPI")
             p.CreateAttribute(
@@ -105,17 +111,21 @@ def configure_physics(stage):
         if str(p.GetPath()).startswith("/World/Objects/"):
             if p.GetName() in ("Valve", "Lid", "Knob", "Door"):
                 if p.HasAPI(UsdPhysics.RigidBodyAPI):
-                    UsdPhysics.MassAPI.Apply(p).CreateCenterOfMassAttr().Set(Gf.Vec3f(0))
+                    UsdPhysics.MassAPI.Apply(p).CreateCenterOfMassAttr().Set(
+                        Gf.Vec3f(0)
+                    )
                 if p.IsA(UsdPhysics.RevoluteJoint) and p.GetName() != "Lid":
                     damper = UsdPhysics.DriveAPI.Apply(p, "angular")
-                    damper.CreateStiffnessAttr(0.)
-                    damper.CreateDampingAttr(0.0008)
-                    damper.CreateTargetVelocityAttr(0.)
-            if p.GetName() in ("Button","Tare") and p.IsA(UsdPhysics.PrismaticJoint):
+                    damper.CreateStiffnessAttr(0.0)
+                    damper.CreateDampingAttr(
+                        0.0035 if p.GetName() == "Door" else 0.0008
+                    )
+                    damper.CreateTargetVelocityAttr(0.0)
+            if p.GetName() in ("Button", "Tare") and p.IsA(UsdPhysics.PrismaticJoint):
                 spring = UsdPhysics.DriveAPI.Apply(p, "linear")
-                spring.CreateStiffnessAttr(80.)
+                spring.CreateStiffnessAttr(80.0)
                 spring.CreateDampingAttr(1.5)
-                spring.CreateTargetPositionAttr(0.)
+                spring.CreateTargetPositionAttr(0.0)
         index = ARM_JOINT_NUMBERS.get(p.GetName())
         if index is not None:
             # Local calibration for light glassware. The two finger drives use
@@ -174,7 +184,12 @@ def configure_physics(stage):
                 0.004
                 if str(p.GetPath()).startswith("/World/Lift2/")
                 or p.GetName() == "Table"
-                else 0.0015
+                else (
+                    0.008
+                    if str(p.GetPath())
+                    in ("/World/Objects/rod/Shaft", "/World/Objects/bar/Shaft")
+                    else 0.0015
+                )
             )
             p.CreateAttribute(
                 "physxCollision:contactOffset", Sdf.ValueTypeNames.Float

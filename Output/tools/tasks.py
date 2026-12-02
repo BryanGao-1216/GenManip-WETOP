@@ -105,7 +105,7 @@ def recipe(n):
 
     def close_oven():
         cmd("actuate", "oven", "Door", 0, "right", "handle")
-        expect("joint/oven/Door", 0, 5)
+        expect("joint_abs/oven/Door", 0, 5)
 
     def tubes(unloading):
         instrument = (0.004, 0.003)

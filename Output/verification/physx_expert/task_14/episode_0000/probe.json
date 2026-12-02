@@ -1,0 +1,105 @@
+{
+  "task": "14",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 68.14166666668686,
+  "integration_steps": 16354,
+  "maximum_substeps_per_tick": 1,
+  "samples": 468,
+  "last_observed_frame": 467,
+  "termination": "horizon",
+  "reference_time_scale": 2,
+  "max_joint_tracking_error": 0.19993898272514343,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      762,
+      "fl",
+      "grasp",
+      "/World/Objects/boat"
+    ],
+    [
+      2580,
+      "fl",
+      "release",
+      "/World/Objects/boat"
+    ],
+    [
+      6249,
+      "fr",
+      "grasp",
+      "/World/Objects/spoon"
+    ],
+    [
+      15084,
+      "fr",
+      "release",
+      "/World/Objects/spoon"
+    ]
+  ],
+  "contacts": {
+    "samples": 209746,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/boat/WallCollision/Edge00",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "checks": {
+    "grams/balance": {
+      "value": 0.20000000000000004,
+      "range": [
+        0.18000000000000002,
+        0.22
+      ],
+      "passed": true
+    },
+    "tare/balance": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/spoon/spoon_holder/spoon_rest": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 468,
+      "expected": 468
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

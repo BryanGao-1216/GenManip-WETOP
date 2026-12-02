@@ -224,6 +224,10 @@ def task_outcomes(metadata, actions, states, observations):
             }
     for spec in metadata["checks"]:
         key = spec["metric"]
+        # Older suites stored a signed value for a door whose opening angles
+        # are negative. The published closure tolerance is five degrees.
+        if key == "joint/oven/Door" and spec["range"] == [0, 5]:
+            key = "joint_abs/oven/Door"
         category, *names = key.split("/")
         obj = names[0] if names else None
         if category == "at":

@@ -20,9 +20,13 @@ python standalone_tools/wetop_suite/benchmark.py --suite saved/wetop_suite \
 
 在独立生成包的根目录，可直接运行 `python tools/benchmark.py --config evaluation.json --output run_01`。
 
-每次试验重新加载 USD 并复位 PhysX，保留标定好的桌面摆放。`--seed` 为每项任务的每次试验派生独立的策略种子。默认策略回放参考关节目标。可用 `--policy my_controller:make_policy` 替换控制器，将模块安装到当前环境或加入 `PYTHONPATH`。工厂 `make_policy(task_id, seed)` 返回一个可调用对象。每个控制时刻，它收到帧号、仿真时间、实际物体位姿（米、WXYZ）、16 个关节位置以及器械关节读数，返回 16 个有限的位置目标。顺序为左臂六关节、左夹爪两指、右臂六关节、右夹爪两指，转动用弧度，手指行程用米。`--gpu 1` 可选择第二张卡，两卡独立运行时使用不同输出目录。
+每次试验重新加载 USD 并复位 PhysX，保留标定好的摆放。默认策略控制 Lift2 的双臂、两侧夹爪和移动底座。它使用根据器材位姿规划的动作、经碰撞检查的烘箱进出路径，以及经实际物理试验标定的关节驱动示范。开闭爪、抓取和放下器材均在实时运行的 PhysX 场景中执行。每次试验的 `probe.json` 记录所用控制方式。可加 `--reference-drives` 单独运行原来的开环关节回放。旧版本基线的 21 次试验均符合穿透阈值，任务成功数为 0。
 
-`summary.json` 按任务汇总成功率和每次试验的种子。完成的试验有独立的 `observed.jsonl` 和 `probe.json`，后者记录实际接触深度、碰撞对、时刻和各项任务判据。PhysX 以 240 Hz 步进，监测到超过 1 mm 的穿透即终止该次试验并计为失败。物体由重力、关节驱动和接触推动。倒液、称量和反应等指标使用实测器材位姿、倾角、器械动作和持续时间推算。参考关节目标属于开环基线，成功率取决于实际抓取和任务结果。
+自定义控制器可用 `--policy my_controller:make_policy` 接入。将模块安装到环境或加入 `PYTHONPATH`。工厂 `make_policy(task_id, seed)` 返回一个可调用对象。每个控制时刻，策略收到帧号、仿真时间、实测物体位姿（米、WXYZ）、16 个关节位置、器械关节读数以及底座位置 `base_xy_m`。返回值前 16 项依次为左臂六关节、左夹爪两指、右臂六关节、右夹爪两指，转动用弧度，指间行程用米。可在末尾增加沿桌面世界 X、Y 方向的两个底座目标（米）。`--seed` 派生独立的策略种子。默认策略在固定初始摆放下是确定性的。双卡并行可分别使用 `--gpu 0` 和 `--gpu 1`，写入不同的输出目录。
+
+`summary.json` 汇总逐项成功率和试验种子。每次试验另存 `observed.jsonl` 和 `probe.json`。前者含关节指令、实测位姿和夹爪接触，后者记录每项判据、最深接触和终止原因。控制时钟为 240 Hz。细棒接近托盘、器皿经过烘箱网架、搅拌子落杯或离心管进出槽位时，求解器根据实测速度细分积分步长。每个物理子步都检查接触深度，超过 1 mm 立即终止并计为失败。机器人通过关节驱动操作器材。薄壁器材和烘箱把手的有限摩擦力来自两侧指垫的实测接触，作用力与反作用力同时施加。离心机的开盖助力由按钮的实际行程触发。倒液、称量和反应使用基于实测位姿、倾角、仪器读数和停留时间的简化模型。
+
+发布包附带一次覆盖全部 20 项任务的实测，Task 14 额外重复一次。在包根目录运行时，传入 `--config verification/physx_expert/benchmark.json` 即可复现这 21 次评估。每项可对照原开环回放的失败判据、本次实测读数和逐帧轨迹。[逐项诊断](verification/physx_expert/diagnostics.md) · [21 次试验明细](verification/physx_expert/summary.json) · [参考轨迹穿模复查](verification/reference_recheck.json)
 
 在同一命令中加 `--reset-check` 可单独检查自由沉降。每次运行 240 个物理步，要求有接触报告、最大穿透不超过 1 mm，且各物体位移不超过 15 mm。输出目录使用新名称。完成后全部通过返回 0，有失败试验返回 2。
 
@@ -92,7 +96,7 @@ Task 14 对照官方训练集 `task_14_fixed_weight_weighing` 中的 `episode_00
 | `tasks/task_XX/joint_reference.json` | 两臂六关节的参考目标，角度单位 rad |
 | `layout_comparison.jpg` | 20 个场景的官方画面与本地渲染对照 |
 
-逐帧位置的长度单位是米，旋转四元数顺序为 XYZW。环境对象颜色变化、液量和称量读数来自简化模型。嵌入的 Lift2 参考来自 CPU 逆运动学，`task.json` 单独记录其误差。参考轨迹适用于视觉和数据管线调试，`reference_pass` 表示脚本回放通过自定义检查。实际夹持、接触、器械联动、流体和反应成功率需要独立的物理验证。
+参考轨迹的位置单位是米，四元数顺序为 XYZW。嵌入的 Lift2 参考来自 CPU 逆运动学，`task.json` 单独记录其误差，`reference_pass` 表示该参考轨迹通过脚本检查。评估器另行运行 PhysX，从实际物体运动、夹爪接触和器械关节读数计算任务得分。评估日志中的实测位姿使用 WXYZ。
 
 ### 在服务器采集参考数据
 
@@ -110,7 +114,7 @@ python standalone_tools/wetop_suite/capture.py \
 
 左手从称量舟前方夹住两侧舟沿，抬升后放到秤盘。右手用指尖沿斜面按去皮键，从勺架竖直提勺，在罐口上方升降取粉，送到舟上方倾倒，最后保持夹持直至药勺落回杯底。`frames.jsonl` 的 `grasped_by` 记录当前夹持物体的机械臂。
 
-随包的 `tasks/task_14/contact_report.json` 对应新版场景。检查器读取 `reference.usda` 中实际回放的双臂和器材，分别计算可见网格的相交，以及机械臂与器材碰撞体、桌面碰撞体的相交。默认每个 15 FPS 帧间隔采样四次，另核对夹指间隙、取粉位置、去皮键行程和最终读数。结果适用于采样时刻的运动学回放。PhysX 自由抓取需要在 Isaac Sim 中独立验证。
+随包的 `tasks/task_14/contact_report.json` 对应新版场景。检查器读取 `reference.usda` 中实际回放的双臂和器材，分别计算可见网格的相交，以及机械臂与器材碰撞体、桌面碰撞体的相交。默认每个 15 FPS 帧间隔采样四次，另核对夹指间隙、取粉位置、去皮键行程和最终读数。实际夹持、去皮和称量的独立 PhysX 测量见运行报告。[Task 14 实测](verification/physx_expert/task_14/episode_0000/probe.json)
 
 修改轨迹或资产后，可在装有 `usd-core`、`numpy`、`scipy` 和 `python-fcl` 的独立 Python 环境中复查。采集视频使用上面的 `wetop-sim` 环境。
 

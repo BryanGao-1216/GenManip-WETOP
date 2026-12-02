@@ -1,0 +1,144 @@
+{
+  "task": "11",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 168.7208333333068,
+  "integration_steps": 51329,
+  "maximum_substeps_per_tick": 8,
+  "samples": 475,
+  "last_observed_frame": 474,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.2056739330291748,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1392,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      2418,
+      "fr",
+      "release",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      4680,
+      "fr",
+      "grasp",
+      "/World/Objects/beaker"
+    ],
+    [
+      13602,
+      "fr",
+      "release",
+      "/World/Objects/beaker"
+    ],
+    [
+      21660,
+      "fr",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      30024,
+      "fr",
+      "release",
+      "/World/Objects/flask"
+    ],
+    [
+      38283,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      38459,
+      "fr",
+      "slipped",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      38460,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      38556,
+      "fr",
+      "release",
+      "/World/Objects/oven/Door"
+    ]
+  ],
+  "contacts": {
+    "samples": 1638376,
+    "max_depth_mm": 0.0,
+    "worst_pair": [],
+    "worst_tick": null,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "at/beaker/tray/left": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/flask/tray/right": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "joint_abs/oven/Door": {
+      "value": 0.03956468197133175,
+      "range": [
+        0,
+        5
+      ],
+      "passed": true
+    },
+    "opened/oven/Door": {
+      "value": 54.97124340113932,
+      "range": [
+        10,
+        60
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 475,
+      "expected": 475
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

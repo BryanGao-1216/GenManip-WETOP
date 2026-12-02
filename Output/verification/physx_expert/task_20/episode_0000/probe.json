@@ -1,0 +1,129 @@
+{
+  "task": "20",
+  "mode": "physical_contact_probe",
+  "policy": "calibrated_joint_drives",
+  "physics_hz": 240,
+  "simulation_seconds": 110.19166666664862,
+  "integration_steps": 26446,
+  "maximum_substeps_per_tick": 1,
+  "samples": 370,
+  "last_observed_frame": 369,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.20196780562400818,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1386,
+      "fr",
+      "grasp",
+      "/World/Objects/lamp"
+    ],
+    [
+      3090,
+      "fr",
+      "release",
+      "/World/Objects/lamp"
+    ],
+    [
+      5514,
+      "fr",
+      "grasp",
+      "/World/Objects/dish"
+    ],
+    [
+      8592,
+      "fr",
+      "release",
+      "/World/Objects/dish"
+    ],
+    [
+      11097,
+      "fl",
+      "grasp",
+      "/World/Objects/beaker"
+    ],
+    [
+      18717,
+      "fl",
+      "release",
+      "/World/Objects/beaker"
+    ],
+    [
+      21435,
+      "fl",
+      "grasp",
+      "/World/Objects/beaker"
+    ],
+    [
+      24066,
+      "fl",
+      "release",
+      "/World/Objects/beaker"
+    ]
+  ],
+  "contacts": {
+    "samples": 494184,
+    "max_depth_mm": 0.019632745534181595,
+    "worst_pair": [
+      "/World/Lift2/lift2/lift2/fl/link7/mesh",
+      "/World/Objects/beaker/Collision/Wall1_18"
+    ],
+    "worst_tick": 14315,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 59.65
+  },
+  "checks": {
+    "fraction/beaker/dish": {
+      "value": 0.9563218390804596,
+      "range": [
+        0.9299999999999999,
+        1
+      ],
+      "passed": true
+    },
+    "at/lamp/ring_stand/wick": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/dish/ring_stand/ring": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 370,
+      "expected": 370
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

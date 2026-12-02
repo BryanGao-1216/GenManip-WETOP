@@ -879,7 +879,7 @@ def main():
     source = Path(__file__).resolve().parent
     tools = output / "tools"
     tools.mkdir()
-    for pattern in ("*.py", "*.json"):
+    for pattern in ("*.py", "*.json", "drive_demonstrations.npz", "cabinet_paths.npz"):
         for path in source.glob(pattern):
             shutil.copy2(path, tools)
     readme = source / "README.md"

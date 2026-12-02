@@ -1,0 +1,113 @@
+{
+  "task": "06",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 155.81666666689097,
+  "integration_steps": 216033,
+  "maximum_substeps_per_tick": 24,
+  "samples": 283,
+  "last_observed_frame": 282,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.19723069667816162,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      7746,
+      "fl",
+      "grasp",
+      "/World/Objects/sample"
+    ],
+    [
+      18540,
+      "fl",
+      "release",
+      "/World/Objects/sample"
+    ],
+    [
+      21714,
+      "fl",
+      "grasp",
+      "/World/Objects/balance_tube"
+    ],
+    [
+      34492,
+      "fl",
+      "slipped",
+      "/World/Objects/balance_tube"
+    ]
+  ],
+  "contacts": {
+    "samples": 1626450,
+    "max_depth_mm": 0.6128252134658396,
+    "worst_pair": [
+      "/World/Objects/sample/SealedTube",
+      "/World/Objects/centrifuge/Exterior/Seat06"
+    ],
+    "worst_tick": 7970,
+    "threshold_mm": 1.0,
+    "worst_substep": 7,
+    "worst_time_s": 33.2125
+  },
+  "checks": {
+    "button_travel/centrifuge/Button": {
+      "value": 0.006000012159347534,
+      "range": [
+        0.0015,
+        0.009
+      ],
+      "passed": true
+    },
+    "lid_error_from_vertical": {
+      "value": 12.485656916337547,
+      "range": [
+        0,
+        30
+      ],
+      "passed": true
+    },
+    "at/sample/rack/a": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/balance_tube/rack/b": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 283,
+      "expected": 283
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

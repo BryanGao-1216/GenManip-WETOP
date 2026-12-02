@@ -1,0 +1,244 @@
+{
+  "task": "07",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 151.266666666611,
+  "integration_steps": 36470,
+  "maximum_substeps_per_tick": 24,
+  "samples": 283,
+  "last_observed_frame": 282,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.19601204991340637,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      7686,
+      "fl",
+      "grasp",
+      "/World/Objects/sample"
+    ],
+    [
+      18150,
+      "fl",
+      "release",
+      "/World/Objects/sample"
+    ],
+    [
+      20826,
+      "fl",
+      "grasp",
+      "/World/Objects/balance_tube"
+    ],
+    [
+      33366,
+      "fl",
+      "release",
+      "/World/Objects/balance_tube"
+    ]
+  ],
+  "contacts": {
+    "samples": 449652,
+    "max_depth_mm": 0.0,
+    "worst_pair": [],
+    "worst_tick": null,
+    "threshold_mm": 1.0
+  },
+  "checks": {
+    "button_travel/centrifuge/Button": {
+      "value": 0.006000027060508728,
+      "range": [
+        0.0015,
+        0.009
+      ],
+      "passed": true
+    },
+    "lid_error_from_vertical": {
+      "value": 12.483747527226399,
+      "range": [
+        0,
+        30
+      ],
+      "passed": true
+    },
+    "at/sample/centrifuge/slot_a": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/balance_tube/centrifuge/slot_b": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "rotor_separation": {
+      "value": 179.9598201769055,
+      "range": [
+        172.5,
+        187.5
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 283,
+      "expected": 283
+    },
+    "contact_depth": {
+      "passed": true
+    },
+    "verification_window_s": {
+      "value": 0.8000000000000114,
+      "range": [
+        0.4,
+        0.9
+      ],
+      "passed": true
+    },
+    "arm_motion_rad": {
+      "value": 2.9058642957825214,
+      "range": [
+        0.08,
+        6.3
+      ],
+      "passed": true
+    },
+    "arm_tracking_p95_rad": {
+      "value": 0.12599333971738813,
+      "range": [
+        0.0,
+        0.15
+      ],
+      "passed": true
+    },
+    "final_grippers_open_m": {
+      "value": 0.04399987682700157,
+      "range": [
+        0.035,
+        0.05
+      ],
+      "passed": true
+    },
+    "button_travel_m": {
+      "value": 0.006000012159347534,
+      "range": [
+        0.0015,
+        0.009
+      ],
+      "passed": true
+    },
+    "sample_lift_m": {
+      "value": 0.18294990062713623,
+      "range": [
+        0.045,
+        0.4
+      ],
+      "passed": true
+    },
+    "lid_open_during_sample_deg": {
+      "value": 77.5162524727736,
+      "range": [
+        60.0,
+        110.0
+      ],
+      "passed": true
+    },
+    "sample_slot_error_m": {
+      "value": 0.0008983755211753134,
+      "range": [
+        0.0,
+        0.012
+      ],
+      "passed": true
+    },
+    "sample_settled_motion_m": {
+      "value": 0.0,
+      "range": [
+        0.0,
+        0.004
+      ],
+      "passed": true
+    },
+    "sample_tilt_deg": {
+      "value": 23.701121879600723,
+      "range": [
+        15.0,
+        35.0
+      ],
+      "passed": true
+    },
+    "balance_tube_lift_m": {
+      "value": 0.18302810192108154,
+      "range": [
+        0.045,
+        0.4
+      ],
+      "passed": true
+    },
+    "lid_open_during_balance_tube_deg": {
+      "value": 77.5162524727736,
+      "range": [
+        60.0,
+        110.0
+      ],
+      "passed": true
+    },
+    "balance_tube_slot_error_m": {
+      "value": 0.0008993122367045606,
+      "range": [
+        0.0,
+        0.012
+      ],
+      "passed": true
+    },
+    "balance_tube_settled_motion_m": {
+      "value": 0.0,
+      "range": [
+        0.0,
+        0.004
+      ],
+      "passed": true
+    },
+    "balance_tube_tilt_deg": {
+      "value": 23.69619671938171,
+      "range": [
+        15.0,
+        35.0
+      ],
+      "passed": true
+    },
+    "slot_separation_deg": {
+      "value": 179.9598201769055,
+      "range": [
+        172.5,
+        180.0
+      ],
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

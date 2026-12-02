@@ -1,0 +1,193 @@
+{
+  "task": "08",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 154.29583333331254,
+  "integration_steps": 46327,
+  "maximum_substeps_per_tick": 8,
+  "samples": 458,
+  "last_observed_frame": 457,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.20510542392730713,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1386,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      2412,
+      "fr",
+      "release",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      6012,
+      "fr",
+      "grasp",
+      "/World/Objects/beaker"
+    ],
+    [
+      11568,
+      "fr",
+      "release",
+      "/World/Objects/beaker"
+    ],
+    [
+      15204,
+      "fl",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      18090,
+      "fl",
+      "release",
+      "/World/Objects/flask"
+    ],
+    [
+      21126,
+      "fr",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      26592,
+      "fr",
+      "release",
+      "/World/Objects/flask"
+    ],
+    [
+      31083,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      31911,
+      "fr",
+      "slipped",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      31914,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      32004,
+      "fr",
+      "release",
+      "/World/Objects/oven/Door"
+    ],
+    [
+      33627,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Knob"
+    ],
+    [
+      34254,
+      "fr",
+      "release",
+      "/World/Objects/oven/Knob"
+    ],
+    [
+      34917,
+      "fr",
+      "grasp",
+      "/World/Objects/oven/Knob"
+    ],
+    [
+      35520,
+      "fr",
+      "release",
+      "/World/Objects/oven/Knob"
+    ]
+  ],
+  "contacts": {
+    "samples": 1550964,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/beaker/Collision/Wall0_23",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "checks": {
+    "joint_abs/oven/Door": {
+      "value": 0.0,
+      "range": [
+        0,
+        5
+      ],
+      "passed": true
+    },
+    "at/beaker/oven/rack_left": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "at/flask/oven/rack_right": {
+      "value": 1.0,
+      "range": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "opened/oven/Door": {
+      "value": 54.97241040895045,
+      "range": [
+        10,
+        60
+      ],
+      "passed": true
+    },
+    "joint_abs/oven/Knob": {
+      "value": 91.19482962573541,
+      "range": [
+        60,
+        120
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 458,
+      "expected": 458
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": true
+}

@@ -77,7 +77,11 @@ def main():
         metavar="MODULE:FACTORY",
         help="Episode factory(task_id, seed) returning a joint-target policy",
     )
-    parser.add_argument("--reference-drives", action="store_true", help="Replay the original open-loop joint reference")
+    parser.add_argument(
+        "--reference-drives",
+        action="store_true",
+        help="Replay the original open-loop joint reference",
+    )
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(), object_pairs_hook=unique_object)
@@ -116,6 +120,10 @@ def main():
             "active_gpu": args.gpu,
             "physics_gpu": args.gpu,
             "multi_gpu": False,
+            "extra_args": [
+                "--/plugins/carb.tasking.plugin/threadCount=4",
+                "--/persistent/physics/numThreads=1",
+            ],
         }
     )
     episodes = []
@@ -123,7 +131,10 @@ def main():
         "tasks": schedule,
         "base_seed": args.seed,
         "gpu": args.gpu,
-        "policy": args.policy or ("reference_joint_drives" if args.reference_drives else "physx_cartesian_expert"),
+        "policy": None
+        if args.reset_check
+        else args.policy
+        or ("reference_joint_drives" if args.reference_drives else "physx_expert"),
         "mode": "physx_reset" if args.reset_check else "physx_rigid_motion",
         "episodes": episodes,
         "by_task": {},
@@ -162,7 +173,12 @@ def main():
                     if factory and not callable(policy):
                         raise TypeError("Policy factory must return a callable")
                     simulate(
-                        app, folder, dest, policy=policy, reset_only=args.reset_check, reference_drives=args.reference_drives
+                        app,
+                        folder,
+                        dest,
+                        policy=policy,
+                        reset_only=args.reset_check,
+                        reference_drives=args.reference_drives,
                     )
                     probe = json.loads((dest / "probe.json").read_text())
                     entry["passed"] = probe["execution_passed"]
