@@ -1,4 +1,5 @@
-# WET-OP 本地 20 项任务，Linux x86_64，Python 3.10。
+# WET-OP 仿真环境，Linux x86_64，Python 3.10。
+# SAM3 和控制器共用 Python 3.11，依赖见 Agent/requirements-sam3.txt。OpenPI 安装见 Agent/README.md。
 --extra-index-url https://pypi.nvidia.com
 --extra-index-url https://download.pytorch.org/whl/cu121
 

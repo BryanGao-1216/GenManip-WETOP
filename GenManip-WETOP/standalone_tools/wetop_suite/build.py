@@ -890,6 +890,18 @@ def main():
         for path in source.glob(pattern):
             if path.name != "reproduce.py":
                 shutil.copy2(path, tools)
+    from agent_location import agent_root
+
+    agent = agent_root()
+    if (output / "Agent").resolve() != agent:
+        shutil.copytree(
+            agent,
+            output / "Agent",
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns(
+                "env.local.sh", "__pycache__", ".ruff_cache", "*.pyc"
+            ),
+        )
     for name in ("README.md", "reproduce.py"):
         path = source / name
         shutil.copy2(path if path.is_file() else source.parent / name, output)

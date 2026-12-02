@@ -2,3 +2,5 @@
 *.log
 __pycache__/
 .env
+
+/wetop_suite/Agent/env.local.sh

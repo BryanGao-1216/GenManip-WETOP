@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "assets/lift2/norm_stats.json": "ef7c1c7d5844582438cc741f57d88ec02785d00404293f77bf896d4d151e5343",
+    "params/_METADATA": "2912d15ba42fe0d742b5ac46e88804dacce69644369b4cf9b7405cf7d8fe7247",
+    "params/_sharding": "1e9d1ab166a3644c567742d374d6ff2bf61bfa33ec505c36e24a3b34ebf700f3",
+    "params/array_metadatas/process_0": "4841ac8c8e3cde2cd592513ceb3fd02594646be0ad08d5d4b83b6807db128d82",
+    "params/d/8dd51bbcaffebf82a18aa68ee1c928f5": "c625e3037e179716bf3f39b5088a7ed6f887fd0235f551df91154a50a2291664",
+    "params/manifest.ocdbt": "4747c89ea2cb413a85b85ef48f8d0c144c92b78b31d9398c3a81e175360cffc8",
+    "params/ocdbt.process_0/d/35d14fa65377ba1404a4cf73745d4ce4": "63b4ab0dcea00f66ab177251aa3bea3f18d7feede7acb529278839fec762d976",
+    "params/ocdbt.process_0/d/3f1dd622459f7cd6ab4c1bcba8bec4d5": "b604dbb8917abebb069608a0874ea10594d897bde1ae89bdaf9fa97c308b51c4",
+    "params/ocdbt.process_0/d/4b88b9118cf4d2f7f16f32f343f8f796": "e70c54e3bd6124365b9538247bffa2f9877a9423befcbae06f7e72be4a8d2280",
+    "params/ocdbt.process_0/d/4fd9e03a6f001c29adf7888f1ad26018": "979e62dfc862465a24db79eb4095d42b14fa86b5d0c6b4564ccd739502533d06",
+    "params/ocdbt.process_0/d/54a58d3a31ff586ca28f035f17481bff": "f220571aa225fa14ac13dc5b13771baf812a8c3892f69c668cb8fb046aad71be",
+    "params/ocdbt.process_0/d/7a237fafaca3fc8d024ee2d2e140cccc": "fe31826f3209e284b5748ae0d87998b7b5b8b684886243bde3c3b7570ac08ad9",
+    "params/ocdbt.process_0/d/91e855a3586304aeaf03e50420be8e4d": "af4c590882ce01fe329581143e7313f9757561773501a644d1ab90c12f301d80",
+    "params/ocdbt.process_0/d/963ae889c4ef2af3dea68f68abf28f55": "b38971585ddef3a8d6286893f2929c64c0e2e0f6d637947b5b6a58f1af7933a5",
+    "params/ocdbt.process_0/d/a4ee848624b64882d58f080a6e01f394": "6bbffb10f97922d3831ceb2c595a7b851931f659c9cf04d566089490c52e9c94",
+    "params/ocdbt.process_0/d/b6a82eb3e76676906e163cd02a1db84e": "2579f05273244d8f8c3e888c3edcfbbdd248ccd4539a3a7828cfba80bd922926",
+    "params/ocdbt.process_0/d/b806c1562728f3c1909b428118a17db6": "25c38484b2d5979a89310d2187c186983ccc1b9f9b66c9e799f043c8e37c21d1",
+    "params/ocdbt.process_0/manifest.ocdbt": "304c9a93829fe3b2d80c86ee15631e96382890c7bb8d02e8af53e75f96b001f4"
+  },
+  "openpi_cache": {
+    "big_vision/paligemma_tokenizer.model": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6"
+  },
+  "sam3": {
+    "sam3.pt": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+  }
+}

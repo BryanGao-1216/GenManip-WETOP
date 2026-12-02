@@ -5,9 +5,10 @@ import argparse
 import importlib
 import json
 import traceback
+from contextlib import ExitStack
 from pathlib import Path
 
-from astra_policy import AstraPolicy
+from agent_location import load_settings
 from buycode_transport import BuyCodeAccessError, read_key
 from capture import preload_aws_sdk
 
@@ -74,11 +75,13 @@ def main(argv=None, *, astra_cli=False):
     parser.add_argument("--suite", type=Path, default=default_suite)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--gpu", type=int, default=0)
+    settings = load_settings()
+    settings.add_arguments(parser)
     if astra_cli:
         parser.add_argument(
             "action",
             choices=("run", "smoke"),
-            help="Astra rollout or one local interface check",
+            help="Full reference Agent rollout or one local SAM3/OpenPI smoke test",
         )
         parser.add_argument("output", type=Path)
         parser.set_defaults(policy="astra", reference_drives=False, reset_check=False)
@@ -92,8 +95,8 @@ def main(argv=None, *, astra_cli=False):
         )
         parser.add_argument(
             "--policy",
-            metavar="astra|MODULE:FACTORY",
-            help="Use Astra via BuyCode, or an episode factory(task_id, seed)",
+            metavar="astra|expert|MODULE:FACTORY",
+            help="Default: full Astra/PyRUA agent. Use expert or an episode factory(task_id, seed) explicitly.",
         )
         parser.add_argument(
             "--reference-drives",
@@ -101,7 +104,10 @@ def main(argv=None, *, astra_cli=False):
             help="Replay the original open-loop joint reference",
         )
     args = parser.parse_args(argv)
+    if args.policy is None and not (args.reset_check or args.reference_drives):
+        args.policy = "astra"
     astra = args.policy == "astra"
+    external = bool(args.policy and args.policy not in ("astra", "expert"))
     smoke = args.action == "smoke"
     try:
         if args.task is not None or (astra_cli and args.config is None):
@@ -129,10 +135,15 @@ def main(argv=None, *, astra_cli=False):
             raise ValueError("--reference-drives requires a standalone rollout")
         if args.policy and args.reset_check:
             raise ValueError("--policy requires a rollout")
-        if args.policy and not astra and len(args.policy.split(":")) != 2:
-            raise ValueError("Use --policy astra or --policy module:factory")
+        if external and len(args.policy.split(":")) != 2:
+            raise ValueError(
+                "Use --policy astra, --policy expert or --policy module:factory"
+            )
         if args.output.exists():
             raise ValueError(f"Choose a new output directory: {args.output}")
+        runtime = settings.policy_settings(args) if astra else None
+        if astra and not args.sam3_url:
+            settings.sam3_command(args, args.gpu)
         key = read_key() if astra and not smoke else None
         args.output.mkdir(parents=True, exist_ok=False)
     except (KeyError, TypeError, ValueError, OSError) as exc:
@@ -140,21 +151,6 @@ def main(argv=None, *, astra_cli=False):
 
     from physics_probe import close_simulation, simulate
 
-    preload_aws_sdk()
-    from isaacsim import SimulationApp
-
-    app = SimulationApp(
-        {
-            "headless": True,
-            "active_gpu": args.gpu,
-            "physics_gpu": args.gpu,
-            "multi_gpu": False,
-            "extra_args": [
-                "--/plugins/carb.tasking.plugin/threadCount=4",
-                "--/persistent/physics/numThreads=1",
-            ],
-        }
-    )
     episodes = []
     summary = {
         "tasks": schedule,
@@ -164,8 +160,10 @@ def main(argv=None, *, astra_cli=False):
         if args.reset_check
         else args.policy
         or ("reference_joint_drives" if args.reference_drives else "physx_expert"),
-        "mode": "astra_smoke"
+        "mode": "pyrua_smoke"
         if smoke
+        else "pyrua_rollout"
+        if astra
         else "physx_reset"
         if args.reset_check
         else "physx_rigid_motion",
@@ -173,12 +171,36 @@ def main(argv=None, *, astra_cli=False):
         "by_task": {},
     }
     exit_code = 1
+    services = ExitStack()
+    app = None
     try:
+        sam3_url = (
+            services.enter_context(settings.sam3_service(args, args.output))
+            if astra
+            else None
+        )
+        preload_aws_sdk()
+        from isaacsim import SimulationApp
+
+        app = SimulationApp(
+            {
+                "headless": True,
+                "active_gpu": args.gpu,
+                "physics_gpu": args.gpu,
+                "multi_gpu": False,
+                "extra_args": [
+                    "--/plugins/carb.tasking.plugin/threadCount=4",
+                    "--/persistent/physics/numThreads=1",
+                ],
+            }
+        )
         import numpy as np
         from omni.isaac.core import World
 
+        from Agent import suite as agent_module
+
         factory = None
-        if args.policy and not astra:
+        if external:
             module, symbol = args.policy.split(":")
             factory = getattr(importlib.import_module(module), symbol)
         for task, count in schedule.items():
@@ -210,21 +232,28 @@ def main(argv=None, *, astra_cli=False):
                     policy = factory(task, seed) if factory else None
                     if factory and not callable(policy):
                         raise TypeError("Policy factory must return a callable")
+                    agent = None
                     if astra:
                         metadata = json.loads((folder / "task.json").read_text())
-                        policy = AstraPolicy(metadata, seed, dest, key, smoke=smoke)
+                        agent = agent_module.SuiteAgent(
+                            metadata, seed, dest, key, runtime, sam3_url, smoke=smoke
+                        )
                     simulate(
                         app,
                         folder,
                         dest,
                         policy=policy,
+                        agent=agent,
                         reset_only=args.reset_check,
                         reference_drives=args.reference_drives,
                     )
                     probe = json.loads((args.output / entry["report"]).read_text())
                     entry["passed"] = probe["execution_passed"]
                 except Exception as exc:
-                    stop_batch = isinstance(exc, BuyCodeAccessError) and exc.account_error
+                    stop_batch = (
+                        isinstance(exc, (BuyCodeAccessError, agent_module.AgentError))
+                        and exc.account_error
+                    )
                     entry.update(passed=False, error=f"{type(exc).__name__}: {exc}")
                     write_summary(dest / "error.json", entry)
                     entry["report"] = str(
@@ -248,7 +277,9 @@ def main(argv=None, *, astra_cli=False):
     except Exception:
         traceback.print_exc()
     finally:
-        close_simulation(app, exit_code)
+        services.close()
+        if app is not None:
+            close_simulation(app, exit_code)
     return exit_code
 
 

@@ -1,0 +1,53 @@
+{
+  "version": "pour-2463-v2",
+  "benchmark": "wet_op_bench_validation",
+  "robot": "manip/lift2/R5a",
+  "episode": "scientific_experiments/task_01_pour_flask_to_cylinder/validation_mixed_1/000",
+  "seed": "000",
+  "worker_count": 1,
+  "physics_hz": 120,
+  "capture_stride": 5,
+  "camera_names": {
+    "overlook": "overlook_camera",
+    "top": "top_camera",
+    "left": "left_camera",
+    "right": "right_camera"
+  },
+  "provider": "api.buycode.tech",
+  "endpoint": "/v1/responses",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "cli": [
+    "--task",
+    "task_01_pour_flask_to_cylinder",
+    "--num-steps",
+    "3500",
+    "--compact-transit",
+    "--live-four-views",
+    "--on-demand-skill",
+    "--no-grasp-guard",
+    "--record-pour-physics",
+    "--unguarded-pour-playback"
+  ],
+  "planner_note": "This episode has 3500 physical steps. The vessel_transfer group includes the relative opening trajectory, an optional current-workspace reach preview and a fixed-pose hold. Use current RGB and measured grasp state to choose your entry, pace and any hold or re-registration. Leave time to put both vessels down upright and let them settle.",
+  "policy_seed": 0,
+  "git_base_commits": {
+    "GenManip": "eaee04a7af11972042f878e322650dce03b2c281",
+    "OpenPI": "bd70b8f4011e85b3f3b0f039f12113f78718e7bf",
+    "uni-robot-agent": "f7e3a13c1031d2c74e7d2bb78dc942006af59b26"
+  },
+  "primitives": "hybrid-direct",
+  "planner_instructions_sha256": "ba5254a4cd26fced4d08444bf10df9195e72a805b9584b8c16fbd8620dbe6a66",
+  "skill_sha256": {
+    "wetop-task-rubric": "ce083bde0cbd257f71e82f95aea2f4d31498825ad5f16efa55350a8f1607ae5b",
+    "wetop-lift2-body": "5e1041bfcc1338dde40666c906ee9018348b25078d291bb421d3afd6d8c93d1d"
+  },
+  "tool_description_sha256": {
+    "vessel_transfer": "dd6911a4bd6cd31bc479bfdf8f4da59e08d0f00b13aa4b47640fc3f7449df66d",
+    "active_vision": "cffaf1070cb08dd863065d653c1dfa4ed04da58f29952ce9acf20fcb5f754937"
+  },
+  "camera_rig_sha256": "3391154fb5773b069a67d8b65227fe9b9f56e2ee722d73a4f6fbedc676b357c0",
+  "method_names_sha256": "8fbe6d8c4b009bcd42ded3d51bf7e513e76caa0cc3e38a90178d5fde6f0560ca",
+  "parent_manifest_sha256": "35d10b13d476303cebfd6f8fc1fc67e6d1ce25941e1e1a2f810bf15139d1599e",
+  "initial_state_sha256": "07976130326e14cbae9e31bb76243922c50950420ef5ba4fc0f3753d72a9335c"
+}

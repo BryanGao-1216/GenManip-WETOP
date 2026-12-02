@@ -1,0 +1,109 @@
+# Local diagnostic viewpoints. These are not the benchmark calibration.
+overlook:
+  exists: false
+  name: overlook
+  prim_path: /overlook
+  position:
+  - -0.08
+  - -0.3
+  - 1.64
+  orientation:
+  - 0.598199145264041
+  - -0.4013891628262501
+  - 0.5045666813759604
+  - 0.47587496952063246
+  resolution:
+  - 640
+  - 480
+  frequency: 120
+  focal_length: 4.5
+  horizontal_aperture: 10.0
+  vertical_aperture: 7.5
+  clipping_range_min: 0.01
+  clipping_range_max: 20.0
+  with_distance: false
+  with_semantic: false
+  with_bbox2d: false
+  with_bbox3d: false
+  with_motion_vector: false
+left_debug:
+  exists: false
+  name: left_debug
+  prim_path: /left_debug
+  position:
+  - -0.68
+  - -0.3
+  - 1.22
+  orientation:
+  - 0.9626321176405306
+  - -0.025631289385903186
+  - 0.2510432745499134
+  - 0.09828386131293695
+  resolution:
+  - 640
+  - 480
+  frequency: 120
+  focal_length: 4.5
+  horizontal_aperture: 10.0
+  vertical_aperture: 7.5
+  clipping_range_min: 0.01
+  clipping_range_max: 20.0
+  with_distance: false
+  with_semantic: false
+  with_bbox2d: false
+  with_bbox3d: false
+  with_motion_vector: false
+right_debug:
+  exists: false
+  name: right_debug
+  prim_path: /right_debug
+  position:
+  - 0.63
+  - -0.26
+  - 1.23
+  orientation:
+  - 0.0637457580012565
+  - -0.24429565616004154
+  - 0.016096438794495377
+  - 0.9674693873070687
+  resolution:
+  - 640
+  - 480
+  frequency: 120
+  focal_length: 4.5
+  horizontal_aperture: 10.0
+  vertical_aperture: 7.5
+  clipping_range_min: 0.01
+  clipping_range_max: 20.0
+  with_distance: false
+  with_semantic: false
+  with_bbox2d: false
+  with_bbox3d: false
+  with_motion_vector: false
+front_debug:
+  exists: false
+  name: front_debug
+  prim_path: /front_debug
+  position:
+  - -0.04
+  - 0.67
+  - 1.28
+  orientation:
+  - -0.6840849011665018
+  - -0.1634141316037026
+  - -0.16148030466440924
+  - 0.6922772427241233
+  resolution:
+  - 640
+  - 480
+  frequency: 120
+  focal_length: 4.5
+  horizontal_aperture: 10.0
+  vertical_aperture: 7.5
+  clipping_range_min: 0.01
+  clipping_range_max: 20.0
+  with_distance: false
+  with_semantic: false
+  with_bbox2d: false
+  with_bbox3d: false
+  with_motion_vector: false

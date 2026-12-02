@@ -4,20 +4,15 @@
 
 ## 用 Astra 控制 20 项任务
 
-在仓库根目录或独立生成包的根目录运行。与 `pour-2463-v2-repro` 一样，`smoke` 从真实场景读取四路 RGB、组装模型输入，在本地生成保持当前姿态的工具调用并执行一个物理步，无需 Key。`run` 把实时图像、任务目标和实测状态发给 BuyCode，按账号计费。两种模式都默认选 Task 01，`--task` 接受 1 到 20 或 `all`。每次指定新的输出目录。
+在仓库根目录或独立生成包根目录，按 [Agent 操作指南](Agent/README.md) 配置模型和解释器。默认评估使用复现包的 Astra/PyRUA 规划器，按需读取 skill、调用 SAM3、π₀.₅ 和双臂运动工具。各任务使用自己场景的四路实时图像、关节状态和物理评分。每次指定新的输出目录。
 
 ```bash
-conda activate wetop-sim
-python reproduce.py smoke runs/check_all --task all
-python reproduce.py run runs/weighing --task 14
-python reproduce.py run runs/full_suite --task all
+Agent/start.sh smoke runs/check_01 --task 1
+Agent/start.sh run runs/weighing --task 14
+Agent/start.sh run runs/full_suite --task all
 ```
 
-正式运行优先读取环境变量 `BUYCODE_API_KEY`，否则在桌面密码框或交互终端输入。传输层使用 `POST https://api.buycode.tech/v1/responses`、Bearer 认证、`gpt-6-astra`、`reasoning.effort=high`、`stream=true` 和 `store=false`。默认沿用复现包的 HTTP CONNECT 代理 `http://127.0.0.1:7897`。直连可设置 `WETOP_BUYCODE_PROXY=direct`，也可填其他 HTTP 代理地址。
-
-每次决策附上底座、头部、左腕和右腕的当前 JPEG。模型用 `set_joint_targets` 下发 16 个双臂和夹爪目标，也可以追加两个底座目标。`hold_frames` 指定保持多少个观测帧。下一次决策能看到工具反馈和新的观测。`finish` 让机器人保持当时的姿态到回合结束，最终成绩由本地物理评分器计算。
-
-批量重复评估沿用下方的 JSON 配置，例如 `python reproduce.py run runs/batch --config evaluation.json`。已有 benchmark 命令加 `--policy astra` 也进入同一控制器。各回合的 `api-events.jsonl` 记录正式请求、请求 ID 和用量，`decisions.jsonl` 记录工具参数与反馈。`probe.json` 保存实测评分，单步检查写入 `smoke.json`。
+`smoke` 运行本地分割与 50 步动作提议，并保持姿态一个控制步。`run` 使用 BuyCode 的 `gpt-6-astra`、high、流式 Responses API，按账号计费。默认代理为 `http://127.0.0.1:7897`，直连可设置 `WETOP_BUYCODE_PROXY=direct`。批量评估可用 `Agent/start.sh run runs/batch --config evaluation.json`。直接调用 Python 入口时，请先在当前终端加载相同的环境变量。
 
 ## 运行本地 benchmark
 
@@ -37,13 +32,13 @@ python standalone_tools/wetop_suite/benchmark.py --suite saved/wetop_suite \
 
 在独立生成包的根目录，可直接运行 `python tools/benchmark.py --config evaluation.json --output run_01`。
 
-每次试验重新加载 USD 并复位 PhysX，保留标定好的摆放。默认策略控制 Lift2 的双臂、两侧夹爪和移动底座。它使用根据器材位姿规划的动作、经碰撞检查的烘箱进出路径，以及经实际物理试验标定的关节驱动示范。开闭爪、抓取和放下器材均在实时运行的 PhysX 场景中执行。每次试验的 `probe.json` 记录所用控制方式。可加 `--reference-drives` 单独运行原来的开环关节回放。旧版本基线的 21 次试验均符合穿透阈值，任务成功数为 0。
+每次试验重新加载 USD 并复位 PhysX，保留标定好的摆放。显式选择 `--policy expert` 可使用本地专家基线。该策略控制 Lift2 的双臂、两侧夹爪和移动底座。它使用根据器材位姿规划的动作、经碰撞检查的烘箱进出路径，以及经实际物理试验标定的关节驱动示范。开闭爪、抓取和放下器材均在实时运行的 PhysX 场景中执行。每次试验的 `probe.json` 记录所用控制方式。可加 `--reference-drives` 单独运行原来的开环关节回放。旧版本基线的 21 次试验均符合穿透阈值，任务成功数为 0。
 
-自定义控制器可用 `--policy my_controller:make_policy` 接入。将模块安装到环境或加入 `PYTHONPATH`。工厂 `make_policy(task_id, seed)` 返回一个可调用对象。每个控制时刻，策略收到帧号、仿真时间、实测物体位姿（米、WXYZ）、16 个关节位置、器械关节读数以及底座位置 `base_xy_m`。返回值前 16 项依次为左臂六关节、左夹爪两指、右臂六关节、右夹爪两指，转动用弧度，指间行程用米。可在末尾增加沿桌面世界 X、Y 方向的两个底座目标（米）。`--seed` 派生独立的策略种子。默认策略在固定初始摆放下是确定性的。双卡并行可分别使用 `--gpu 0` 和 `--gpu 1`，写入不同的输出目录。
+自定义控制器可用 `--policy my_controller:make_policy` 接入。将模块安装到环境或加入 `PYTHONPATH`。工厂 `make_policy(task_id, seed)` 返回一个可调用对象。每个控制时刻，策略收到帧号、仿真时间、实测物体位姿（米、WXYZ）、16 个关节位置、器械关节读数以及底座位置 `base_xy_m`。返回值前 16 项依次为左臂六关节、左夹爪两指、右臂六关节、右夹爪两指，转动用弧度，指间行程用米。可在末尾增加沿桌面世界 X、Y 方向的两个底座目标（米）。`--seed` 派生独立的策略种子。专家基线在固定初始摆放下是确定性的。双卡并行可分别使用 `--gpu 0` 和 `--gpu 1`，写入不同的输出目录。
 
 `summary.json` 汇总逐项成功率和试验种子。每次试验另存 `observed.jsonl` 和 `probe.json`。前者含关节指令、实测位姿和夹爪接触，后者记录每项判据、最深接触和终止原因。控制时钟为 240 Hz。细棒接近托盘、器皿经过烘箱网架、搅拌子落杯或离心管进出槽位时，求解器根据实测速度细分积分步长。每个物理子步都检查接触深度，超过 1 mm 立即终止并计为失败。机器人通过关节驱动操作器材。薄壁器材和烘箱把手的有限摩擦力来自两侧指垫的实测接触，作用力与反作用力同时施加。离心机的开盖助力由按钮的实际行程触发。含液任务另有 GPU PhysX PBD 粒子场景，接液量和洒落量由粒子位置计算。称量和反应沿用仪器读数与停留时间模型。
 
-包内的 `verification/physx_expert/` 存档使用上一版按倾角估计液量的评分器，记录了 20 项任务共 21 次运行，Task 14 重复一次。相同的任务排程可用 `--config verification/physx_expert/benchmark.json` 重新运行。新版含液任务的粒子重算、现场回合与对照实验见下节。[逐项诊断](verification/physx_expert/diagnostics.md) · [21 次试验明细](verification/physx_expert/summary.json) · [参考轨迹穿模复查](verification/reference_recheck.json)
+包内的 `verification/physx_expert/` 存档使用上一版按倾角估计液量的评分器，记录了 20 项任务共 21 次运行，Task 14 重复一次。相同的任务排程可用 `--policy expert --config verification/physx_expert/benchmark.json` 重新运行。新版含液任务的粒子重算、现场回合与对照实验见下节。[逐项诊断](verification/physx_expert/diagnostics.md) · [21 次试验明细](verification/physx_expert/summary.json) · [参考轨迹穿模复查](verification/reference_recheck.json)
 
 在同一命令中加 `--reset-check` 可单独检查自由沉降。每次运行 240 个物理步，要求有接触报告、最大穿透不超过 1 mm，且各物体位移不超过 15 mm。输出目录使用新名称。完成后全部通过返回 0，有失败试验返回 2。
 

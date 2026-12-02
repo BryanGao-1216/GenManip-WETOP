@@ -8,7 +8,6 @@ import traceback
 from contextlib import ExitStack
 from pathlib import Path
 
-from astra_policy import AstraPolicy
 from capture import attach_rgb_cameras, preload_aws_sdk, read_rgb
 
 ARM_JOINTS = [*range(6), *range(8, 14)]
@@ -160,16 +159,30 @@ def check_task_07(observed, reference, reference_timing=True):
 
 
 def simulate(
-    app, folder, output, policy=None, reset_only=False, reference_drives=False
+    app,
+    folder,
+    output,
+    policy=None,
+    reset_only=False,
+    reference_drives=False,
+    *,
+    agent=None,
 ):
     with ExitStack() as physics_resources:
         return _simulate(
-            app, folder, output, policy, reset_only, reference_drives, physics_resources
+            app,
+            folder,
+            output,
+            policy,
+            reset_only,
+            reference_drives,
+            physics_resources,
+            agent,
         )
 
 
 def _simulate(
-    app, folder, output, policy, reset_only, reference_drives, physics_resources
+    app, folder, output, policy, reset_only, reference_drives, physics_resources, agent
 ):
     import numpy as np
     import omni.usd
@@ -187,8 +200,7 @@ def _simulate(
     if not context.get_stage().GetPrimAtPath("/World/Lift2"):
         raise RuntimeError("Scene does not include the expected Lift2 articulation")
     metadata = json.loads((folder / "task.json").read_text())
-    astra = isinstance(policy, AstraPolicy)
-    smoke = astra and policy.smoke
+    smoke = agent is not None and agent.smoke
     report_path = output / ("smoke.json" if smoke else "probe.json")
     joints = json.loads((folder / "joint_reference.json").read_text())
     if set(joints) != {"left", "right"}:
@@ -307,7 +319,7 @@ def _simulate(
     liquid = None
     if not reset_only and wet(states[0]):
         liquid = LiveLiquid(
-            stage, metadata, states[0], physics_resources, surface=astra
+            stage, metadata, states[0], physics_resources, surface=agent is not None
         )
     world = World(
         physics_dt=1 / PHYSICS_HZ,
@@ -455,7 +467,7 @@ def _simulate(
     highest_substeps = 1
     elapsed = 0.0
     planner = None
-    if not reference_drives and not smoke:
+    if not reference_drives and agent is None:
         from expert import Expert
         from drive_demonstration import DriveDemonstration, DemonstratedApproach
 
@@ -472,21 +484,39 @@ def _simulate(
     expert = planner if policy is None else None
     mobile_ids = [robot.dof_names.index(f"mobile_translate_{a}") for a in "yx"]
     policy_base = start[mobile_ids].copy()
-    if planner is not None:
+    if agent is not None:
+        from Agent.wire import AGENT_HZ
+
+        if PHYSICS_HZ % AGENT_HZ:
+            raise ValueError(
+                "WET-OP physics rate must be divisible by the reference Agent rate"
+            )
+        ticks_per_action = PHYSICS_HZ // AGENT_HZ
+        # Task 01 follows the reference horizon. Other tasks keep their suite duration.
+        horizon = (
+            3500
+            if metadata["task"] == "01"
+            else int(np.ceil(len(command) / ticks_per_action))
+        )
+        tick_count = horizon * ticks_per_action
+        clock = np.arange(tick_count) * frame_count / tick_count
+        sample_ticks = np.arange(frame_count) * tick_count // frame_count
+        if smoke:
+            horizon = 1
+            clock = clock[:ticks_per_action]
+    elif planner is not None:
         clock, sample_ticks = planner.timing(stride)
     else:
         clock = np.arange(len(command)) / stride
         sample_ticks = range(0, len(command), stride)
     frames_at = dict(zip(sample_ticks, range(frame_count)))
     policy_goal = command[0].copy()
-    if smoke:
-        clock = clock[:1]
     with ExitStack() as resources, (output / "observed.jsonl").open("w") as file:
         resources.callback(grips.close)
-        if astra:
+        if agent is not None:
             import omni.replicator.core as rep
 
-            sources = attach_rgb_cameras(rep, stage, metadata, resources)
+            sources = attach_rgb_cameras(rep, stage, metadata, physics_resources)
 
             def camera_images(frame):
                 if liquid:
@@ -495,10 +525,22 @@ def _simulate(
                     live_color(liquid)
                 return read_rgb(sources, frame, world.render)
 
+            agent.start(
+                physics_resources,
+                stage,
+                metadata,
+                robot,
+                joint_ids,
+                camera_images,
+                horizon,
+            )
+
         for tick, t in enumerate(clock):
             goal = command[min(int(t * stride), len(command) - 1)]
             if not app.is_running():
                 raise RuntimeError("Isaac Sim closed during the probe")
+            if agent is not None and tick % ticks_per_action == 0:
+                policy_goal = agent.action(tick // ticks_per_action)
             if tick in frames_at:
                 frame = frames_at[tick]
                 angles = robot.get_joint_positions()[joint_ids]
@@ -511,7 +553,7 @@ def _simulate(
                             - (
                                 expert.command[joint_ids]
                                 if expert
-                                else (policy_goal if policy else goal)
+                                else (policy_goal if policy or agent else goal)
                             )
                         )
                     )
@@ -569,15 +611,7 @@ def _simulate(
                     }
                     if liquid:
                         observation["liquid"] = entry["liquid"]
-                    if astra:
-                        observation.update(
-                            physics_step=tick, finger_contacts=entry["finger_contacts"]
-                        )
-                        target = policy.action(
-                            observation, lambda frame=frame: camera_images(frame)
-                        )
-                    else:
-                        target = policy(copy.deepcopy(observation))
+                    target = policy(copy.deepcopy(observation))
                     policy_goal = np.asarray(target, dtype=float)
                     if (
                         policy_goal.shape not in ((16,), (18,))
@@ -591,6 +625,9 @@ def _simulate(
                         policy_goal = policy_goal[:16]
                     entry["joint_target"] = policy_goal.tolist()
                     entry["base_target_xy_m"] = policy_base.tolist()
+                if agent is not None:
+                    entry["joint_target"] = policy_goal.tolist()
+                    entry["base_target_xy_m"] = policy_base.tolist()
                 file.write(json.dumps(entry, allow_nan=False) + "\n")
             if expert is not None:
                 if tick % expert.period == 0:
@@ -598,8 +635,8 @@ def _simulate(
                     robot._articulation_view.set_joint_position_targets(control)
             else:
                 control = start.copy()
-                control[joint_ids] = policy_goal if policy else goal
-                if policy:
+                control[joint_ids] = policy_goal if policy or agent else goal
+                if policy or agent:
                     control[mobile_ids] = policy_base
                 robot._articulation_view.set_joint_position_targets(control)
             if tick % 3 == 0:
@@ -668,7 +705,13 @@ def _simulate(
             else "cartesian_expert"
         )
         if expert
-        else ("astra" if astra else "external" if policy else "reference_joint_drives"),
+        else (
+            "astra_pyrua"
+            if agent
+            else "external"
+            if policy
+            else "reference_joint_drives"
+        ),
         "physics_hz": PHYSICS_HZ,
         "simulation_seconds": elapsed,
         "integration_steps": integrations,
@@ -712,15 +755,18 @@ def _simulate(
             output / "liquid_final.npz",
             **{k: points[s] for k, s in liquid.pieces.items()},
         )
-    if astra:
-        result["astra"] = policy.report()
+    agent_steps = (tick + ticks_per_action) // ticks_per_action if agent else 0
     if smoke:
         passed = (
             samples == 1
-            and integrations >= 1
+            and tick + 1 == ticks_per_action
             and contacts["max_depth_mm"] <= contacts["threshold_mm"]
         )
-        result.update(mode="astra_smoke", execution_passed=passed)
+        result.update(
+            mode="pyrua_smoke",
+            execution_passed=passed,
+            agent=agent.finish(agent_steps, passed, result["termination"]),
+        )
         report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
         return 0 if passed else 2
     checks = task_outcomes(
@@ -741,10 +787,16 @@ def _simulate(
     }
     if metadata["task"] == "07":
         checks.update(
-            check_task_07(observations, states, reference_timing=policy is None)
+            check_task_07(
+                observations, states, reference_timing=policy is None and agent is None
+            )
         )
     result["checks"] = checks
     result["execution_passed"] = all(item["passed"] for item in checks.values())
+    if agent is not None:
+        result["agent"] = agent.finish(
+            agent_steps, result["execution_passed"], result["termination"]
+        )
     report_path.write_text(json.dumps(result, indent=2) + "\n")
     print(f"Logged {samples} physical state samples to {output}", flush=True)
     return 2 if result.get("execution_passed") is False else 0
