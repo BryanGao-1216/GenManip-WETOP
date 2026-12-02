@@ -1,4 +1,4 @@
-"""Local task outcomes computed from observed PhysX poses and a reduced-order material model."""
+"""Score measured rigid poses and, for wet episodes, source-labelled PhysX particles."""
 
 import math
 
@@ -10,7 +10,15 @@ from task14_labware import POWDER_SURFACE_Z, SPOON_BOWL_CENTER
 UP = np.array([0.0, 0.0, 1.0])
 
 
-def task_outcomes(metadata, actions, states, observations):
+def task_outcomes(
+    metadata,
+    actions,
+    states,
+    observations,
+    *,
+    particle_state=None,
+    legacy_pose_liquid=False,
+):
     kinds = metadata["assets"]
     metrics = {}
     n = len(observations)
@@ -60,7 +68,16 @@ def task_outcomes(metadata, actions, states, observations):
         return bool(np.all(mask[-min(n, max(1, round(metadata["fps"] * 0.3))) :]))
 
     volumes = dict(states[0]["ml"])
-    particle_state = observations[-1].get("liquid")
+    if particle_state is None:
+        particle_state = observations[-1].get("liquid")
+    if (
+        particle_state is None
+        and not legacy_pose_liquid
+        and any(a[0] in ("pour", "titrate") for a in actions)
+    ):
+        raise ValueError(
+            "Liquid scoring requires PhysX particle observations. Re-simulate an archived trajectory with liquid_replay.py."
+        )
     if particle_state is not None:
         volumes.update(particle_state["ml"])
     fractions = {}
@@ -96,7 +113,9 @@ def task_outcomes(metadata, actions, states, observations):
                 total = sum(counts.values())
                 fractions[name, dest] = counts[dest] / total
                 metrics[f"fraction/{name}/{dest}"] = fractions[name, dest]
-                metrics[f"retained/{name}/{dest}"] = (counts[name] + counts[dest]) / total
+                metrics[f"retained/{name}/{dest}"] = (
+                    counts[name] + counts[dest]
+                ) / total
                 continue
             receiver = via or dest
             aligned = in_mouth(
@@ -138,7 +157,10 @@ def task_outcomes(metadata, actions, states, observations):
             if particle_state is not None:
                 counts = particle_state["particles_by_source"][name]
                 delivered = states[0]["ml"][name] * counts[dest] / sum(counts.values())
-                metrics[f"progress/{dest}"] = min(1.0, delivered / amount)
+                metrics[f"progress/{dest}"] = max(
+                    0.0, 1.0 - abs(delivered - amount) / amount
+                )
+                metrics[f"delivered_ml/{dest}"] = delivered
                 continue
             nozzle = point(name, (0, 0, 0.216))
             aligned = in_mouth(
@@ -228,6 +250,21 @@ def task_outcomes(metadata, actions, states, observations):
             metrics[f"seen/{name}/{args[1]}"] = float(bool(ok))
 
     checks = {}
+    for action in actions:
+        if action[0] == "titrate" and particle_state is not None:
+            _, _, dest, target, _ = action
+            endpoint = next(
+                spec
+                for spec in metadata["checks"]
+                if spec["metric"] == f"progress/{dest}"
+            )
+            tolerance = (1 - endpoint["range"][0]) * target
+            volume = metrics[f"delivered_ml/{dest}"]
+            checks[f"delivered_ml/{dest}"] = {
+                "value": volume,
+                "range": [target - tolerance, target + tolerance],
+                "passed": abs(volume - target) <= tolerance + 1e-7,
+            }
     for action in actions:
         if action[0] == "press":
             instrument = f"{action[1]}/{action[2]}"

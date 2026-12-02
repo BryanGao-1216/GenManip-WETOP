@@ -1,0 +1,148 @@
+{
+  "task": "10",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 42.629166666673626,
+  "integration_steps": 10231,
+  "maximum_substeps_per_tick": 1,
+  "samples": 155,
+  "last_observed_frame": 154,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.19222316145896912,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1374,
+      "fr",
+      "grasp",
+      "/World/Objects/burette/Valve"
+    ],
+    [
+      2382,
+      "fr",
+      "release",
+      "/World/Objects/burette/Valve"
+    ],
+    [
+      7155,
+      "fr",
+      "grasp",
+      "/World/Objects/burette/Valve"
+    ],
+    [
+      8154,
+      "fr",
+      "release",
+      "/World/Objects/burette/Valve"
+    ]
+  ],
+  "contacts": {
+    "samples": 251029,
+    "max_depth_mm": 0.0,
+    "worst_pair": [],
+    "worst_tick": null,
+    "threshold_mm": 1.0
+  },
+  "liquid": {
+    "engine": "PhysX GPU PBD",
+    "coupling": "one_way_measured_rigid_poses",
+    "physics_hz": 480,
+    "initial_ml": {
+      "burette": 30.0,
+      "flask": 38.0
+    },
+    "ml_per_particle": {
+      "burette": 0.013192612137203167,
+      "flask": 0.0068592057761732855
+    },
+    "initial_particles": {
+      "burette": 2274,
+      "flask": 5540
+    },
+    "initial_settled_ml": {
+      "burette": 30.0,
+      "flask": 38.0,
+      "outside": 0.0
+    },
+    "final_particles_by_source": {
+      "burette": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 2274
+      },
+      "flask": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 5540
+      }
+    },
+    "final_ml": {
+      "burette": 0.0,
+      "flask": 68.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0
+  },
+  "checks": {
+    "delivered_ml/flask": {
+      "value": 30.0,
+      "range": [
+        7.056,
+        7.344
+      ],
+      "passed": false
+    },
+    "opened/burette/Valve": {
+      "value": 74.51236382795197,
+      "range": [
+        60,
+        105
+      ],
+      "passed": true
+    },
+    "joint_abs/burette/Valve": {
+      "value": 0.5381383353511231,
+      "range": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    "progress/flask": {
+      "value": 0.0,
+      "range": [
+        0.98,
+        1
+      ],
+      "passed": false
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 155,
+      "expected": 155
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

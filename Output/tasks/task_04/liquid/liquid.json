@@ -1,0 +1,40 @@
+{
+  "engine": "PhysX GPU PBD",
+  "trajectory": "reference_rigid_poses",
+  "task": "04",
+  "minimum_physics_hz": 480,
+  "warmup_seconds": 0.5,
+  "frames": 310,
+  "initial_ml": {
+    "cylinder": 74.0
+  },
+  "initial_particles": {
+    "cylinder": 5353
+  },
+  "ml_per_particle": {
+    "cylinder": 0.013824023911825144
+  },
+  "particle_spacing_m": 0.0024,
+  "final_particles_by_source": {
+    "cylinder": {
+      "outside": 5290,
+      "cylinder": 0,
+      "receiver": 63,
+      "funnel": 0
+    }
+  },
+  "final_ml": {
+    "cylinder": 0.0,
+    "receiver": 0.8709135064449841,
+    "funnel": 0.0,
+    "outside": 73.12908649355501
+  },
+  "initial_settled_ml": {
+    "cylinder": 74.0,
+    "receiver": 0.0,
+    "funnel": 0.0,
+    "outside": 0.0
+  },
+  "mass_balance_error_ml": 1.4210854715202004e-14,
+  "reference_key": "f966aee7ce2de1705d113f4a58079562dc3666039d741a0085a85e4f203770f6"
+}

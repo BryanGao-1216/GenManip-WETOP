@@ -1,7 +1,7 @@
 #usda 1.0
 (
     customLayerData = {
-        string "wetop:representation" = "kinematic reference, scripted fluids and reactions"
+        string "wetop:representation" = "kinematic reference with PhysX PBD liquid and scripted reaction colours"
     }
     defaultPrim = "World"
     endTimeCode = 175
@@ -9,6 +9,7 @@
     metersPerUnit = 1
     startTimeCode = 0
     subLayers = [
+        @liquid/liquid_surface.usdc@,
         @scene.usdc@
     ]
     timeCodesPerSecond = 15

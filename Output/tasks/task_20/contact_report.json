@@ -5,7 +5,7 @@
   "substeps": 4,
   "input_sha256": {
     "scene.usdc": "8d71a0bb1b07bb760cfa5b3438f82ec076e7ed50943a4f66187cf0d258cca654",
-    "reference.usda": "979382240c17a577e7011783209448f28f7c3ad68984e222758bab0ad0c60c03",
+    "reference.usda": "d30070ef668aed2e6b36faacbc83bafe2dcf43b31d2e9669692f1c172985b1ec",
     "frames.jsonl": "0ba354b22171302e9e65cb6da98f26b36e69df2581e071b87bdc31b9ecb60c1b"
   },
   "intersections": {

@@ -1,0 +1,34 @@
+{
+  "at/bar/beaker/inside": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "at/beaker/stirrer/plate": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "ml/beaker": {
+    "value": 57.99999999999999,
+    "range": [
+      55.1,
+      58
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 176,
+    "expected": 176
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fraction/flask/cylinder": {
+    "value": 0.4758580570098895,
+    "range": [
+      0.33999999999999997,
+      1
+    ],
+    "passed": true
+  },
+  "tilted/cylinder": {
+    "value": 14.457175646495614,
+    "range": [
+      5,
+      45
+    ],
+    "passed": true
+  },
+  "retained/flask/cylinder": {
+    "value": 0.6067481093659104,
+    "range": [
+      0.95,
+      1
+    ],
+    "passed": false
+  },
+  "upright/flask": {
+    "value": 5.399738656763835e-06,
+    "range": [
+      0,
+      10
+    ],
+    "passed": true
+  },
+  "upright/cylinder": {
+    "value": 0.015836133595663365,
+    "range": [
+      0,
+      10
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 320,
+    "expected": 320
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

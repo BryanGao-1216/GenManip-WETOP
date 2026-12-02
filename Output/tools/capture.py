@@ -166,6 +166,44 @@ def read_camera_frame(app, rep, timeline, sources, frame, fps):
     return read_rgb(sources, frame, render)
 
 
+def reference_for_capture(folder, metadata, count, resources):
+    from liquid_replay import (
+        compose_reference,
+        first_reference,
+        read_rows,
+        reference_key,
+        solve,
+    )
+    from liquid_physics import wet
+    from pxr import Sdf
+
+    if not wet(first_reference(folder)):
+        return folder / "reference.usda", []
+    directory = folder / "liquid"
+    mesh = directory / "liquid_surface.usdc"
+    counts = directory / "liquid.jsonl.gz"
+    layer = Sdf.Layer.FindOrOpen(str(mesh)) if mesh.is_file() else None
+    key = reference_key(folder)
+    cached = layer and layer.customLayerData.get("wetop:referenceKey") == key
+    temp = Path(resources.enter_context(TemporaryDirectory(prefix="wetop-liquid-")))
+    if cached and counts.is_file():
+        history = read_rows(counts)
+        if len(history) != metadata["frames"]:
+            raise ValueError(f"Incomplete packaged liquid recording for {folder.name}")
+        reference = folder / "reference.usda"
+        root_layer = Sdf.Layer.FindOrOpen(str(reference))
+        if "liquid/liquid_surface.usdc" in root_layer.subLayerPaths:
+            return reference, history[:count]
+    else:
+        rows = read_rows(folder / "frames.jsonl")[:count]
+        mesh = temp / "liquid_surface.usdc"
+        solve(folder, rows, surface_path=mesh, output=temp)
+        history = read_rows(temp / "liquid.jsonl")
+    scene = temp / "liquid_reference.usda"
+    compose_reference(folder, mesh, scene, metadata["fps"], count - 1)
+    return scene, history[:count]
+
+
 def _record_task(app, folder, output, ffmpeg, limit, resources):
     import omni.replicator.core as rep
     import omni.timeline
@@ -176,7 +214,8 @@ def _record_task(app, folder, output, ffmpeg, limit, resources):
     fps = metadata["fps"]
     count = min(limit, metadata["frames"]) if limit else metadata["frames"]
     context = omni.usd.get_context()
-    context.open_stage(str(folder / "reference.usda"))
+    selected, liquids = reference_for_capture(folder, metadata, count, resources)
+    context.open_stage(str(selected))
     stage = context.get_stage()
     if not stage or not stage.GetPrimAtPath("/World/Objects"):
         raise RuntimeError(f"Could not open reference stage at {folder}")
@@ -234,11 +273,20 @@ def _record_task(app, folder, output, ffmpeg, limit, resources):
             raise RuntimeError(f"FFmpeg failed for {encoder_errors}")
     for name in processes:
         verify_video(ffmpeg, output / f"{name}.mp4", count)
-    with (folder / "frames.jsonl").open() as source, (output / "frames.jsonl").open(
-        "w"
-    ) as target:
-        for _ in range(count):
-            target.write(next(source))
+    with (
+        (folder / "frames.jsonl").open() as source,
+        (output / "frames.jsonl").open("w") as target,
+    ):
+        for i in range(count):
+            line = next(source)
+            if liquids:
+                row = json.loads(line)
+                row["reference_ml"] = row["ml"]
+                row["reference_stream"] = row.pop("stream", None)
+                row["liquid"] = liquids[i]
+                row["ml"] = {**row["ml"], **liquids[i]["ml"]}
+                line = json.dumps(row, allow_nan=False) + "\n"
+            target.write(line)
     report = {
         "task": metadata["task"],
         "fps": fps,
@@ -250,6 +298,12 @@ def _record_task(app, folder, output, ffmpeg, limit, resources):
         "camera_prim_paths": metadata["cameras"],
         "camera_overrides": metadata.get("camera_overrides", {}),
     }
+    if liquids:
+        report["liquid"] = {
+            "engine": "PhysX GPU PBD",
+            "surface": "isosurface",
+            "final_ml": liquids[-1]["ml"],
+        }
     (output / "capture.json").write_text(json.dumps(report, indent=2) + "\n")
     return count
 
@@ -285,6 +339,7 @@ def main():
         help="Capture the first N frames to test the recording setup",
     )
     parser.add_argument("--gui", action="store_true")
+    parser.add_argument("--gpu", type=int, default=0)
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -296,7 +351,7 @@ def main():
     available = {int(item["task"]) for item in built}
     tasks = sorted(set(args.task or available))
     if set(tasks) - available:
-        parser.error(f"Tasks not built: {sorted(set(tasks)-available)}")
+        parser.error(f"Tasks not built: {sorted(set(tasks) - available)}")
     output = args.output.resolve()
     if output.exists():
         parser.error(f"Choose a new output directory: {output}")
@@ -307,6 +362,9 @@ def main():
         {
             "headless": not args.gui,
             "renderer": "RayTracedLighting",
+            "active_gpu": args.gpu,
+            "physics_gpu": args.gpu,
+            "multi_gpu": False,
             "fast_shutdown": True,
         }
     )

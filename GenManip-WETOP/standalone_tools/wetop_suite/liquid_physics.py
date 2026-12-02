@@ -17,9 +17,26 @@ HZ = 240
 # These profiles follow the glass and the nozzle in lab_assets (radius, local Z, metres).
 FUNNEL = [(0.0045, 0.0), (0.0045, 0.049), (0.0465, 0.106), (0.0485, 0.114)]
 BURETTE = [(0.0026, 0.216), (0.0026, 0.250), (0.006, 0.256), (0.007, 0.520)]
+BATH = [(0.0001, 0.062), (0.047, 0.065), (0.059, 0.124), (0.061, 0.128)]
+# Water shown in the reconstructed bath asset (instrument_looks.hotplate).
+BATH_FILL_ML = math.pi * 0.053**2 * 0.035 * 1e6
+
+
+def table_bounds(stage):
+    prim = stage.GetPrimAtPath("/World/Table")
+    if not prim:
+        raise ValueError("Missing table collider /World/Table")
+    bound = (
+        UsdGeom.BBoxCache(0, ["default", "guide", "proxy", "render"])
+        .ComputeWorldBound(prim)
+        .ComputeAlignedRange()
+    )
+    return tuple(bound.GetMidpoint()), tuple(bound.GetSize())
 
 
 def interior(kind):
+    if kind == "bath":
+        return np.array(BATH)
     if kind == "funnel":
         return np.array(FUNNEL)
     if kind == "burette":
@@ -45,18 +62,21 @@ def seed_points(profile, ml, pitch, min_z=None):
     axis = np.arange(-math.ceil(rmax / pitch), math.ceil(rmax / pitch) + 1) * pitch
     x, y = np.meshgrid(axis, axis)
     layers = []
-    for layer, z in enumerate(np.arange(low + pitch * 0.5, profile[-1, 1], pitch)):
+    used = 0
+    margin = 1.15 if pitch < 0.003 else 0.85
+    for layer, z in enumerate(np.arange(low + pitch * 0.85, profile[-1, 1], pitch)):
         xx = x + (layer % 2) * pitch * 0.5
         yy = y + (layer % 2) * pitch * 0.5
         keep = (
             np.hypot(xx, yy)
-            <= np.interp(z, profile[:, 1], profile[:, 0]) - pitch * 0.35
+            <= np.interp(z, profile[:, 1], profile[:, 0]) - pitch * margin
         )
         order = np.argsort(xx[keep] ** 2 + yy[keep] ** 2, kind="stable")
         layers.append(
             np.column_stack((xx[keep][order], yy[keep][order], np.full(len(order), z)))
         )
-        if sum(map(len, layers)) >= count:
+        used += len(order)
+        if used >= count:
             return np.concatenate(layers)[:count]
     # Narrow glassware can hold its nominal volume while leaving only a few samples
     # across the bore. Conserve the prescribed mL using the actual sample count.
@@ -147,7 +167,7 @@ def _kinematic(stage, name):
 
 
 class ParticleLiquid:
-    def __init__(self, stage, metadata, initial, *, surface=True):
+    def __init__(self, stage, metadata, initial, *, surface=True, bench=None):
         from omni.physx.scripts import particleUtils, physicsUtils
         from pxr import PhysxSchema
 
@@ -158,6 +178,19 @@ class ParticleLiquid:
             for name, kind in self.kinds.items()
             if kind in VESSELS or kind in ("burette", "funnel")
         }
+        # A tube can sit inside the bath. Classify its interior first.
+        self.volumes = dict(initial["ml"])
+        self.colors = dict(initial["colors"])
+        self.hidden = [
+            "/World/TransferStream",
+            *[f"/World/Objects/{n}/Liquid" for n in self.profiles],
+        ]
+        for name, kind in self.kinds.items():
+            if kind == "bath":
+                self.profiles[name] = interior(kind)
+                self.volumes[name] = self.volumes[name] or BATH_FILL_ML
+                self.colors[name] = (0.53, 0.65, 0.71)
+                self.hidden.append(f"/World/Objects/{name}/Exterior/BathWater")
         self.ops = {}
         self.sets = {}
         self.pieces = {}
@@ -172,6 +205,7 @@ class ParticleLiquid:
         self.pitch = 0.0024 if narrow else 0.004
         if "burette" in self.kinds.values():
             self.pitch = 0.0019
+        self.hz = 2 * HZ if narrow else HZ
         UsdGeom.Xform.Define(stage, ROOT)
         scene = UsdPhysics.Scene.Define(stage, SCENE)
         scene.CreateGravityDirectionAttr((0, 0, -1))
@@ -179,7 +213,7 @@ class ParticleLiquid:
         settings = PhysxSchema.PhysxSceneAPI.Apply(scene.GetPrim())
         settings.CreateEnableGPUDynamicsAttr(True)
         settings.CreateBroadphaseTypeAttr("GPU")
-        settings.CreateTimeStepsPerSecondAttr(HZ)
+        settings.CreateTimeStepsPerSecondAttr(self.hz)
         # Original Task 01 uses this water shader, isosurface API, 5 mm particle
         # contact offset and 1 mm wall rest offset. Scale the resolution to the bore.
         mat = UsdShade.Material.Define(stage, MATERIAL)
@@ -193,12 +227,12 @@ class ParticleLiquid:
             particle_contact_offset=self.pitch * 1.15,
             fluid_rest_offset=self.pitch * 0.625,
             solid_rest_offset=self.pitch * 0.5,
-            contact_offset=self.pitch * 0.8,
-            rest_offset=self.pitch * 0.21,
+            contact_offset=self.pitch * 1.4,
+            rest_offset=self.pitch * 0.5,
             enable_ccd=True,
-            solver_position_iterations=6,
-            max_depenetration_velocity=0.8,
-            max_velocity=4.0,
+            solver_position_iterations=12 if narrow else 10,
+            max_depenetration_velocity=0.2,
+            max_velocity=1.5 if narrow else 1.8,
         )
         particleUtils.add_pbd_particle_material(
             stage,
@@ -223,8 +257,9 @@ class ParticleLiquid:
         t = UsdGeom.Cube.Define(stage, ROOT + "/Boundary/Bench")
         t.CreateSizeAttr(1)
         xf = UsdGeom.XformCommonAPI(t)
-        xf.SetScale((1.6, 1.1, 0.055))
-        xf.SetTranslate((0, 0, 0.755 - 0.055 / 2))
+        center, size = bench or table_bounds(stage)
+        xf.SetScale(Gf.Vec3f(*size))
+        xf.SetTranslate(Gf.Vec3d(*center))
         t.CreateVisibilityAttr("invisible")
         UsdPhysics.CollisionAPI.Apply(
             t.GetPrim()
@@ -269,15 +304,21 @@ class ParticleLiquid:
             UsdPhysics.CollisionAPI.Apply(tool.GetPrim())
         self.set_pose(initial["poses"], initial.get("joints", {}))
         start = 0
-        for name, ml in initial["ml"].items():
+        for name, ml in self.volumes.items():
             if ml <= 0:
                 continue
-            local = seed_points(
-                self.profiles[name],
-                ml,
-                self.pitch,
-                0.256 if self.kinds[name] == "burette" else None,
-            )
+            if self.kinds[name] == "bath" and math.isclose(ml, BATH_FILL_ML):
+                # Local resting positions of the reconstructed water bath. Velocities
+                # start at zero. Every particle remains free throughout the episode.
+                with np.load(Path(__file__).with_name("liquid_bath.npz")) as seed:
+                    local = seed["points_m"]
+            else:
+                local = seed_points(
+                    self.profiles[name],
+                    ml,
+                    self.pitch,
+                    0.256 if self.kinds[name] == "burette" else None,
+                )
             p, q = initial["poses"][name]
             points = np.asarray(Rotation.from_quat(q).apply(local) + p, dtype="f")
             n = len(points)
@@ -356,8 +397,8 @@ class LiveLiquid(ParticleLiquid):
         ):
             resources.callback(settings.set, k, settings.get(k))
             settings.set(k, True)
-        for name in self.profiles:
-            old = stage.GetPrimAtPath("/World/Objects/" + name + "/Liquid")
+        for path in self.hidden:
+            old = stage.GetPrimAtPath(path)
             if old:
                 old.SetActive(False)
         self.native = get_physx_simulation_interface()
@@ -401,6 +442,8 @@ class LiveLiquid(ParticleLiquid):
                 )
             )
         self.set_pose(self.poses, self.joints)
-        self.native.simulate_scene(self.scene_id, dt, self.time)
-        self.native.fetch_results_scene(self.scene_id)
-        self.time += dt
+        steps = max(1, math.ceil(dt * self.hz - 1e-8))
+        for _ in range(steps):
+            self.native.simulate_scene(self.scene_id, dt / steps, self.time)
+            self.native.fetch_results_scene(self.scene_id)
+            self.time += dt / steps

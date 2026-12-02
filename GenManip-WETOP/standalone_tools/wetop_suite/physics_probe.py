@@ -163,10 +163,14 @@ def simulate(
     app, folder, output, policy=None, reset_only=False, reference_drives=False
 ):
     with ExitStack() as physics_resources:
-        return _simulate(app, folder, output, policy, reset_only, reference_drives, physics_resources)
+        return _simulate(
+            app, folder, output, policy, reset_only, reference_drives, physics_resources
+        )
 
 
-def _simulate(app, folder, output, policy, reset_only, reference_drives, physics_resources):
+def _simulate(
+    app, folder, output, policy, reset_only, reference_drives, physics_resources
+):
     import numpy as np
     import omni.usd
     from omni.isaac.core import World
@@ -302,7 +306,9 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
 
     liquid = None
     if not reset_only and wet(states[0]):
-        liquid = LiveLiquid(stage, metadata, states[0], physics_resources, surface=astra)
+        liquid = LiveLiquid(
+            stage, metadata, states[0], physics_resources, surface=astra
+        )
     world = World(
         physics_dt=1 / PHYSICS_HZ,
         rendering_dt=1 / PHYSICS_HZ,
@@ -361,6 +367,7 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
         world.step(render=False)
         if liquid and tick >= -(PHYSICS_HZ // 2):
             liquid.advance(1 / PHYSICS_HZ)
+    initial_liquid = liquid.measure(liquid.poses) if liquid else None
 
     cumulative_error = 0.0
     samples = 0
@@ -481,6 +488,13 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
 
             sources = attach_rgb_cameras(rep, stage, metadata, resources)
 
+            def camera_images(frame):
+                if liquid:
+                    from liquid_replay import live_color
+
+                    live_color(liquid)
+                return read_rgb(sources, frame, world.render)
+
         for tick, t in enumerate(clock):
             goal = command[min(int(t * stride), len(command) - 1)]
             if not app.is_running():
@@ -553,12 +567,14 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
                             "base_xy_m",
                         )
                     }
+                    if liquid:
+                        observation["liquid"] = entry["liquid"]
                     if astra:
                         observation.update(
                             physics_step=tick, finger_contacts=entry["finger_contacts"]
                         )
                         target = policy.action(
-                            observation, lambda frame=frame: read_rgb(sources, frame, world.render)
+                            observation, lambda frame=frame: camera_images(frame)
                         )
                     else:
                         target = policy(copy.deepcopy(observation))
@@ -671,20 +687,31 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
     result["contacts"] = contacts
     if liquid:
         final = liquid.measure(liquid.poses)
-        total = sum(states[0]["ml"].values())
+        total = sum(liquid.volumes.values())
+        balance_error = abs(sum(final["ml"].values()) - total)
+        if balance_error > 1e-6:
+            raise RuntimeError(
+                "Particle volume did not balance at the end of the episode"
+            )
         result["liquid"] = {
             "engine": "PhysX GPU PBD",
             "coupling": "one_way_measured_rigid_poses",
-            "physics_hz": PHYSICS_HZ,
-            "initial_ml": {k: v for k, v in states[0]["ml"].items() if v > 0},
+            "physics_hz": liquid.hz,
+            "initial_ml": {k: v for k, v in liquid.volumes.items() if v > 0},
             "ml_per_particle": liquid.weights,
-            "initial_particles": {k: v.stop-v.start for k,v in liquid.pieces.items()},
+            "initial_particles": {
+                k: v.stop - v.start for k, v in liquid.pieces.items()
+            },
+            "initial_settled_ml": initial_liquid["ml"],
             "final_particles_by_source": final["particles_by_source"],
             "final_ml": final["ml"],
-            "mass_balance_error_ml": abs(sum(final["ml"].values())-total),
+            "mass_balance_error_ml": balance_error,
         }
         points = liquid.points()
-        np.savez_compressed(output / "liquid_final.npz", **{k: points[s] for k,s in liquid.pieces.items()})
+        np.savez_compressed(
+            output / "liquid_final.npz",
+            **{k: points[s] for k, s in liquid.pieces.items()},
+        )
     if astra:
         result["astra"] = policy.report()
     if smoke:
@@ -696,7 +723,13 @@ def _simulate(app, folder, output, policy, reset_only, reference_drives, physics
         result.update(mode="astra_smoke", execution_passed=passed)
         report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
         return 0 if passed else 2
-    checks = task_outcomes(metadata, actions, states, observations)
+    checks = task_outcomes(
+        metadata,
+        actions,
+        states,
+        observations,
+        particle_state=final if liquid else None,
+    )
     checks["completed_horizon"] = {
         "passed": tick + 1 == len(clock),
         "observed": samples,

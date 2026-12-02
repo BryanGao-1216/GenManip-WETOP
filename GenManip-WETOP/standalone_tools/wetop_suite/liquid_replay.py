@@ -6,12 +6,14 @@ import gzip
 import hashlib
 import json
 import math
+import os
+import shutil
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
-
 
 
 def read_rows(path):
@@ -22,6 +24,75 @@ def read_rows(path):
 
 def reference_trajectory(folder):
     return read_rows(folder / "frames.jsonl")
+
+
+def first_reference(folder):
+    with (folder / "frames.jsonl").open() as source:
+        return json.loads(next(source))
+
+
+def reference_key(folder):
+    key = hashlib.sha256()
+    for path in (
+        folder / "frames.jsonl",
+        folder / "task.json",
+        folder / "scene.usdc",
+        Path(__file__).with_name("liquid_physics.py"),
+        Path(__file__).with_name("liquid_water.usda"),
+    ):
+        key.update(hashlib.sha256(path.read_bytes()).digest())
+    if "bath" in json.loads((folder / "task.json").read_text())["assets"].values():
+        key.update(
+            hashlib.sha256(
+                Path(__file__).with_name("liquid_bath.npz").read_bytes()
+            ).digest()
+        )
+    return key.hexdigest()
+
+
+def compose_reference(folder, surface, target, fps, end):
+    from pxr import Sdf
+
+    layer = Sdf.Layer.CreateNew(str(target.resolve()))
+    layer.subLayerPaths = [
+        os.path.relpath(path.resolve(), target.parent.resolve())
+        for path in (surface, folder / "reference.usda")
+    ]
+    layer.defaultPrim = "World"
+    layer.startTimeCode, layer.endTimeCode = 0, end
+    layer.framesPerSecond = layer.timeCodesPerSecond = fps
+    layer.Save()
+
+
+def install_reference(folder, recording):
+    from pxr import Sdf
+
+    cache = folder / "liquid"
+    cache.mkdir(exist_ok=True)
+    summary = json.loads((recording / "liquid.json").read_text())
+    if summary["trajectory"] != "reference_rigid_poses" or summary[
+        "reference_key"
+    ] != reference_key(folder):
+        raise ValueError(f"Liquid cache does not match {folder}")
+    with TemporaryDirectory(dir=cache) as temp:
+        pending = Path(temp)
+        for name in ("liquid_surface.usdc", "liquid.json"):
+            shutil.copyfile(recording / name, pending / name)
+        (pending / "liquid.jsonl.gz").write_bytes(
+            gzip.compress((recording / "liquid.jsonl").read_bytes(), mtime=0)
+        )
+        for name in ("liquid_surface.usdc", "liquid.jsonl.gz", "liquid.json"):
+            (pending / name).replace(cache / name)
+    layer = Sdf.Layer.FindOrOpen(str((folder / "reference.usda").resolve()))
+    surface = "liquid/liquid_surface.usdc"
+    if surface not in layer.subLayerPaths:
+        layer.subLayerPaths.insert(0, surface)
+        data = dict(layer.customLayerData)
+        data["wetop:representation"] = (
+            "kinematic reference with PhysX PBD liquid and scripted reaction colours"
+        )
+        layer.customLayerData = data
+        layer.Save()
 
 
 def path_poses(row):
@@ -60,24 +131,59 @@ def attached(stage):
             settings.set(k, v)
 
 
+def dye_shader(stage, material):
+    from pxr import Sdf, UsdShade
+
+    reader = UsdShade.Shader.Define(stage, material + "/Dye")
+    reader.CreateIdAttr("UsdPrimvarReader_float3")
+    reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("displayColor")
+    reader.CreateOutput("result", Sdf.ValueTypeNames.Float3)
+    shader = UsdShade.Shader(stage.GetPrimAtPath(material + "/PreviewSurface"))
+    shader.GetInput("diffuseColor").ConnectToSource(reader.ConnectableAPI(), "result")
+
+
+def live_color(fluid):
+    from liquid_physics import MATERIAL, SYSTEM
+    from pxr import UsdGeom, UsdShade, Vt
+
+    mesh = UsdGeom.Mesh(fluid.stage.GetPrimAtPath(SYSTEM + "/Isosurface"))
+    if not mesh:
+        raise RuntimeError("PhysX did not generate the live liquid surface")
+    if not fluid.stage.GetPrimAtPath(MATERIAL + "/Dye"):
+        dye_shader(fluid.stage, MATERIAL)
+        UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(
+            UsdShade.Material.Get(fluid.stage, MATERIAL)
+        )
+    if len(fluid.sets) == 1:
+        name = next(iter(fluid.sets))
+        mesh.CreateDisplayColorPrimvar("constant").Set([fluid.colors[name]])
+        return
+    points = np.asarray(mesh.GetPointsAttr().Get()).reshape(-1, 3)
+    xf = np.asarray(UsdGeom.XformCache().GetLocalToWorldTransform(mesh.GetPrim()))
+    verts = points @ xf[:3, :3] + xf[3, :3]
+    particles = fluid.points()
+    dyes = np.empty((len(particles), 3), dtype="f")
+    for name, subset in fluid.pieces.items():
+        dyes[subset] = fluid.colors[name]
+    colors = dyes[cKDTree(particles).query(verts)[1]]
+    mesh.CreateDisplayColorPrimvar("vertex").Set(Vt.Vec3fArray.FromNumpy(colors))
+
+
 class SurfaceRecording:
-    def __init__(self, path, folder, initial, fps):
+    def __init__(self, path, folder, initial, fps, measured, fluid):
         from pxr import Sdf, Usd, UsdGeom, UsdShade
+
         self.stage = Usd.Stage.CreateNew(str(path))
         UsdGeom.SetStageUpAxis(self.stage, "Z")
         UsdGeom.SetStageMetersPerUnit(self.stage, 1.0)
         self.stage.SetTimeCodesPerSecond(fps)
         self.stage.SetFramesPerSecond(fps)
         self.stage.GetRootLayer().customLayerData = {
-            "wetop:inputSHA256": hashlib.sha256(
-                (folder / "frames.jsonl").read_bytes()
-            ).hexdigest(),
+            "wetop:referenceKey": reference_key(folder),
+            "wetop:trajectory": "observed" if measured else "reference",
             "wetop:engine": "PhysX PBD",
         }
-        for path in [
-            "/World/TransferStream",
-            *[f"/World/Objects/{name}/Liquid" for name in initial["ml"]],
-        ]:
+        for path in fluid.hidden:
             self.stage.OverridePrim(path).SetActive(False)
         self.mesh = UsdGeom.Mesh.Define(self.stage, "/World/LiquidSurface")
         self.mesh.CreateSubdivisionSchemeAttr("none")
@@ -88,14 +194,7 @@ class SurfaceRecording:
             str(Path(__file__).with_name("liquid_water.usda").resolve())
         )
         Sdf.CopySpec(src, "/Water", self.stage.GetRootLayer(), mat)
-        reader = UsdShade.Shader.Define(self.stage, mat + "/Dye")
-        reader.CreateIdAttr("UsdPrimvarReader_float3")
-        reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("displayColor")
-        reader.CreateOutput("result", Sdf.ValueTypeNames.Float3)
-        shader = UsdShade.Shader(self.stage.GetPrimAtPath(mat + "/PreviewSurface"))
-        shader.GetInput("diffuseColor").ConnectToSource(
-            reader.ConnectableAPI(), "result"
-        )
+        dye_shader(self.stage, mat)
         UsdShade.MaterialBindingAPI.Apply(self.mesh.GetPrim()).Bind(
             UsdShade.Material(self.stage.GetPrimAtPath(mat))
         )
@@ -105,6 +204,7 @@ class SurfaceRecording:
     def write(self, index, fluid, row):
         from liquid_physics import SYSTEM
         from pxr import Usd, UsdGeom, Vt
+
         mesh = UsdGeom.Mesh(fluid.stage.GetPrimAtPath(SYSTEM + "/Isosurface"))
         if not mesh:
             raise RuntimeError("PhysX did not create the liquid isosurface")
@@ -113,7 +213,7 @@ class SurfaceRecording:
         counts = mesh.GetFaceVertexCountsAttr().Get()
         if points is None or faces is None:
             raise RuntimeError("Native liquid surface is missing")
-        verts = np.asarray(points, dtype="f")
+        verts = np.asarray(points, dtype="f").reshape(-1, 3)
         xf = np.asarray(UsdGeom.XformCache().GetLocalToWorldTransform(mesh.GetPrim()))
         verts = (verts @ xf[:3, :3] + xf[3, :3]).astype("f")
         t = Usd.TimeCode(index)
@@ -133,10 +233,10 @@ class SurfaceRecording:
         particles = fluid.points()
         dyes = np.empty((len(particles), 3), dtype="f")
         for name, subset in fluid.pieces.items():
-            dyes[subset] = self.initial_colors[name]
+            dyes[subset] = fluid.colors[name]
         for name, profile in fluid.profiles.items():
             color = row.get("colors", {}).get(name)
-            if color is None or color == self.initial_colors[name]:
+            if color is None or np.array_equal(color, self.initial_colors[name]):
                 continue
             p, q = path_poses(row)[name]
             v = Rotation.from_quat(q).inv().apply(particles - p)
@@ -163,10 +263,11 @@ class SurfaceRecording:
 
 
 def solve(folder, rows, *, surface_path=None, output=None, measured=False):
-    from liquid_physics import HZ, ParticleLiquid, wet
+    from liquid_physics import ParticleLiquid, table_bounds, wet
     from pxr import Usd, UsdGeom
+
     metadata = json.loads((folder / "task.json").read_text())
-    initial = json.loads((folder / "frames.jsonl").open().readline())
+    initial = first_reference(folder)
     fps = metadata["fps"]
     if not wet(initial):
         return None
@@ -177,9 +278,19 @@ def solve(folder, rows, *, surface_path=None, output=None, measured=False):
     UsdGeom.SetStageMetersPerUnit(stage, 1.0)
     stage.SetDefaultPrim(UsdGeom.Xform.Define(stage, "/World").GetPrim())
     initial["poses"] = path_poses(rows[0])
-    fluid = ParticleLiquid(stage, metadata, initial, surface=surface_path is not None)
+    rigid = Usd.Stage.Open(str((folder / "scene.usdc").resolve()), Usd.Stage.LoadNone)
+    fluid = ParticleLiquid(
+        stage,
+        metadata,
+        initial,
+        surface=surface_path is not None,
+        bench=table_bounds(rigid),
+    )
+    hz = fluid.hz
     recording = (
-        SurfaceRecording(surface_path, folder, initial, fps) if surface_path else None
+        SurfaceRecording(surface_path, folder, initial, fps, measured, fluid)
+        if surface_path
+        else None
     )
     times = np.array(
         [row["timestamp"] if measured else i / fps for i, row in enumerate(rows)]
@@ -203,12 +314,12 @@ def solve(folder, rows, *, surface_path=None, output=None, measured=False):
             native.fetch_results()
             elapsed += dt
 
-        for _ in range(HZ // 2):
-            step(1 / HZ)
+        for _ in range(hz // 2):
+            step(1 / hz)
         for i, row in enumerate(rows):
             if i:
                 span = times[i] - times[i - 1]
-                n = max(1, math.ceil(span * HZ - 1e-8))
+                n = max(1, math.ceil(span * hz - 1e-8))
                 p0, p1 = pos[i - 1 : i + 1]
                 q0, q1 = quat[i - 1 : i + 1]
                 q1 = q1 * np.where(np.sum(q0 * q1, axis=1) < 0, -1, 1)[:, None]
@@ -235,13 +346,15 @@ def solve(folder, rows, *, surface_path=None, output=None, measured=False):
                 {"frame": row.get("frame", i), "time_s": float(times[i]), **entry}
             )
             if recording:
-                recording.write(i, fluid, row)
+                recording.write(
+                    float((times[i] - times[0]) * fps) if measured else i, fluid, row
+                )
         final_points = fluid.points().copy()
     if recording:
         recording.save()
     final = history[-1]
     by_source = final["particles_by_source"]
-    total_ml = sum(v for v in initial["ml"].values())
+    total_ml = sum(fluid.volumes.values())
     total_out = sum(final["ml"].values())
     error = abs(total_out - total_ml)
     if error > 1e-6 or not all(
@@ -255,10 +368,10 @@ def solve(folder, rows, *, surface_path=None, output=None, measured=False):
         "engine": "PhysX GPU PBD",
         "trajectory": "observed_rigid_poses" if measured else "reference_rigid_poses",
         "task": metadata["task"],
-        "minimum_physics_hz": HZ,
+        "minimum_physics_hz": hz,
         "warmup_seconds": 0.5,
         "frames": len(rows),
-        "initial_ml": {k: v for k, v in initial["ml"].items() if v > 0},
+        "initial_ml": {k: v for k, v in fluid.volumes.items() if v > 0},
         "initial_particles": {k: s.stop - s.start for k, s in fluid.pieces.items()},
         "ml_per_particle": fluid.weights,
         "particle_spacing_m": fluid.pitch,
@@ -266,6 +379,7 @@ def solve(folder, rows, *, surface_path=None, output=None, measured=False):
         "final_ml": final["ml"],
         "initial_settled_ml": history[0]["ml"],
         "mass_balance_error_ml": error,
+        "reference_key": reference_key(folder),
     }
     if output:
         output.mkdir(parents=True, exist_ok=True)
@@ -293,10 +407,17 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--surface", action="store_true")
+    parser.add_argument(
+        "--install",
+        action="store_true",
+        help="Install complete reference surfaces in the suite and attach them to reference.usda",
+    )
     parser.add_argument("--gpu", type=int, default=0)
     args = parser.parse_args()
     if args.observed and len(args.task or []) != 1:
         parser.error("--observed requires exactly one task")
+    if args.install and (not args.surface or args.observed):
+        parser.error("--install requires --surface on reference trajectories")
     from capture import preload_aws_sdk
 
     preload_aws_sdk()
@@ -323,7 +444,7 @@ def main():
                 if args.observed
                 else reference_trajectory(folder)
             )
-            if not wet(json.loads((folder / "frames.jsonl").open().readline())):
+            if not wet(first_reference(folder)):
                 continue
             dst = args.output / folder.name
             dst.mkdir()
@@ -334,6 +455,16 @@ def main():
                 surface_path=(dst / "liquid_surface.usdc") if args.surface else None,
                 measured=args.observed is not None,
             )
+            if args.surface and not args.observed:
+                if args.install:
+                    install_reference(folder, dst)
+                compose_reference(
+                    folder,
+                    dst / "liquid_surface.usdc",
+                    dst / "liquid_reference.usda",
+                    json.loads((folder / "task.json").read_text())["fps"],
+                    len(rows) - 1,
+                )
             print(folder.name, res["final_ml"], flush=True)
         status = 0
     except Exception:

@@ -1,0 +1,627 @@
+{
+  "task_01/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "01",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "flask": 110.0
+    },
+    "initial_particles": {
+      "flask": 1719
+    },
+    "ml_per_particle": {
+      "flask": 0.06399069226294357
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "flask": {
+        "outside": 0,
+        "flask": 1719,
+        "cylinder": 0
+      }
+    },
+    "final_ml": {
+      "flask": 110.0,
+      "cylinder": 0.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "flask": 110.0,
+      "cylinder": 0.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "370c073ff50efa9d7b45e7b7cc451a77a2d1a8dadc7272f0ebbe65d1618c2bdb",
+    "passed": true
+  },
+  "task_02/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "02",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder": 72.0,
+      "beaker": 28.0
+    },
+    "initial_particles": {
+      "cylinder": 1125,
+      "beaker": 437
+    },
+    "ml_per_particle": {
+      "cylinder": 0.064,
+      "beaker": 0.06407322654462243
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "cylinder": {
+        "outside": 0,
+        "cylinder": 1125,
+        "beaker": 0
+      },
+      "beaker": {
+        "outside": 0,
+        "cylinder": 0,
+        "beaker": 437
+      }
+    },
+    "final_ml": {
+      "cylinder": 72.0,
+      "beaker": 28.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "cylinder": 72.0,
+      "beaker": 28.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "8fbcbb004ea6190814a4d650df467d493df96edc4b55c5664afc4711c5857d78",
+    "passed": true
+  },
+  "task_03/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "03",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "beaker": 58.0
+    },
+    "initial_particles": {
+      "beaker": 906
+    },
+    "ml_per_particle": {
+      "beaker": 0.0640176600441501
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "beaker": {
+        "outside": 0,
+        "beaker": 906
+      }
+    },
+    "final_ml": {
+      "beaker": 57.99999999999999,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "beaker": 57.99999999999999,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 7.105427357601002e-15,
+    "reference_key": "c86be5b3053e63b0eb0445f663ae07d9e420752439544577dae0f206d282c431",
+    "passed": true
+  },
+  "task_04/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "04",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder": 74.0
+    },
+    "initial_particles": {
+      "cylinder": 5353
+    },
+    "ml_per_particle": {
+      "cylinder": 0.013824023911825144
+    },
+    "particle_spacing_m": 0.0024,
+    "final_particles_by_source": {
+      "cylinder": {
+        "outside": 0,
+        "cylinder": 5353,
+        "receiver": 0,
+        "funnel": 0
+      }
+    },
+    "final_ml": {
+      "cylinder": 74.0,
+      "receiver": 0.0,
+      "funnel": 0.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "cylinder": 74.0,
+      "receiver": 0.0,
+      "funnel": 0.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "f966aee7ce2de1705d113f4a58079562dc3666039d741a0085a85e4f203770f6",
+    "passed": true
+  },
+  "task_10/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "10",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "burette": 30.0,
+      "flask": 38.0
+    },
+    "initial_particles": {
+      "burette": 2274,
+      "flask": 5540
+    },
+    "ml_per_particle": {
+      "burette": 0.013192612137203167,
+      "flask": 0.0068592057761732855
+    },
+    "particle_spacing_m": 0.0019,
+    "final_particles_by_source": {
+      "burette": {
+        "outside": 0,
+        "burette": 2274,
+        "flask": 0
+      },
+      "flask": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 5540
+      }
+    },
+    "final_ml": {
+      "burette": 30.0,
+      "flask": 38.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "burette": 30.0,
+      "flask": 38.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "36bbb98a3f2b2b3480c2b51381fa1e360060444215b19215c03d60f3950ecb06",
+    "passed": true
+  },
+  "task_10/catch": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "10",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 6,
+    "initial_ml": {
+      "burette": 30.0,
+      "flask": 38.0
+    },
+    "initial_particles": {
+      "burette": 2274,
+      "flask": 5540
+    },
+    "ml_per_particle": {
+      "burette": 0.013192612137203167,
+      "flask": 0.0068592057761732855
+    },
+    "particle_spacing_m": 0.0019,
+    "final_particles_by_source": {
+      "burette": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 2274
+      },
+      "flask": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 5540
+      }
+    },
+    "final_ml": {
+      "burette": 0.0,
+      "flask": 68.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "burette": 30.0,
+      "flask": 38.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "36bbb98a3f2b2b3480c2b51381fa1e360060444215b19215c03d60f3950ecb06",
+    "passed": true
+  },
+  "task_10/miss": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "10",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 6,
+    "initial_ml": {
+      "burette": 30.0,
+      "flask": 38.0
+    },
+    "initial_particles": {
+      "burette": 2274,
+      "flask": 5540
+    },
+    "ml_per_particle": {
+      "burette": 0.013192612137203167,
+      "flask": 0.0068592057761732855
+    },
+    "particle_spacing_m": 0.0019,
+    "final_particles_by_source": {
+      "burette": {
+        "outside": 2274,
+        "burette": 0,
+        "flask": 0
+      },
+      "flask": {
+        "outside": 0,
+        "burette": 0,
+        "flask": 5540
+      }
+    },
+    "final_ml": {
+      "burette": 0.0,
+      "flask": 38.0,
+      "outside": 30.0
+    },
+    "initial_settled_ml": {
+      "burette": 30.0,
+      "flask": 38.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "36bbb98a3f2b2b3480c2b51381fa1e360060444215b19215c03d60f3950ecb06",
+    "passed": true
+  },
+  "task_12/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "12",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "bath": 308.8656817376805,
+      "tube": 4.0
+    },
+    "initial_particles": {
+      "bath": 21883,
+      "tube": 289
+    },
+    "ml_per_particle": {
+      "bath": 0.014114412180125236,
+      "tube": 0.01384083044982699
+    },
+    "particle_spacing_m": 0.0024,
+    "final_particles_by_source": {
+      "bath": {
+        "outside": 0,
+        "tube": 0,
+        "bath": 21883
+      },
+      "tube": {
+        "outside": 0,
+        "tube": 289,
+        "bath": 0
+      }
+    },
+    "final_ml": {
+      "tube": 4.0,
+      "bath": 308.8656817376805,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "tube": 4.0,
+      "bath": 308.8656817376805,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "0106221743c9c1e8216114f05444b8cd79ce945ef0df90ff6378648930b783d6",
+    "passed": true
+  },
+  "task_13/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "13",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder_a": 32.0,
+      "cylinder_b": 32.0,
+      "indicator": 7.0
+    },
+    "initial_particles": {
+      "cylinder_a": 500,
+      "cylinder_b": 500,
+      "indicator": 109
+    },
+    "ml_per_particle": {
+      "cylinder_a": 0.064,
+      "cylinder_b": 0.064,
+      "indicator": 0.06422018348623854
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "cylinder_a": {
+        "outside": 0,
+        "cylinder_a": 500,
+        "cylinder_b": 0,
+        "flask": 0,
+        "indicator": 0
+      },
+      "cylinder_b": {
+        "outside": 0,
+        "cylinder_a": 0,
+        "cylinder_b": 500,
+        "flask": 0,
+        "indicator": 0
+      },
+      "indicator": {
+        "outside": 0,
+        "cylinder_a": 0,
+        "cylinder_b": 0,
+        "flask": 0,
+        "indicator": 109
+      }
+    },
+    "final_ml": {
+      "cylinder_a": 32.0,
+      "cylinder_b": 32.0,
+      "flask": 0.0,
+      "indicator": 7.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "cylinder_a": 32.0,
+      "cylinder_b": 32.0,
+      "flask": 0.0,
+      "indicator": 7.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "94713f6e08d10ebe0d54be20dad2c7f62360d07184e1b233790400d36dbf18c6",
+    "passed": true
+  },
+  "task_15/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "15",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder_a": 35.0,
+      "cylinder_b": 35.0
+    },
+    "initial_particles": {
+      "cylinder_a": 547,
+      "cylinder_b": 547
+    },
+    "ml_per_particle": {
+      "cylinder_a": 0.06398537477148081,
+      "cylinder_b": 0.06398537477148081
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "cylinder_a": {
+        "outside": 0,
+        "beaker": 0,
+        "flask": 0,
+        "cylinder_a": 547,
+        "cylinder_b": 0
+      },
+      "cylinder_b": {
+        "outside": 0,
+        "beaker": 0,
+        "flask": 0,
+        "cylinder_a": 0,
+        "cylinder_b": 547
+      }
+    },
+    "final_ml": {
+      "beaker": 0.0,
+      "flask": 0.0,
+      "cylinder_a": 35.0,
+      "cylinder_b": 35.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "beaker": 0.0,
+      "flask": 0.0,
+      "cylinder_a": 35.0,
+      "cylinder_b": 35.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "09a8148bda21e851383702daefa249d275925b32c58029828cf4b544edcc27a8",
+    "passed": true
+  },
+  "task_16/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "16",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder": 74.0
+    },
+    "initial_particles": {
+      "cylinder": 5353
+    },
+    "ml_per_particle": {
+      "cylinder": 0.013824023911825144
+    },
+    "particle_spacing_m": 0.0024,
+    "final_particles_by_source": {
+      "cylinder": {
+        "outside": 0,
+        "cylinder": 5353,
+        "receiver": 0,
+        "funnel": 0
+      }
+    },
+    "final_ml": {
+      "cylinder": 74.0,
+      "receiver": 0.0,
+      "funnel": 0.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "cylinder": 74.0,
+      "receiver": 0.0,
+      "funnel": 0.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "cafaf70bf582e50ba16f1fbb38a5eb3bd7e231c15bcb358ab9806d1ddf0ec6f0",
+    "passed": true
+  },
+  "task_17/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "17",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "cylinder": 55.0
+    },
+    "initial_particles": {
+      "cylinder": 859
+    },
+    "ml_per_particle": {
+      "cylinder": 0.0640279394644936
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "cylinder": {
+        "outside": 0,
+        "beaker": 0,
+        "cylinder": 859
+      }
+    },
+    "final_ml": {
+      "beaker": 0.0,
+      "cylinder": 55.00000000000001,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "beaker": 0.0,
+      "cylinder": 55.00000000000001,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 7.105427357601002e-15,
+    "reference_key": "bd6475dacfcb502b73364b1cbb6b4e8fb5f7cc1bfd85cedbf0a566fdf2119272",
+    "passed": true
+  },
+  "task_18/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "18",
+    "minimum_physics_hz": 480,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "bath": 308.8656817376805,
+      "tube": 4.0
+    },
+    "initial_particles": {
+      "bath": 21883,
+      "tube": 289
+    },
+    "ml_per_particle": {
+      "bath": 0.014114412180125236,
+      "tube": 0.01384083044982699
+    },
+    "particle_spacing_m": 0.0024,
+    "final_particles_by_source": {
+      "bath": {
+        "outside": 0,
+        "tube": 0,
+        "bath": 21883
+      },
+      "tube": {
+        "outside": 0,
+        "tube": 289,
+        "bath": 0
+      }
+    },
+    "final_ml": {
+      "tube": 4.0,
+      "bath": 308.8656817376805,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "tube": 4.0,
+      "bath": 308.8656817376805,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "5b48ea4eea3db6a032ebd6a4c9ba0363b02ce76b0185913087ba92203c48d034",
+    "passed": true
+  },
+  "task_20/still": {
+    "engine": "PhysX GPU PBD",
+    "trajectory": "controlled_rigid_fixture",
+    "task": "20",
+    "minimum_physics_hz": 240,
+    "warmup_seconds": 0.5,
+    "frames": 2,
+    "initial_ml": {
+      "beaker": 37.0
+    },
+    "initial_particles": {
+      "beaker": 578
+    },
+    "ml_per_particle": {
+      "beaker": 0.06401384083044982
+    },
+    "particle_spacing_m": 0.004,
+    "final_particles_by_source": {
+      "beaker": {
+        "outside": 0,
+        "dish": 0,
+        "beaker": 578
+      }
+    },
+    "final_ml": {
+      "dish": 0.0,
+      "beaker": 37.0,
+      "outside": 0.0
+    },
+    "initial_settled_ml": {
+      "dish": 0.0,
+      "beaker": 37.0,
+      "outside": 0.0
+    },
+    "mass_balance_error_ml": 0.0,
+    "reference_key": "81fe1fc752ead8861d3b21a56961a335da73a8bf4ba651cc8636dd0bbb1966cc",
+    "passed": true
+  }
+}

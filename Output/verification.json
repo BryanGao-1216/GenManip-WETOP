@@ -7,7 +7,7 @@
   "reset_max_displacement_m": 0.015,
   "layout_landmark_coordinates": "400 x 300 public overlook image; reprojection measures the calibrated landmarks",
   "geometry_scope": "Rigid triangle surfaces for robot links, objects and bench, tested at four samples per frame interval. Internal mounting interfaces and material visuals excluded.",
-  "rollout": "Actual joint drives and contact forces. Outcome checks use observed rigid motion plus the reduced-order material model.",
+  "rollout": "Historical rigid-drive runs are archived with their original scores. Current wet episodes measure source-labelled PhysX GPU PBD particles.",
   "tasks": {
     "01": {
       "reference_frames": 320,
@@ -864,5 +864,8 @@
   "physx_expert": "verification/physx_expert/summary.json",
   "reference_drive_baseline": "Historical open-loop run prior to contact and controller calibration.",
   "geometry_recheck": "verification/reference_recheck.json",
-  "physx_expert_diagnostics": "verification/physx_expert/diagnostics.md"
+  "physx_expert_diagnostics": "verification/physx_expert/diagnostics.md",
+  "physx_liquid": "verification/physx_liquid/summary.json",
+  "physx_expert_liquid_scoring": "historical angle-and-time model; see physx_liquid for measured particles",
+  "current_geometry_recheck": "verification/physx_liquid/rigid_geometry.json"
 }

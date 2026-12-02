@@ -162,10 +162,16 @@ class BenchmarkTest(unittest.TestCase):
                         {"metric": key, "range": [lo, hi]} for key, lo, hi in specs
                     ],
                 }
-                replay = task_outcomes(metadata, actions, states, observations)
+                replay = task_outcomes(
+                    metadata, actions, states, observations, legacy_pose_liquid=True
+                )
                 self.assertEqual([k for k, v in replay.items() if not v["passed"]], [])
                 idle = task_outcomes(
-                    metadata, actions, states, [observations[0]] * len(states)
+                    metadata,
+                    actions,
+                    states,
+                    [observations[0]] * len(states),
+                    legacy_pose_liquid=True,
                 )
                 self.assertFalse(all(v["passed"] for v in idle.values()))
 

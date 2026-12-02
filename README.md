@@ -45,6 +45,8 @@ python reproduce.py run runs/astra_01 --task 1
 
 ## 查看结果
 
+12 项含液任务会在 GPU 上运行 PhysX 粒子，回合报告的 `liquid.final_ml` 给出每个容器的实际液量，`outside` 记录容器外的液体。打开 `Output/tasks/task_01/reference.usda` 可以逐帧查看烧瓶倒入量筒的液面。[倒液录像](Output/verification/physx_liquid/task01_pour.mp4) · [液体模型和重算命令](Output/README.md#液体回放与计量) · [验证结果](Output/verification/physx_liquid/summary.json)
+
 先看输出目录中的 `summary.json`。每个回合的 `passed` 表示是否通过，`report` 指向该回合的详细报告。以 `runs/astra_01/task_01/episode_0000/` 为例，`probe.json` 包含各项物理评分，`decisions.jsonl` 记录 Astra 的动作和工具反馈，`api-events.jsonl` 记录请求状态和用量。自检回合的报告名为 `smoke.json`。
 
 全部任务的编号、场景重建和视频采集命令见[任务手册](Output/README.md)。

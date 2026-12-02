@@ -1,0 +1,42 @@
+{
+  "delivered_ml/flask": {
+    "value": 30.0,
+    "range": [
+      7.056,
+      7.344
+    ],
+    "passed": false
+  },
+  "opened/burette/Valve": {
+    "value": 74.51236382795197,
+    "range": [
+      60,
+      105
+    ],
+    "passed": true
+  },
+  "joint_abs/burette/Valve": {
+    "value": 0.5381383353511231,
+    "range": [
+      0,
+      1
+    ],
+    "passed": true
+  },
+  "progress/flask": {
+    "value": 0.0,
+    "range": [
+      0.98,
+      1
+    ],
+    "passed": false
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 155,
+    "expected": 155
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

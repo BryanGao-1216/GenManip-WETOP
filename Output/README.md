@@ -41,11 +41,29 @@ python standalone_tools/wetop_suite/benchmark.py --suite saved/wetop_suite \
 
 自定义控制器可用 `--policy my_controller:make_policy` 接入。将模块安装到环境或加入 `PYTHONPATH`。工厂 `make_policy(task_id, seed)` 返回一个可调用对象。每个控制时刻，策略收到帧号、仿真时间、实测物体位姿（米、WXYZ）、16 个关节位置、器械关节读数以及底座位置 `base_xy_m`。返回值前 16 项依次为左臂六关节、左夹爪两指、右臂六关节、右夹爪两指，转动用弧度，指间行程用米。可在末尾增加沿桌面世界 X、Y 方向的两个底座目标（米）。`--seed` 派生独立的策略种子。默认策略在固定初始摆放下是确定性的。双卡并行可分别使用 `--gpu 0` 和 `--gpu 1`，写入不同的输出目录。
 
-`summary.json` 汇总逐项成功率和试验种子。每次试验另存 `observed.jsonl` 和 `probe.json`。前者含关节指令、实测位姿和夹爪接触，后者记录每项判据、最深接触和终止原因。控制时钟为 240 Hz。细棒接近托盘、器皿经过烘箱网架、搅拌子落杯或离心管进出槽位时，求解器根据实测速度细分积分步长。每个物理子步都检查接触深度，超过 1 mm 立即终止并计为失败。机器人通过关节驱动操作器材。薄壁器材和烘箱把手的有限摩擦力来自两侧指垫的实测接触，作用力与反作用力同时施加。离心机的开盖助力由按钮的实际行程触发。倒液、称量和反应使用基于实测位姿、倾角、仪器读数和停留时间的简化模型。
+`summary.json` 汇总逐项成功率和试验种子。每次试验另存 `observed.jsonl` 和 `probe.json`。前者含关节指令、实测位姿和夹爪接触，后者记录每项判据、最深接触和终止原因。控制时钟为 240 Hz。细棒接近托盘、器皿经过烘箱网架、搅拌子落杯或离心管进出槽位时，求解器根据实测速度细分积分步长。每个物理子步都检查接触深度，超过 1 mm 立即终止并计为失败。机器人通过关节驱动操作器材。薄壁器材和烘箱把手的有限摩擦力来自两侧指垫的实测接触，作用力与反作用力同时施加。离心机的开盖助力由按钮的实际行程触发。含液任务另有 GPU PhysX PBD 粒子场景，接液量和洒落量由粒子位置计算。称量和反应沿用仪器读数与停留时间模型。
 
-发布包附带一次覆盖全部 20 项任务的实测，Task 14 额外重复一次。在包根目录运行时，传入 `--config verification/physx_expert/benchmark.json` 即可复现这 21 次评估。每项可对照原开环回放的失败判据、本次实测读数和逐帧轨迹。[逐项诊断](verification/physx_expert/diagnostics.md) · [21 次试验明细](verification/physx_expert/summary.json) · [参考轨迹穿模复查](verification/reference_recheck.json)
+包内的 `verification/physx_expert/` 存档使用上一版按倾角估计液量的评分器，记录了 20 项任务共 21 次运行，Task 14 重复一次。相同的任务排程可用 `--config verification/physx_expert/benchmark.json` 重新运行。新版含液任务的粒子重算、现场回合与对照实验见下节。[逐项诊断](verification/physx_expert/diagnostics.md) · [21 次试验明细](verification/physx_expert/summary.json) · [参考轨迹穿模复查](verification/reference_recheck.json)
 
 在同一命令中加 `--reset-check` 可单独检查自由沉降。每次运行 240 个物理步，要求有接触报告、最大穿透不超过 1 mm，且各物体位移不超过 15 mm。输出目录使用新名称。完成后全部通过返回 0，有失败试验返回 2。
+
+## 液体、回放与计量
+
+Task 01 公开验证场景的 `/World/ParticleSet` 存有 1,531 个初始粒子，`/World/ParticleSystem` 配置了 PhysX 等值面，`/World/LiquidMaterial` 给出水的着色参数（折射率 1.333）。`pour-2463-v2-repro` 和 `WETOP-Bench-Validation` 内的这份场景 SHA-256 相同（`f4957fd963781936035b94c81539b61cb6ea95b9c21d8d8e916f71cfadf01f7b`）。这里移植了水材质和粒子／等值面方法，按各任务自己的内腔、液量、颜色和姿态初始化。水材质的许可随资产分发。[公开验证集](https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation)
+
+01、02、03、04、10、12、13、15、16、17、18、20 共 12 项含液。常规器皿用 4 mm 粒子间距和 240 Hz，漏斗和试管用 2.4 mm，滴定管用 1.9 mm，细口场景用 480 Hz。玻璃棒、搅拌子、瓶壁、漏斗通道、滴定阀和台面参与粒子碰撞。水浴按既有玻璃浴槽的显示水量初始化约 309 mL，随包的局部坐标保存了静置后的粒子。试管进入浴槽时两种液体仍逐源计量。化学显色沿用配方，液体对器皿和机械臂的反作用力尚未建模。
+
+发行包中直接打开含液任务的 `tasks/task_XX/reference.usda` 即可播放连续液面。`capture.py` 四机位录像使用同一液面。参考动作或粒子配置改变后，采集时会按输入重新计算。`frames.jsonl` 原始轨迹中的 `ml` 是配方标注。录像输出和实时评估的 `liquid.ml` 是测量值，`outside` 表示当帧位于全部容器以外的量，包括空中的水。每个粒子只归入一个位置，`particles_by_source` 可区分原有液体与新接入的液体。每回合的 `probe.json` 和 `liquid_final.npz` 保存最终计量与世界坐标。
+
+从独立包根目录运行以下命令。第一条会生成并安装指定任务的液面回放，第二条按一次实际机器人的位姿重算粒子，第三条执行静置及阀门接液对照。
+
+```bash
+python tools/liquid_replay.py --suite . --task 1 --surface --install --output runs/bake01
+python tools/liquid_replay.py --suite . --task 1 --observed verification/physx_expert/task_01/episode_0000/observed.jsonl.gz --output runs/measured01
+python tools/check_liquid.py --suite . --output runs/liquid_controls.json
+```
+
+按存档专家位姿重算后，12 项含液任务中 03、12、18、20 通过。另行在线运行的 Task 01 接到 50.17 mL、杯外 46.07 mL，保留率未达标。Task 10 接到 30.00 mL，超过配方要求的 7.20 mL。轨迹重算在相邻姿态之间插值，在线执行在每次刚体积分之后读取器皿位姿，两者的接液量可能不同。[液体验证汇总](verification/physx_liquid/summary.json) · [Task 01 双机位录像](verification/physx_liquid/task01_pour.mp4)
 
 ## 摆放和穿模验证
 
@@ -189,7 +207,7 @@ python standalone_tools/wetop_suite/capture.py \
   --suite saved/wetop_suite --output saved/wetop_capture_all
 ```
 
-每项输出四个 640×480 的 MP4、逐帧状态和采集清单。可重复 `--task` 选择若干任务。接触探测脚本按关节速度放慢参考动作，在 PhysX 中发送位置目标，记录实际机器人和物体位姿。液量和物体运动关键帧只在参考回放中生效。
+每项输出四个 640×480 的 MP4、逐帧状态和采集清单。可重复 `--task` 选择若干任务。接触探测脚本按关节速度放慢参考动作，在 PhysX 中发送位置目标，记录实际机器人和物体位姿。含液任务会在视频的逐帧文件里同时保存配方量和粒子实测量。
 
 四路机位使用 Lift2 的头部 `top_camera`、左右腕部 `left_camera` 和 `right_camera`、以及底座上方的 `overlook_camera`。内外参是按公开 Train 的 Task 01、Task 07 画面与 Lift2 几何估算的，原始科学实验标定未包含在公开 val 中。Task 14 另用本任务训练画面拟合头部机位，配置随场景和 `task.json` 同步。输出 `capture.json` 会记录相机版本和 USD 路径。 [官方验证包](https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Validation) · [官方训练集](https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train)
 

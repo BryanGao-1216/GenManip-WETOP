@@ -1,0 +1,34 @@
+{
+  "fraction/beaker/dish": {
+    "value": 1.0,
+    "range": [
+      0.9299999999999999,
+      1
+    ],
+    "passed": true
+  },
+  "at/lamp/ring_stand/wick": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "at/dish/ring_stand/ring": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 370,
+    "expected": 370
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

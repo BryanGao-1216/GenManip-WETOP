@@ -1,0 +1,34 @@
+{
+  "fraction/cylinder/receiver": {
+    "value": 0.011395479170558566,
+    "range": [
+      0.9199999999999999,
+      1
+    ],
+    "passed": false
+  },
+  "at/funnel/funnel_rack/center": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "at/receiver/stirrer/plate": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 464,
+    "expected": 464
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

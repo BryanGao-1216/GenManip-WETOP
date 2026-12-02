@@ -1,0 +1,50 @@
+{
+  "fraction/cylinder/beaker": {
+    "value": 0.059371362048894066,
+    "range": [
+      0.94,
+      1
+    ],
+    "passed": false
+  },
+  "mixed/beaker": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "at/rod/tray/center": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "solids/beaker": {
+    "value": 5.0,
+    "range": [
+      5,
+      5
+    ],
+    "passed": true
+  },
+  "seen/beaker/dissolved": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 476,
+    "expected": 476
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

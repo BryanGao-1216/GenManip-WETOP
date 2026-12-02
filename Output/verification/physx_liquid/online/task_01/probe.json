@@ -1,0 +1,160 @@
+{
+  "task": "01",
+  "mode": "physical_contact_probe",
+  "policy": "cartesian_expert",
+  "physics_hz": 240,
+  "simulation_seconds": 89.74583333333388,
+  "integration_steps": 21539,
+  "maximum_substeps_per_tick": 1,
+  "samples": 320,
+  "last_observed_frame": 319,
+  "termination": "horizon",
+  "reference_time_scale": 4,
+  "max_joint_tracking_error": 0.19053304195404053,
+  "joint_names": [
+    "fl_joint1",
+    "fl_joint2",
+    "fl_joint3",
+    "fl_joint4",
+    "fl_joint5",
+    "fl_joint6",
+    "fl_joint7",
+    "fl_joint8",
+    "fr_joint1",
+    "fr_joint2",
+    "fr_joint3",
+    "fr_joint4",
+    "fr_joint5",
+    "fr_joint6",
+    "fr_joint7",
+    "fr_joint8"
+  ],
+  "grasp_events": [
+    [
+      1458,
+      "fr",
+      "grasp",
+      "/World/Objects/cylinder"
+    ],
+    [
+      3630,
+      "fl",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      10368,
+      "fl",
+      "release",
+      "/World/Objects/flask"
+    ],
+    [
+      12753,
+      "fl",
+      "grasp",
+      "/World/Objects/flask"
+    ],
+    [
+      15564,
+      "fl",
+      "release",
+      "/World/Objects/flask"
+    ],
+    [
+      19224,
+      "fr",
+      "release",
+      "/World/Objects/cylinder"
+    ]
+  ],
+  "contacts": {
+    "samples": 1805199,
+    "max_depth_mm": 1.6763806343078613e-05,
+    "worst_pair": [
+      "/World/Objects/flask/Collision/Wall0_0",
+      "/World/Table"
+    ],
+    "worst_tick": -1,
+    "threshold_mm": 1.0,
+    "worst_substep": 0,
+    "worst_time_s": 0.0
+  },
+  "liquid": {
+    "engine": "PhysX GPU PBD",
+    "coupling": "one_way_measured_rigid_poses",
+    "physics_hz": 240,
+    "initial_ml": {
+      "flask": 110.0
+    },
+    "ml_per_particle": {
+      "flask": 0.06399069226294357
+    },
+    "initial_particles": {
+      "flask": 1719
+    },
+    "final_particles_by_source": {
+      "flask": {
+        "outside": 720,
+        "flask": 215,
+        "cylinder": 784
+      }
+    },
+    "final_ml": {
+      "flask": 13.757998836532868,
+      "cylinder": 50.16870273414776,
+      "outside": 46.07329842931937
+    },
+    "mass_balance_error_ml": 0.0
+  },
+  "checks": {
+    "fraction/flask/cylinder": {
+      "value": 0.4560791157649796,
+      "range": [
+        0.33999999999999997,
+        1
+      ],
+      "passed": true
+    },
+    "tilted/cylinder": {
+      "value": 14.457175646495614,
+      "range": [
+        5,
+        45
+      ],
+      "passed": true
+    },
+    "retained/flask/cylinder": {
+      "value": 0.581151832460733,
+      "range": [
+        0.95,
+        1
+      ],
+      "passed": false
+    },
+    "upright/flask": {
+      "value": 5.399738656763835e-06,
+      "range": [
+        0,
+        10
+      ],
+      "passed": true
+    },
+    "upright/cylinder": {
+      "value": 0.015836133595663365,
+      "range": [
+        0,
+        10
+      ],
+      "passed": true
+    },
+    "completed_horizon": {
+      "passed": true,
+      "observed": 320,
+      "expected": 320
+    },
+    "contact_depth": {
+      "passed": true
+    }
+  },
+  "execution_passed": false
+}

@@ -1,0 +1,327 @@
+{
+  "tasks_passed": 20,
+  "sample_rate_hz": 60,
+  "samples": 29896,
+  "tasks": {
+    "01": {
+      "task": "01",
+      "frames": 320,
+      "samples": 1277,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "cfed6dfa7008aa77d8b38f39886501f798e77ce42b24c87155580bcd4cf41056",
+        "reference.usda": "ea4a012701aabd9ccb8854e499fe6b83809c6f50094772d5cceff9055e721af1",
+        "frames.jsonl": "ef9d7f7ef6ec576adb82df51febe1dd5569dc59067ae8db7bb9c304e3608efcd"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "02": {
+      "task": "02",
+      "frames": 361,
+      "samples": 1441,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "a3342c2351b510e0b0dcbf46fd2230dcaa04b357b44c79d89dc5d938954b503b",
+        "reference.usda": "16134032098382881f0d2f2a42badc223c30e23709de7dac260f8cc28ed40d0c",
+        "frames.jsonl": "7acd7c4c420f13a2cd7040f863761b47655326d6395b87c6be4404bbcec252ab"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "03": {
+      "task": "03",
+      "frames": 176,
+      "samples": 701,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "d73fa368e3c2ffe0ced7ed64ef29f9d6ecdb19e3c272de0bd0c2f8f4bc0645c4",
+        "reference.usda": "913a7e9cae9a74c89ab82317d63035c0375f53056a9c60642a5586d1d9486d3e",
+        "frames.jsonl": "ec66531e46d203f404833e5dd1ca272c12701b931b102d41eb699c6c30eb4686"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "04": {
+      "task": "04",
+      "frames": 310,
+      "samples": 1237,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "61d1973209bfd1341edfa6eb5ad5dc404e773913026526d5075379a5e597c280",
+        "reference.usda": "e1eeb12c53542fc192294a8f57e471d73c89dfed71f91efcfca85d292ddb4a15",
+        "frames.jsonl": "380d200fce6716f645057227f9b48e57913b849d633b3f8f4b7f12311e8814ce"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "05": {
+      "task": "05",
+      "frames": 135,
+      "samples": 537,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "7611e7d07aa8fed66df2f5c9ec090a0bcad7eede406e353775c433cf0ff14c27",
+        "reference.usda": "40787269d2d3f4eaabcaef8b0716531039a0aebaebf2f24b5c5d26346b0e4127",
+        "frames.jsonl": "7aac0dbd27d3bca93ab1690a666ab96c72a4e3e3e2f4df8796ada3d975da03ae"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "06": {
+      "task": "06",
+      "frames": 283,
+      "samples": 1129,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "1e0f1ec1ef0f2d4d4ec36a80e5df61a9ff0a29533e3e9152d6599b7b88e75f4b",
+        "reference.usda": "b7c50c535ccc333582a72d124e987b60a284c2fd552a80bbeac857c0ad40166e",
+        "frames.jsonl": "bc3af420a33d865c3cfdd285fb0ca8c69b20dc5e138d3b8fca5692f4fcdfa1d4"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "07": {
+      "task": "07",
+      "frames": 283,
+      "samples": 1129,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "0269563c6635a59264ddc87e9aa1616d86a07c6f3ade0d706d543160d7c5f420",
+        "reference.usda": "679d969c33dad362b406d5ad2c950f8fdb848924142b1e60325d0a3799c3c37a",
+        "frames.jsonl": "983e3605acfc4a607db53d4efdd25a3db4a8aab7f28576d451479c0cf37407ba"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "08": {
+      "task": "08",
+      "frames": 458,
+      "samples": 1829,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "a8ca9cd6767ebbd7b62580b153b44245b688d0882db95306f538ee960befcd35",
+        "reference.usda": "d29c1cfbb9422c1582115859cf425ddce67a8992395ad99e38bb3e1d3757588d",
+        "frames.jsonl": "08b4caee971692e314f5c3e46cbae98ddcfc7c8cc15d6d10551e8924ca9db4c0"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "09": {
+      "task": "09",
+      "frames": 384,
+      "samples": 1533,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "d248aee287df9f7c2b3097369d052f29ff4b23703162a6d2705fd1ff888090a9",
+        "reference.usda": "33513ee8f3775c769fe9bf03589e0fb8057ebc41c8b5a42fcbe6818acd073031",
+        "frames.jsonl": "e149644902bed95479e20639bfbcfbc67ef6d9a02371757608ec2966a2e778ea"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "10": {
+      "task": "10",
+      "frames": 155,
+      "samples": 617,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "60282b2029447e532a574c1a3aa804b788f26270f8fa4b621c6bcc993fc17667",
+        "reference.usda": "157fcca7e9f4eed3eb9384ace73a94119c73b517e5f24a1406be8d80e5e6b7e7",
+        "frames.jsonl": "85eb7be6a8f255e235d7ea7151f5acb6e0f31503aa50568b318c9a722fe66142"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "11": {
+      "task": "11",
+      "frames": 475,
+      "samples": 1897,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "17b0d88f52053d49a3873f64a2601267d87fa2c253dde9dfbb504cc61db03d7a",
+        "reference.usda": "df1295fea3acfafc1579b917e39ffac841359c4b1ff7e03215dbc0de3970f4fe",
+        "frames.jsonl": "371d51ddd69acd11388c56f25c752b98cda87f7cbcc1bb92d76f7ba132d3ab6e"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "12": {
+      "task": "12",
+      "frames": 239,
+      "samples": 953,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "271cd670e654416f1e1285e361977791cb7f3a057583682b0a575c49b807b46b",
+        "reference.usda": "70e6b8bc9c4c7087bd7813b31d74b83c6696c62a3f402f02a865b9692fd53149",
+        "frames.jsonl": "5d8d52343b164d10ebcbcb8fa91232b1d9fd337011622de7727dd93a51b637fc"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "13": {
+      "task": "13",
+      "frames": 706,
+      "samples": 2821,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "d0e256bb16fa56b258a149a478bf62717608f44a4bdf2809cf03e05d74fbe5ff",
+        "reference.usda": "2bcdec926d17a7b6313a0daddbd74166cb8b2cd38b83321c5158e74ce3682d96",
+        "frames.jsonl": "017c0f7849624412bdd50f24227f3157266cb0528d97e8f095eff8aa285520b0"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "14": {
+      "task": "14",
+      "frames": 468,
+      "samples": 1869,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "a96b20b5f7590509180d7766e756a371c2aba47e9952f42f278a0fb2b5dc4816",
+        "reference.usda": "61790a31fb7d1aac24413b9d49e1a70c0b082f0c029527b584206e2d164a62d4",
+        "frames.jsonl": "b06a2b9e2577e2871091b9efac985ba15f4dabe24604439f7e81cd4bf7e8b226"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "15": {
+      "task": "15",
+      "frames": 719,
+      "samples": 2873,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "fa95f7550076a33264c8f82c60341a7eeedd9f40036a4d536f75e43088f5ed46",
+        "reference.usda": "2849af8c328a46e3a8a38a401e6e88b5b7a609013bcdcc0e6a7d96c83305fc9f",
+        "frames.jsonl": "11c1643a04a732ad349935f4852f0d0cec50fd39a3c3924346aca4c4847a8e42"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "16": {
+      "task": "16",
+      "frames": 464,
+      "samples": 1853,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "b628d25b5f8cadafbca7238a0e6ac4923086d30cf25e6ec8dfe1231b503dc624",
+        "reference.usda": "4d32cd68c471004c38ffbd7846e0394375ff3ce062a9bc5a38432b444c1da34e",
+        "frames.jsonl": "33c15c5f43bd2d4b6165e1a557d53039c9dda15b7a176b7df4ab60e11becc58d"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "17": {
+      "task": "17",
+      "frames": 476,
+      "samples": 1901,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "12a771307f32c2ef1beefda769382ad0abce2951dcc3890b6833dfb400129c99",
+        "reference.usda": "d4b188d3f418fc5d73245cfab7bba24a1c22ade43d179eb8acca8b27bbb74035",
+        "frames.jsonl": "6709012d25b2f24f10082b1d08566f4e6f0936a69e7e8043f8d1ef2c7b7a13a4"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "18": {
+      "task": "18",
+      "frames": 239,
+      "samples": 953,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "c12da48d80085040e2d358d7337995a69b2b2a9b44fce2ba4541cbab43e4212f",
+        "reference.usda": "3a39a81f785c8ec0ffa16c668977c41dcd14b4d77a9995e22d7c6b5c0c6f8c38",
+        "frames.jsonl": "e4980b9ec685c41adaa184f263973290ac65a16ca5dd79543f7f3b530e5e1301"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "19": {
+      "task": "19",
+      "frames": 468,
+      "samples": 1869,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "43e22373bdc20b13e2a152cdfcafd734f9d20cae0c91bc1b3bffe26671387211",
+        "reference.usda": "e3576e32415796923796e66c76766150f0ee77b434f78bc9bd4e1ccf88e4f33f",
+        "frames.jsonl": "afa92cad5cad4aa8ef4f98968d21df6b03a8b06b6c7a277b7ff8e30fe831787e"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    },
+    "20": {
+      "task": "20",
+      "frames": 370,
+      "samples": 1477,
+      "substeps": 4,
+      "input_sha256": {
+        "scene.usdc": "8d71a0bb1b07bb760cfa5b3438f82ec076e7ed50943a4f66187cf0d258cca654",
+        "reference.usda": "d30070ef668aed2e6b36faacbc83bafe2dcf43b31d2e9669692f1c172985b1ec",
+        "frames.jsonl": "0ba354b22171302e9e65cb6da98f26b36e69df2581e071b87bdc31b9ecb60c1b"
+      },
+      "intersections": {
+        "visible": {},
+        "labware_colliders": {}
+      },
+      "passed": true
+    }
+  }
+}

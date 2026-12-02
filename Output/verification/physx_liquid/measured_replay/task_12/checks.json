@@ -1,0 +1,26 @@
+{
+  "progress/tube": {
+    "value": 1.0,
+    "range": [
+      0.95,
+      1
+    ],
+    "passed": true
+  },
+  "at/tube/rack/a": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 239,
+    "expected": 239
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

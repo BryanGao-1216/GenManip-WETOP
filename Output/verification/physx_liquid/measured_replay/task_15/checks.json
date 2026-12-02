@@ -1,0 +1,58 @@
+{
+  "joint_abs/oven/Door": {
+    "value": 0.03956468197133175,
+    "range": [
+      0,
+      5
+    ],
+    "passed": true
+  },
+  "opened/oven/Door": {
+    "value": 54.97124340113932,
+    "range": [
+      10,
+      60
+    ],
+    "passed": true
+  },
+  "fraction/cylinder_a/beaker": {
+    "value": 0.005484460694698354,
+    "range": [
+      0.9,
+      1
+    ],
+    "passed": false
+  },
+  "fraction/cylinder_b/beaker": {
+    "value": 0.003656307129798903,
+    "range": [
+      0.9,
+      1
+    ],
+    "passed": false
+  },
+  "shaken/beaker": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "at/flask/oven/rack_right": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 719,
+    "expected": 719
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

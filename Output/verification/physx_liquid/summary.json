@@ -1,0 +1,503 @@
+{
+  "engine": "PhysX GPU PBD",
+  "simulator": "Isaac Sim 4.1.0",
+  "hardware": "NVIDIA GeForce RTX 3090",
+  "source_scene_sha256": "f4957fd963781936035b94c81539b61cb6ea95b9c21d8d8e916f71cfadf01f7b",
+  "coupling": "measured rigid poses drive moving liquid boundaries; no fluid reaction on robot",
+  "static_controls": {
+    "passed": 12,
+    "total": 12,
+    "stationary_seconds_after_warmup": 2.0,
+    "warmup_s": 0.5,
+    "worst_outside_ml": 0.0
+  },
+  "valve_controls": {
+    "aligned_received_ml": 30.0,
+    "offset_m": 0.14,
+    "offset_received_ml": 0.0,
+    "offset_outside_ml": 30.0,
+    "report": "controls.json"
+  },
+  "wet_tasks": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "10",
+    "12",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20"
+  ],
+  "dry_tasks": [
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "11",
+    "14",
+    "19"
+  ],
+  "reference": {
+    "01": {
+      "frames": 320,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "flask": 110.0
+      },
+      "final_ml": {
+        "flask": 28.155904595695173,
+        "cylinder": 26.30017452006981,
+        "outside": 55.54392088423502
+      },
+      "scene": "tasks/task_01/reference.usda"
+    },
+    "02": {
+      "frames": 361,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "cylinder": 72.0,
+        "beaker": 28.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "beaker": 28.064,
+        "outside": 71.936
+      },
+      "scene": "tasks/task_02/reference.usda"
+    },
+    "03": {
+      "frames": 176,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "beaker": 58.0
+      },
+      "final_ml": {
+        "beaker": 57.99999999999999,
+        "outside": 0.0
+      },
+      "scene": "tasks/task_03/reference.usda"
+    },
+    "04": {
+      "frames": 310,
+      "spacing_mm": 2.4,
+      "physics_hz": 480,
+      "initial_ml": {
+        "cylinder": 74.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "receiver": 0.8709135064449841,
+        "funnel": 0.0,
+        "outside": 73.12908649355501
+      },
+      "scene": "tasks/task_04/reference.usda"
+    },
+    "10": {
+      "frames": 155,
+      "spacing_mm": 1.9,
+      "physics_hz": 480,
+      "initial_ml": {
+        "burette": 30.0,
+        "flask": 38.0
+      },
+      "final_ml": {
+        "burette": 0.0,
+        "flask": 68.0,
+        "outside": 0.0
+      },
+      "scene": "tasks/task_10/reference.usda"
+    },
+    "12": {
+      "frames": 239,
+      "spacing_mm": 2.4,
+      "physics_hz": 480,
+      "initial_ml": {
+        "bath": 308.8656817376805,
+        "tube": 4.0
+      },
+      "final_ml": {
+        "tube": 4.0,
+        "bath": 308.8656817376805,
+        "outside": 0.0
+      },
+      "scene": "tasks/task_12/reference.usda"
+    },
+    "13": {
+      "frames": 706,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "cylinder_a": 32.0,
+        "cylinder_b": 32.0,
+        "indicator": 7.0
+      },
+      "final_ml": {
+        "cylinder_a": 0.0,
+        "cylinder_b": 0.0,
+        "flask": 0.0,
+        "indicator": 7.0,
+        "outside": 64.0
+      },
+      "scene": "tasks/task_13/reference.usda"
+    },
+    "15": {
+      "frames": 719,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "cylinder_a": 35.0,
+        "cylinder_b": 35.0
+      },
+      "final_ml": {
+        "beaker": 0.19195612431444242,
+        "flask": 0.0,
+        "cylinder_a": 0.0,
+        "cylinder_b": 0.0,
+        "outside": 69.80804387568557
+      },
+      "scene": "tasks/task_15/reference.usda"
+    },
+    "16": {
+      "frames": 464,
+      "spacing_mm": 2.4,
+      "physics_hz": 480,
+      "initial_ml": {
+        "cylinder": 74.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "receiver": 1.1612180085933121,
+        "funnel": 0.0,
+        "outside": 72.83878199140669
+      },
+      "scene": "tasks/task_16/reference.usda"
+    },
+    "17": {
+      "frames": 476,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "cylinder": 55.0
+      },
+      "final_ml": {
+        "beaker": 0.1280558789289872,
+        "cylinder": 0.0,
+        "outside": 54.87194412107102
+      },
+      "scene": "tasks/task_17/reference.usda"
+    },
+    "18": {
+      "frames": 239,
+      "spacing_mm": 2.4,
+      "physics_hz": 480,
+      "initial_ml": {
+        "bath": 308.8656817376805,
+        "tube": 4.0
+      },
+      "final_ml": {
+        "tube": 4.0,
+        "bath": 308.8656817376805,
+        "outside": 0.0
+      },
+      "scene": "tasks/task_18/reference.usda"
+    },
+    "20": {
+      "frames": 370,
+      "spacing_mm": 4.0,
+      "physics_hz": 240,
+      "initial_ml": {
+        "beaker": 37.0
+      },
+      "final_ml": {
+        "dish": 33.67128027681661,
+        "beaker": 0.0,
+        "outside": 3.328719723183391
+      },
+      "scene": "tasks/task_20/reference.usda"
+    }
+  },
+  "archived_rigid_trajectory_replay": {
+    "01": {
+      "input": "verification/physx_expert/task_01/episode_0000/observed.jsonl.gz",
+      "frames": 320,
+      "initial_ml": {
+        "flask": 110.0
+      },
+      "final_ml": {
+        "flask": 14.397905759162304,
+        "cylinder": 52.34438627108784,
+        "outside": 43.25770796974985
+      },
+      "passed": false,
+      "failed_checks": [
+        "retained/flask/cylinder"
+      ],
+      "checks": "measured_replay/task_01/checks.json"
+    },
+    "02": {
+      "input": "verification/physx_expert/task_02/episode_0000/observed.jsonl.gz",
+      "frames": 361,
+      "initial_ml": {
+        "cylinder": 72.0,
+        "beaker": 28.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "beaker": 32.736,
+        "outside": 67.264
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder/beaker"
+      ],
+      "checks": "measured_replay/task_02/checks.json"
+    },
+    "03": {
+      "input": "verification/physx_expert/task_03/episode_0000/observed.jsonl.gz",
+      "frames": 176,
+      "initial_ml": {
+        "beaker": 58.0
+      },
+      "final_ml": {
+        "beaker": 57.99999999999999,
+        "outside": 0.0
+      },
+      "passed": true,
+      "failed_checks": [],
+      "checks": "measured_replay/task_03/checks.json"
+    },
+    "04": {
+      "input": "verification/physx_expert/task_04/episode_0000/observed.jsonl.gz",
+      "frames": 310,
+      "initial_ml": {
+        "cylinder": 74.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "receiver": 21.855781804595555,
+        "funnel": 0.0,
+        "outside": 52.14421819540444
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder/receiver"
+      ],
+      "checks": "measured_replay/task_04/checks.json"
+    },
+    "10": {
+      "input": "verification/physx_expert/task_10/episode_0000/observed.jsonl.gz",
+      "frames": 155,
+      "initial_ml": {
+        "burette": 30.0,
+        "flask": 38.0
+      },
+      "final_ml": {
+        "burette": 0.0,
+        "flask": 68.0,
+        "outside": 0.0
+      },
+      "passed": false,
+      "failed_checks": [
+        "delivered_ml/flask",
+        "progress/flask"
+      ],
+      "checks": "measured_replay/task_10/checks.json"
+    },
+    "12": {
+      "input": "verification/physx_expert/task_12/episode_0000/observed.jsonl.gz",
+      "frames": 239,
+      "initial_ml": {
+        "bath": 308.8656817376805,
+        "tube": 4.0
+      },
+      "final_ml": {
+        "tube": 4.0,
+        "bath": 308.8656817376805,
+        "outside": 0.0
+      },
+      "passed": true,
+      "failed_checks": [],
+      "checks": "measured_replay/task_12/checks.json"
+    },
+    "13": {
+      "input": "verification/physx_expert/task_13/episode_0000/observed.jsonl.gz",
+      "frames": 706,
+      "initial_ml": {
+        "cylinder_a": 32.0,
+        "cylinder_b": 32.0,
+        "indicator": 7.0
+      },
+      "final_ml": {
+        "cylinder_a": 0.0,
+        "cylinder_b": 0.0,
+        "flask": 0.448,
+        "indicator": 7.0,
+        "outside": 63.552
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder_a/flask",
+        "fraction/cylinder_b/flask",
+        "seen/flask/colorless",
+        "seen/flask/blue"
+      ],
+      "checks": "measured_replay/task_13/checks.json"
+    },
+    "15": {
+      "input": "verification/physx_expert/task_15/episode_0000/observed.jsonl.gz",
+      "frames": 719,
+      "initial_ml": {
+        "cylinder_a": 35.0,
+        "cylinder_b": 35.0
+      },
+      "final_ml": {
+        "beaker": 0.31992687385740404,
+        "flask": 0.0,
+        "cylinder_a": 0.0,
+        "cylinder_b": 0.0,
+        "outside": 69.68007312614259
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder_a/beaker",
+        "fraction/cylinder_b/beaker"
+      ],
+      "checks": "measured_replay/task_15/checks.json"
+    },
+    "16": {
+      "input": "verification/physx_expert/task_16/episode_0000/observed.jsonl.gz",
+      "frames": 464,
+      "initial_ml": {
+        "cylinder": 74.0
+      },
+      "final_ml": {
+        "cylinder": 0.0,
+        "receiver": 0.8432654586213338,
+        "funnel": 0.0,
+        "outside": 73.15673454137867
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder/receiver"
+      ],
+      "checks": "measured_replay/task_16/checks.json"
+    },
+    "17": {
+      "input": "verification/physx_expert/task_17/episode_0000/observed.jsonl.gz",
+      "frames": 476,
+      "initial_ml": {
+        "cylinder": 55.0
+      },
+      "final_ml": {
+        "beaker": 3.265424912689174,
+        "cylinder": 0.0,
+        "outside": 51.73457508731083
+      },
+      "passed": false,
+      "failed_checks": [
+        "fraction/cylinder/beaker"
+      ],
+      "checks": "measured_replay/task_17/checks.json"
+    },
+    "18": {
+      "input": "verification/physx_expert/task_18/episode_0000/observed.jsonl.gz",
+      "frames": 239,
+      "initial_ml": {
+        "bath": 308.8656817376805,
+        "tube": 4.0
+      },
+      "final_ml": {
+        "tube": 4.0423432365403755,
+        "bath": 308.03293141905317,
+        "outside": 0.7904070820870132
+      },
+      "passed": true,
+      "failed_checks": [],
+      "checks": "measured_replay/task_18/checks.json"
+    },
+    "20": {
+      "input": "verification/physx_expert/task_20/episode_0000/observed.jsonl.gz",
+      "frames": 370,
+      "initial_ml": {
+        "beaker": 37.0
+      },
+      "final_ml": {
+        "dish": 37.0,
+        "beaker": 0.0,
+        "outside": 0.0
+      },
+      "passed": true,
+      "failed_checks": [],
+      "checks": "measured_replay/task_20/checks.json"
+    }
+  },
+  "online": {
+    "01": {
+      "report": "online/task_01/probe.json",
+      "frames": 320,
+      "passed": false,
+      "initial_ml": {
+        "flask": 110.0
+      },
+      "final_ml": {
+        "flask": 13.757998836532868,
+        "cylinder": 50.16870273414776,
+        "outside": 46.07329842931937
+      },
+      "contact_depth_mm": 1.6763806343078613e-05,
+      "failed_checks": [
+        "retained/flask/cylinder"
+      ]
+    },
+    "10": {
+      "report": "online/task_10/probe.json",
+      "frames": 155,
+      "passed": false,
+      "initial_ml": {
+        "burette": 30.0,
+        "flask": 38.0
+      },
+      "final_ml": {
+        "burette": 0.0,
+        "flask": 68.0,
+        "outside": 0.0
+      },
+      "contact_depth_mm": 0.0,
+      "failed_checks": [
+        "delivered_ml/flask",
+        "progress/flask"
+      ]
+    }
+  },
+  "archived_rigid_trajectory_replay_successes": 4,
+  "maximum_final_volume_balance_error_ml": 5.684341886080802e-14,
+  "rigid_geometry": {
+    "tasks_passed": 20,
+    "time_samples": 29896,
+    "report": "verification/physx_liquid/rigid_geometry.json"
+  },
+  "layout": {
+    "unchanged_rigid_scenes_and_pose_trajectories": 20,
+    "official_landmarks": 163,
+    "previous_maximum_image_error_pixels": 6.636
+  },
+  "video": {
+    "file": "task01_pour.mp4",
+    "trajectory": "reference_rigid_poses",
+    "cameras": [
+      "overlook_camera",
+      "left_camera"
+    ],
+    "first_frame": 65,
+    "last_frame": 145,
+    "fps": 15
+  }
+}

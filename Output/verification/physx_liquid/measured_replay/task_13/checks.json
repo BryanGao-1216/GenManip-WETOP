@@ -1,0 +1,58 @@
+{
+  "fraction/cylinder_a/flask": {
+    "value": 0.006,
+    "range": [
+      0.91,
+      1
+    ],
+    "passed": false
+  },
+  "fraction/cylinder_b/flask": {
+    "value": 0.008,
+    "range": [
+      0.91,
+      1
+    ],
+    "passed": false
+  },
+  "dipped/rod/indicator": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "seen/flask/colorless": {
+    "value": 0.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "seen/flask/blue": {
+    "value": 0.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "shaken/flask": {
+    "value": 1.0,
+    "range": [
+      1,
+      1
+    ],
+    "passed": true
+  },
+  "completed_horizon": {
+    "passed": true,
+    "observed": 706,
+    "expected": 706
+  },
+  "contact_depth": {
+    "passed": true
+  }
+}

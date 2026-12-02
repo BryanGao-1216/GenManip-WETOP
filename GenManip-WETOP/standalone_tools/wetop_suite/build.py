@@ -879,7 +879,14 @@ def main():
     source = Path(__file__).resolve().parent
     tools = output / "tools"
     tools.mkdir()
-    for pattern in ("*.py", "*.json", "drive_demonstrations.npz", "cabinet_paths.npz"):
+    for pattern in (
+        "*.py",
+        "*.json",
+        "drive_demonstrations.npz",
+        "cabinet_paths.npz",
+        "liquid_water.usda",
+        "liquid_bath.npz",
+    ):
         for path in source.glob(pattern):
             if path.name != "reproduce.py":
                 shutil.copy2(path, tools)
