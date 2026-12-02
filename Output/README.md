@@ -2,6 +2,23 @@
 
 这套场景按官方展示媒体和训练文件的顺序编号。每项包含可编辑设备场景、按帧回放的 Lift2 双臂参考、四个相机和带时间戳的状态。Task 01 的官方场景和 PhysX 粒子采集入口在同仓库的 `standalone_tools/wetop_task01`。 [官方任务海报](https://github.com/Sage-PhysicalAI/Wet-OP-Bench-doc/tree/main/assets/media)
 
+## 用 Astra 控制 20 项任务
+
+在仓库根目录或独立生成包的根目录运行。与 `pour-2463-v2-repro` 一样，`smoke` 从真实场景读取四路 RGB、组装模型输入，在本地生成保持当前姿态的工具调用并执行一个物理步，无需 Key。`run` 把实时图像、任务目标和实测状态发给 BuyCode，按账号计费。两种模式都默认选 Task 01，`--task` 接受 1 到 20 或 `all`。每次指定新的输出目录。
+
+```bash
+conda activate wetop-sim
+python reproduce.py smoke runs/check_all --task all
+python reproduce.py run runs/weighing --task 14
+python reproduce.py run runs/full_suite --task all
+```
+
+正式运行优先读取环境变量 `BUYCODE_API_KEY`，否则在桌面密码框或交互终端输入。传输层使用 `POST https://api.buycode.tech/v1/responses`、Bearer 认证、`gpt-6-astra`、`reasoning.effort=high`、`stream=true` 和 `store=false`。默认沿用复现包的 HTTP CONNECT 代理 `http://127.0.0.1:7897`。直连可设置 `WETOP_BUYCODE_PROXY=direct`，也可填其他 HTTP 代理地址。
+
+每次决策附上底座、头部、左腕和右腕的当前 JPEG。模型用 `set_joint_targets` 下发 16 个双臂和夹爪目标，也可以追加两个底座目标。`hold_frames` 指定保持多少个观测帧。下一次决策能看到工具反馈和新的观测。`finish` 让机器人保持当时的姿态到回合结束，最终成绩由本地物理评分器计算。
+
+批量重复评估沿用下方的 JSON 配置，例如 `python reproduce.py run runs/batch --config evaluation.json`。已有 benchmark 命令加 `--policy astra` 也进入同一控制器。各回合的 `api-events.jsonl` 记录正式请求、请求 ID 和用量，`decisions.jsonl` 记录工具参数与反馈。`probe.json` 保存实测评分，单步检查写入 `smoke.json`。
+
 ## 运行本地 benchmark
 
 在 `GenManip-WETOP` 根目录运行。用配置中的一个 `tasks` 字段选择任务和每项的独立评估次数。例如，下面的配置运行 Task 07 两次、Task 14 五次。

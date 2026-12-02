@@ -1,0 +1,25 @@
+# WET-OP 本地 20 项任务，Linux x86_64，Python 3.10。
+--extra-index-url https://pypi.nvidia.com
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# Isaac Sim、物理引擎和本地扩展缓存
+isaacsim==4.1.0.0
+isaacsim-extscache-kit==4.1.0.0
+isaacsim-extscache-kit-sdk==4.1.0.0
+isaacsim-extscache-physics==4.1.0.0
+torch==2.4.0+cu121
+
+# 双臂控制、图像和评分
+numpy==1.26.4
+scipy==1.15.3
+Pillow==12.3.0
+opencv-python==4.11.0.86
+
+# Isaac Sim 4.1 的 Replicator 相机启动时会加载这组 AWS SDK 包
+boto3==1.44.9
+botocore==1.44.9
+s3transfer==0.19.3
+
+# 离线场景重建、USD 读取与碰撞检查
+usd-core==26.8
+python-fcl==0.7.0.11

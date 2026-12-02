@@ -5,9 +5,11 @@ import argparse
 import copy
 import json
 import traceback
+from contextlib import ExitStack
 from pathlib import Path
 
-from capture import preload_aws_sdk
+from astra_policy import AstraPolicy
+from capture import attach_rgb_cameras, preload_aws_sdk, read_rgb
 
 ARM_JOINTS = [*range(6), *range(8, 14)]
 GRIPPER_JOINTS = [6, 7, 14, 15]
@@ -176,6 +178,9 @@ def simulate(
     if not context.get_stage().GetPrimAtPath("/World/Lift2"):
         raise RuntimeError("Scene does not include the expected Lift2 articulation")
     metadata = json.loads((folder / "task.json").read_text())
+    astra = isinstance(policy, AstraPolicy)
+    smoke = astra and policy.smoke
+    report_path = output / ("smoke.json" if smoke else "probe.json")
     joints = json.loads((folder / "joint_reference.json").read_text())
     if set(joints) != {"left", "right"}:
         raise ValueError(
@@ -383,9 +388,7 @@ def simulate(
             "execution_passed": reset_passed,
         }
         del subscription
-        (output / "probe.json").write_text(
-            json.dumps(result, indent=2, allow_nan=False) + "\n"
-        )
+        report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
         return 0 if result["execution_passed"] else 2
 
     actions = json.loads((folder / "actions.json").read_text())
@@ -431,7 +434,7 @@ def simulate(
     highest_substeps = 1
     elapsed = 0.0
     planner = None
-    if not reference_drives:
+    if not reference_drives and not smoke:
         from expert import Expert
         from drive_demonstration import DriveDemonstration, DemonstratedApproach
 
@@ -455,7 +458,15 @@ def simulate(
         sample_ticks = range(0, len(command), stride)
     frames_at = dict(zip(sample_ticks, range(frame_count)))
     policy_goal = command[0].copy()
-    with (output / "observed.jsonl").open("w") as file:
+    if smoke:
+        clock = clock[:1]
+    with ExitStack() as resources, (output / "observed.jsonl").open("w") as file:
+        resources.callback(grips.close)
+        if astra:
+            import omni.replicator.core as rep
+
+            sources = attach_rgb_cameras(rep, stage, metadata, resources)
+
         for tick, t in enumerate(clock):
             goal = command[min(int(t * stride), len(command) - 1)]
             if not app.is_running():
@@ -526,9 +537,16 @@ def simulate(
                             "base_xy_m",
                         )
                     }
-                    policy_goal = np.asarray(
-                        policy(copy.deepcopy(observation)), dtype=float
-                    )
+                    if astra:
+                        observation.update(
+                            physics_step=tick, finger_contacts=entry["finger_contacts"]
+                        )
+                        target = policy.action(
+                            observation, lambda frame=frame: read_rgb(sources, frame, world.render)
+                        )
+                    else:
+                        target = policy(copy.deepcopy(observation))
+                    policy_goal = np.asarray(target, dtype=float)
                     if (
                         policy_goal.shape not in ((16,), (18,))
                         or not np.isfinite(policy_goal).all()
@@ -616,7 +634,7 @@ def simulate(
             else "cartesian_expert"
         )
         if expert
-        else ("external" if policy else "reference_joint_drives"),
+        else ("astra" if astra else "external" if policy else "reference_joint_drives"),
         "physics_hz": PHYSICS_HZ,
         "simulation_seconds": elapsed,
         "integration_steps": integrations,
@@ -632,8 +650,18 @@ def simulate(
     }
     del subscription
     result["grasp_events"] = grips.events
-    grips.close()
     result["contacts"] = contacts
+    if astra:
+        result["astra"] = policy.report()
+    if smoke:
+        passed = (
+            samples == 1
+            and integrations >= 1
+            and contacts["max_depth_mm"] <= contacts["threshold_mm"]
+        )
+        result.update(mode="astra_smoke", execution_passed=passed)
+        report_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+        return 0 if passed else 2
     checks = task_outcomes(metadata, actions, states, observations)
     checks["completed_horizon"] = {
         "passed": tick + 1 == len(clock),
@@ -650,7 +678,7 @@ def simulate(
         )
     result["checks"] = checks
     result["execution_passed"] = all(item["passed"] for item in checks.values())
-    (output / "probe.json").write_text(json.dumps(result, indent=2) + "\n")
+    report_path.write_text(json.dumps(result, indent=2) + "\n")
     print(f"Logged {samples} physical state samples to {output}", flush=True)
     return 2 if result.get("execution_passed") is False else 0
 

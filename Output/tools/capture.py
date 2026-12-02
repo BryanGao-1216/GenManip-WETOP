@@ -109,16 +109,27 @@ def verify_video(ffmpeg, video, expected_frames):
         )
 
 
-def read_camera_frame(app, rep, timeline, sources, frame, fps):
+def attach_rgb_cameras(rep, stage, metadata, resources):
+    sources = {}
+    for camera, name in cameras_for(stage, metadata):
+        product = rep.create.render_product(camera, (WIDTH, HEIGHT))
+        resources.callback(product.destroy)
+        annotator = rep.AnnotatorRegistry.get_annotator("rgb", device="cpu")
+        annotator.attach([product])
+        # detach() uses the string paths saved by attach().
+        resources.callback(annotator.detach)
+        sources[name] = (product, annotator)
+    return sources
+
+
+def read_rgb(sources, frame, render):
     import numpy as np
 
     # Replicator can return empty data just after attaching a render product.
     # Hold frame zero until all cameras are ready together.
     attempts = FIRST_FRAME_ATTEMPTS if frame == 0 else 1
     for attempt in range(attempts):
-        timeline.set_current_time(frame / fps)
-        app.update()
-        rep.orchestrator.step(rt_subframes=2, delta_time=0.0, pause_timeline=True)
+        render()
         images = {}
         missing = []
         for name, (_, annotator) in sources.items():
@@ -144,6 +155,15 @@ def read_camera_frame(app, rep, timeline, sources, frame, fps):
     raise RuntimeError(
         f"Empty RGB at frame {frame} from {', '.join(missing)} after {attempts} render step(s)"
     )
+
+
+def read_camera_frame(app, rep, timeline, sources, frame, fps):
+    def render():
+        timeline.set_current_time(frame / fps)
+        app.update()
+        rep.orchestrator.step(rt_subframes=2, delta_time=0.0, pause_timeline=True)
+
+    return read_rgb(sources, frame, render)
 
 
 def _record_task(app, folder, output, ffmpeg, limit, resources):
@@ -173,18 +193,10 @@ def _record_task(app, folder, output, ffmpeg, limit, resources):
 
     rep.orchestrator.set_capture_on_play(False)
     output.mkdir()
-    image_sources = {}
+    image_sources = attach_rgb_cameras(rep, stage, metadata, resources)
     processes = {}
     success = False
     try:
-        for camera, name in cameras_for(stage, metadata):
-            product = rep.create.render_product(camera, (WIDTH, HEIGHT))
-            resources.callback(product.destroy)
-            annotator = rep.AnnotatorRegistry.get_annotator("rgb", device="cpu")
-            annotator.attach([product])
-            # Replicator 1.11.14 detach() uses the string paths saved by attach().
-            resources.callback(annotator.detach)
-            image_sources[name] = (product, annotator)
         print(
             f"{folder.name}: waiting for RGB from {', '.join(image_sources)}",
             flush=True,

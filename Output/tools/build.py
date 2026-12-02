@@ -881,9 +881,11 @@ def main():
     tools.mkdir()
     for pattern in ("*.py", "*.json", "drive_demonstrations.npz", "cabinet_paths.npz"):
         for path in source.glob(pattern):
-            shutil.copy2(path, tools)
-    readme = source / "README.md"
-    shutil.copy2(readme if readme.is_file() else source.parent / "README.md", output)
+            if path.name != "reproduce.py":
+                shutil.copy2(path, tools)
+    for name in ("README.md", "reproduce.py"):
+        path = source / name
+        shutil.copy2(path if path.is_file() else source.parent / name, output)
     return (
         0
         if all(m["reference_pass"] and m["contact_pass"] is not False for m in meta)
